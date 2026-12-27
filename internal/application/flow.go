@@ -59,7 +59,7 @@ func (d *Desk) TheFlow() FlowPage {
 				Letters:  "Q flow, r radius, Δp pressure, μ viscosity, L length, v mean speed, Re Reynolds number, ρ density",
 				Granted:  fmt.Sprintf("Smooth flow in a long, round channel and one fixed viscosity. The density is %s kg/m³. A pressure below 0 gives the same flow the other way.", five(float64(laboratory.ChannelDensity))),
 			},
-			Ideal: idealOf("channel"), Chart: flowChart(set, in), Others: ChannelFlow.Others(),
+			Ideal: idealOf("channel"), Chart: flowChart(set, in), Others: ChannelFlow.Beside(),
 		},
 	}
 	note := ""

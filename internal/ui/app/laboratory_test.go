@@ -1,6 +1,7 @@
 package app
 
 import (
+	"slices"
 	"testing"
 
 	worded "remarkablepro-common/application/atlas"
@@ -27,14 +28,22 @@ func (p drawn) Bending(h worded.Head, of application.BendingPage) atlas.Drawn {
 	return p.Said(p.Painter.Bending(h, of), "bending: %s", of.Moves)
 }
 
+func (p drawn) Soaking(h worded.Head, of application.SoakingPage) atlas.Drawn {
+	return p.Said(p.Painter.Soaking(h, of), "soaking: %s %s", of.Refusal.Head, of.Says)
+}
+
+func (p drawn) Pressing(h worded.Head, of application.PressingPage) atlas.Drawn {
+	return p.Said(p.Painter.Pressing(h, of), "pressing: %s", of.Rows[0].Value)
+}
+
 // FR-001, FR-008: the subject opens from its tile, turns with the tablet and leads back to the
 // front page.
 func TestLaboratoryOpens(t *testing.T) {
 	t.Parallel()
 	r := opened(t, application.Laboratory)
-	r.Sees("laboratory: 3")
+	r.Sees("laboratory: 5")
 	r.Screen.Turn(t, surface.Landscape)
-	r.Sees("laboratory: 3")
+	r.Sees("laboratory: 5")
 	r.Does(atlas.Go, atlas.NavContents)
 	r.Sees("front")
 }
@@ -44,7 +53,7 @@ func TestLaboratoryOpens(t *testing.T) {
 func TestTheExperiments(t *testing.T) {
 	t.Parallel()
 	r := opened(t, application.Laboratory)
-	r.Sees("laboratory: 3")
+	r.Sees("laboratory: 5")
 	r.Does(paint.SeeExperiment, int(application.StripBending))
 	r.Sees("bending: 31.25 µm")
 	r.Does(paint.StepMore, int(application.ForceKnob))
@@ -53,8 +62,18 @@ func TestTheExperiments(t *testing.T) {
 	r.Sees("bending: 31.25 µm")
 	r.Does(paint.SeeExperiment, int(application.ChannelFlow))
 	r.Sees("flow: 0.12272 µL/s")
+	r.Does(paint.SeeExperiment, int(application.InkSoaking))
+	r.Sees("soaking:  Each step along the pore")
+	for range 18 {
+		r.Does(paint.StepMore, int(application.SoakAngleKnob))
+	}
+	r.Sees("soaking: Not drawn in")
+	r.Does(paint.SeeExperiment, int(application.CapillaryRise))
+	r.Sees("capillary")
+	r.Does(paint.SeeExperiment, int(application.PressureDrag))
+	r.Sees("pressing: 5.093 MPa")
 	r.Does(atlas.Go, atlas.NavFirst)
-	r.Sees("laboratory: 3")
+	r.Sees("laboratory: 5")
 }
 
 // FR-008, FR-009: a tube set to 50 µm is still so when the tablet is turned and after the front
@@ -62,7 +81,7 @@ func TestTheExperiments(t *testing.T) {
 func TestASettingStays(t *testing.T) {
 	t.Parallel()
 	r := opened(t, application.Laboratory)
-	r.Sees("laboratory: 3")
+	r.Sees("laboratory: 5")
 	r.Does(paint.SeeExperiment, int(application.CapillaryRise))
 	r.Sees("capillary: 148.62 mm in 100 µm")
 	for range 5 {
@@ -73,8 +92,8 @@ func TestASettingStays(t *testing.T) {
 	r.Sees("in 50 µm")
 	r.Does(atlas.Go, atlas.NavContents)
 	r.Sees("front")
-	r.Does(atlas.Open, len(application.Subjects)-1)
-	r.Sees("laboratory: 3")
+	r.Does(atlas.Open, slices.Index(application.Subjects, application.Laboratory))
+	r.Sees("laboratory: 5")
 	r.Does(paint.SeeExperiment, int(application.CapillaryRise))
 	r.Sees("capillary: 297.23 mm in 50 µm")
 }

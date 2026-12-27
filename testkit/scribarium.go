@@ -8,8 +8,10 @@ import (
 	"time"
 
 	"remarkablepro-common/domain/dates"
+	commonkit "remarkablepro-common/testkit"
 
 	"scribarium/internal/application"
+	"scribarium/internal/domain/desk"
 	"scribarium/internal/infrastructure/packed"
 )
 
@@ -27,15 +29,29 @@ func Sources() application.Sources { return loaded() }
 // Today is the day of every test.
 var Today = dates.Date{Year: 2026, Month: time.December, Day: 26}
 
-// Own is the tablet's clock, which a test may set.
-type Own struct{ Day dates.Date }
+// Own is what the reader keeps of their own, in memory, with the tablet's clock.
+type Own struct {
+	Things   Entries[desk.Thing]
+	Sessions Entries[desk.Session]
+	Samples  commonkit.Numbered
+	Day      dates.Date
+}
 
-// NewOwn is one on the day of every test.
+// Entries are those kept, with the highest number there has been.
+type Entries[E any] struct {
+	commonkit.Kept[[]E]
+	Most int
+}
+
+// Highest is that number.
+func (e *Entries[E]) Highest() int { return e.Most }
+
+// NewOwn is one with nothing kept, on the day of every test.
 func NewOwn() *Own { return &Own{Day: Today} }
 
 // Kept is it as the desk is given it.
 func (o *Own) Kept() application.Own {
-	return application.Own{Today: func() dates.Date { return o.Day }}
+	return application.Own{Things: &o.Things, Sessions: &o.Sessions, Samples: &o.Samples, Today: func() dates.Date { return o.Day }}
 }
 
 // Picture stands for a photograph: a plain grey one, so that a photograph changed or added

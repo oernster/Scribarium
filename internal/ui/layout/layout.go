@@ -27,6 +27,7 @@ type Geometry struct {
 	Surfaces   Matter
 	Science    Science
 	Laboratory Laboratory
+	MyDesk     MyDesk
 }
 
 // The two layouts.
@@ -45,7 +46,7 @@ func For(l surface.Layout) Geometry {
 
 func of(l surface.Layout) Geometry {
 	g := Geometry{Geometry: atlas.For(l)}
-	for _, place := range []func(){g.front, g.collection, g.object, g.mechanisms, g.timeline, g.makers, g.inks, g.surfaces, g.science, g.laboratory} {
+	for _, place := range []func(){g.front, g.collection, g.object, g.mechanisms, g.timeline, g.makers, g.inks, g.surfaces, g.science, g.laboratory, g.myDesk} {
 		place()
 	}
 	return g

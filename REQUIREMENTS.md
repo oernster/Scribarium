@@ -145,7 +145,7 @@ needed for that phase's release.
 **FR-001 Front page** (Must, phase 1)
 Scribarium shall show a front page with one tile for each subject in that release; a tap on a
 tile opens its subject.
-Acceptance: 1.0.0 shows eight tiles.
+Acceptance: 1.0.0 shows eight tiles; 1.1.0 shows nine, My desk among them.
 
 **FR-002 Label of a page** (Must, phase 1)
 Scribarium shall show on every subject's page the word Sources, Measured, Worked out or Schematic
@@ -464,7 +464,7 @@ Acceptance: inspection of the golden images.
 **FR-070 The experiments** (Must)
 Scribarium shall list the experiments of that release, each with a small drawing and one line on
 what it answers.
-Acceptance: 1.0.0 shows three.
+Acceptance: 1.0.0 shows three; 1.1.0 shows five.
 
 **FR-071 Every experiment** (Must)
 Scribarium shall show on every experiment its settings with their units, its result, a chart or a
@@ -760,6 +760,14 @@ Settled: Q-1, the counts above; Q-2, writing in another language may stay on an 
 | FR-078 | `application`: `TestHowFarAStripBends`; `domain/laboratory`: `TestBending`, `TestTheFirstSettings` |
 | FR-079 | `application`: `TestAStripThatBendsFar`; `domain/laboratory`: `TestABendTooLarge` |
 | FR-080 | `application`: `TestWhatAnExperimentDoesNotTell` |
+| FR-090 | `application`: `TestAPenIsKept`, `TestAKindOfOnesOwn`, `TestWhatAThingIsCalled`; `domain/desk`: `TestAThingThatCouldHaveBeenEntered`; `infrastructure/mydesk`: `TestWhatIsKeptIsThereAfterARestart`; `ui/app`: `TestAPenIsAdded`, `TestAKindIsChosen`; `ui/layout`: `TestThePartsOfTheDeskStayApart`; `tests/fit`: `TestTheDeskFits`, `TestTheKindsFit` |
+| FR-091 | `application`: `TestASession`; `domain/desk`: `TestWhatIsSaidOfASession`, `TestTheSessionsWithAThing`; `infrastructure/mydesk`: `TestWhatIsKeptIsThereAfterARestart`; `ui/app`: `TestASessionIsWritten`; `tests/fit`: `TestTheDeskFits` |
+| FR-092 | `cmd/screenshot`: `TestTheScreensMatchTheirGoldens` |
+| FR-093 | `application`: `TestDeletingAThing`, `TestDeletingASession`; `domain/desk`: `TestWhatIsLeftOfAThing`; `ui/app`: `TestAPenIsDeleted` |
+| FR-094 | `application`: `TestWhatCannotBeSaved`, `TestWhatCannotBeRead`; `infrastructure/mydesk`: `TestWhatCannotBeWritten`, `TestADamagedFileIsSetAside`; `ui/app`: `TestAPenThatCannotBeSaved`, `TestASampleThatCannotBeSavedStays` |
+| FR-095 | `application`: `TestInkSoaks`; `domain/laboratory`: `TestSoaking`, `TestTheFirstSettingsOfThePaper` |
+| FR-096 | `application`: `TestInkThatIsNotDrawnIn`; `domain/laboratory`: `TestNotDrawnIn` |
+| FR-097 | `application`: `TestAPointPresses`; `domain/laboratory`: `TestPressing`, `TestTheFirstSettingsOfThePaper` |
 | NFR-SPEED-001 | `tests/speed`, run on the tablet |
 | NFR-START-001 | by hand on the tablet |
 | NFR-ACCURATE-001 | `infrastructure/packed`: `TestAFigureIsNeverAlone`; `cmd/packscribarium` against the sources themselves |

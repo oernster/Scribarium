@@ -22,64 +22,106 @@
 <rect x="1516" y="2059" width="64" height="7" fill="#000000"/>
 <rect x="1516" y="2079" width="64" height="7" fill="#000000"/>
 <rect x="1516" y="2099" width="64" height="7" fill="#000000"/>
-<rect x="60" y="150" width="1500" height="578" fill="#ffffff" stroke="#000000" stroke-width="4"/>
-<rect x="100" y="588.4" width="760" height="99.6" fill="#00ffff"/>
-<path d="M100 588.4L860 588.4" stroke="#000000" stroke-width="4" fill="none"/>
-<path d="M100.0 538.6L100.0 688.0L860.0 688.0L860.0 538.6" fill="none" stroke="#000000" stroke-width="7" stroke-linejoin="round"/>
-<rect x="212" y="585.4" width="80" height="59.76" fill="#00ffff"/>
-<path d="M212 496.27Q252 576.27 292 496.27V638.2H212Z" fill="#00ffff" stroke="none" stroke-width="4"/>
-<path d="M212 496.27Q252 576.27 292 496.27" fill="none" stroke="#000000" stroke-width="4"/>
-<rect x="203" y="190" width="9" height="448.2" fill="#aaaaaa" stroke="#000000" stroke-width="3"/>
-<rect x="292" y="190" width="9" height="448.2" fill="#aaaaaa" stroke="#000000" stroke-width="3"/>
-<rect x="460" y="585.4" width="40" height="59.76" fill="#00ffff"/>
-<path d="M460 404.14Q480 444.14 500 404.14V638.2H460Z" fill="#00ffff" stroke="none" stroke-width="4"/>
-<path d="M460 404.14Q480 444.14 500 404.14" fill="none" stroke="#000000" stroke-width="4"/>
-<rect x="451" y="190" width="9" height="448.2" fill="#aaaaaa" stroke="#000000" stroke-width="3"/>
-<rect x="500" y="190" width="9" height="448.2" fill="#aaaaaa" stroke="#000000" stroke-width="3"/>
-<rect x="698" y="585.4" width="20" height="59.76" fill="#00ffff"/>
-<path d="M698 219.88Q708 239.88 718 219.88V638.2H698Z" fill="#00ffff" stroke="none" stroke-width="4"/>
-<path d="M698 219.88Q708 239.88 718 219.88" fill="none" stroke="#000000" stroke-width="4"/>
-<rect x="689" y="190" width="9" height="448.2" fill="#aaaaaa" stroke="#000000" stroke-width="3"/>
-<rect x="718" y="190" width="9" height="448.2" fill="#aaaaaa" stroke="#000000" stroke-width="3"/>
-<text x="910" y="389" font-size="56" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">Capillary rise</text>
-<text x="910" y="457" font-size="42" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">How high does a liquid climb</text>
-<text x="910" y="511" font-size="42" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">in a narrow tube?</text>
-<rect x="60" y="752" width="1500" height="578" fill="#ffffff" stroke="#000000" stroke-width="4"/>
-<rect x="100" y="869.489" width="760" height="343.022" fill="#00ffff"/>
-<rect x="100" y="831.84" width="760" height="37.6488" fill="#aaaaaa" stroke="#000000" stroke-width="4"/>
-<rect x="100" y="1212.51" width="760" height="37.6488" fill="#aaaaaa" stroke="#000000" stroke-width="4"/>
-<path d="M328.0 869.5L365.1 878.1L400.2 886.6L433.5 895.2L464.8 903.8L494.2 912.4L521.8 920.9L547.4 929.5L571.2 938.1L593.0 946.7L613.0 955.2L631.0 963.8L647.2 972.4L661.5 981.0L673.8 989.5L684.2 998.1L692.8 1006.7L699.5 1015.3L704.2 1023.8L707.0 1032.4L708.0 1041.0L707.0 1049.6L704.2 1058.2L699.5 1066.7L692.8 1075.3L684.2 1083.9L673.8 1092.5L661.5 1101.0L647.2 1109.6L631.0 1118.2L613.0 1126.8L593.0 1135.3L571.2 1143.9L547.5 1152.5L521.8 1161.1L494.2 1169.6L464.8 1178.2L433.4 1186.8L400.2 1195.4L365.1 1203.9L328.0 1212.5" fill="none" stroke="#0000ff" stroke-width="6" stroke-linejoin="round"/>
-<path d="M328 869.489L328 1212.51" stroke="#0000ff" stroke-width="5" fill="none"/>
-<path d="M328.0 912.4L472.2 912.4" fill="none" stroke="#0000ff" stroke-width="6" stroke-linejoin="round"/>
-<path d="M494.2 912.4L472.2 923.4L472.2 901.4L494.2 912.4" fill="#0000ff" stroke="#0000ff" stroke-width="2" stroke-linejoin="round"/>
-<path d="M328.0 955.2L591.0 955.2" fill="none" stroke="#0000ff" stroke-width="6" stroke-linejoin="round"/>
-<path d="M613.0 955.2L591.0 966.2L591.0 944.2L613.0 955.2" fill="#0000ff" stroke="#0000ff" stroke-width="2" stroke-linejoin="round"/>
-<path d="M328.0 998.1L662.2 998.1" fill="none" stroke="#0000ff" stroke-width="6" stroke-linejoin="round"/>
-<path d="M684.2 998.1L662.2 1009.1L662.2 987.1L684.2 998.1" fill="#0000ff" stroke="#0000ff" stroke-width="2" stroke-linejoin="round"/>
+<rect x="60" y="150" width="1500" height="337.2" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<rect x="100" y="401.76" width="760" height="55.44" fill="#00ffff"/>
+<path d="M100 401.76L860 401.76" stroke="#000000" stroke-width="4" fill="none"/>
+<path d="M100.0 374.0L100.0 457.2L860.0 457.2L860.0 374.0" fill="none" stroke="#000000" stroke-width="7" stroke-linejoin="round"/>
+<rect x="212" y="398.76" width="80" height="33.264" fill="#00ffff"/>
+<path d="M212 350.478Q252 430.478 292 350.478V429.48H212Z" fill="#00ffff" stroke="none" stroke-width="4"/>
+<path d="M212 350.478Q252 430.478 292 350.478" fill="none" stroke="#000000" stroke-width="4"/>
+<rect x="203" y="180" width="9" height="249.48" fill="#aaaaaa" stroke="#000000" stroke-width="3"/>
+<rect x="292" y="180" width="9" height="249.48" fill="#aaaaaa" stroke="#000000" stroke-width="3"/>
+<rect x="460" y="398.76" width="40" height="33.264" fill="#00ffff"/>
+<path d="M460 299.196Q480 339.196 500 299.196V429.48H460Z" fill="#00ffff" stroke="none" stroke-width="4"/>
+<path d="M460 299.196Q480 339.196 500 299.196" fill="none" stroke="#000000" stroke-width="4"/>
+<rect x="451" y="180" width="9" height="249.48" fill="#aaaaaa" stroke="#000000" stroke-width="3"/>
+<rect x="500" y="180" width="9" height="249.48" fill="#aaaaaa" stroke="#000000" stroke-width="3"/>
+<rect x="698" y="398.76" width="20" height="33.264" fill="#00ffff"/>
+<path d="M698 196.632Q708 216.632 718 196.632V429.48H698Z" fill="#00ffff" stroke="none" stroke-width="4"/>
+<path d="M698 196.632Q708 216.632 718 196.632" fill="none" stroke="#000000" stroke-width="4"/>
+<rect x="689" y="180" width="9" height="249.48" fill="#aaaaaa" stroke="#000000" stroke-width="3"/>
+<rect x="718" y="180" width="9" height="249.48" fill="#aaaaaa" stroke="#000000" stroke-width="3"/>
+<text x="910" y="268.6" font-size="56" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">Capillary rise</text>
+<text x="910" y="336.6" font-size="42" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">How high does a liquid climb</text>
+<text x="910" y="390.6" font-size="42" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">in a narrow tube?</text>
+<rect x="60" y="511.2" width="1500" height="337.2" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<rect x="100" y="635.448" width="121.968" height="133.792" fill="#00ffff"/>
+<path d="M100.0 604.4L100.0 769.2L222.0 769.2L222.0 735.2" fill="none" stroke="#000000" stroke-width="6" stroke-linejoin="round"/>
+<path d="M221.968 624.36L221.968 604.36" stroke="#000000" stroke-width="6" fill="none"/>
+<path d="M217.968 640.36H796.197Q747.41 679.8 796.197 719.24H217.968Z" fill="#00ffff" stroke="none" stroke-width="4"/>
+<path d="M796.197 640.36Q747.41 679.8 796.197 719.24" fill="none" stroke="#000000" stroke-width="4"/>
+<rect x="221.968" y="624.36" width="638.032" height="16" fill="#aaaaaa" stroke="#000000" stroke-width="3"/>
+<rect x="221.968" y="719.24" width="638.032" height="16" fill="#aaaaaa" stroke="#000000" stroke-width="3"/>
+<path d="M413.378 610.36L413.378 749.24" stroke="#ff0000" stroke-width="5" fill="none"/>
+<text x="413.378" y="598.36" font-size="38" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">1 s</text>
+<path d="M604.787 610.36L604.787 749.24" stroke="#ff0000" stroke-width="5" fill="none"/>
+<text x="604.787" y="598.36" font-size="38" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">4 s</text>
+<path d="M796.197 610.36L796.197 749.24" stroke="#ff0000" stroke-width="5" fill="none"/>
+<text x="796.197" y="598.36" font-size="38" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">9 s</text>
+<text x="910" y="629.8" font-size="56" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">Ink soaking</text>
+<text x="910" y="697.8" font-size="42" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">How far does a liquid soak</text>
+<text x="910" y="751.8" font-size="42" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">along paper?</text>
+<rect x="60" y="872.4" width="1500" height="337.2" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<rect x="100" y="945.532" width="760" height="190.935" fill="#00ffff"/>
+<rect x="100" y="924.576" width="760" height="20.9563" fill="#aaaaaa" stroke="#000000" stroke-width="4"/>
+<rect x="100" y="1136.47" width="760" height="20.9563" fill="#aaaaaa" stroke="#000000" stroke-width="4"/>
+<path d="M328.0 945.5L365.1 950.3L400.2 955.1L433.5 959.9L464.8 964.6L494.2 969.4L521.8 974.2L547.4 978.9L571.2 983.7L593.0 988.5L613.0 993.3L631.0 998.0L647.2 1002.8L661.5 1007.6L673.8 1012.4L684.2 1017.1L692.8 1021.9L699.5 1026.7L704.2 1031.5L707.0 1036.2L708.0 1041.0L707.0 1045.8L704.2 1050.5L699.5 1055.3L692.8 1060.1L684.2 1064.9L673.8 1069.6L661.5 1074.4L647.2 1079.2L631.0 1084.0L613.0 1088.7L593.0 1093.5L571.2 1098.3L547.5 1103.1L521.8 1107.8L494.2 1112.6L464.8 1117.4L433.4 1122.1L400.2 1126.9L365.1 1131.7L328.0 1136.5" fill="none" stroke="#0000ff" stroke-width="6" stroke-linejoin="round"/>
+<path d="M328 945.532L328 1136.47" stroke="#0000ff" stroke-width="5" fill="none"/>
+<path d="M328.0 977.4L517.1 977.4" fill="none" stroke="#0000ff" stroke-width="6" stroke-linejoin="round"/>
+<path d="M539.1 977.4L517.1 988.4L517.1 966.4L539.1 977.4" fill="#0000ff" stroke="#0000ff" stroke-width="2" stroke-linejoin="round"/>
+<path d="M328.0 1009.2L643.8 1009.2" fill="none" stroke="#0000ff" stroke-width="6" stroke-linejoin="round"/>
+<path d="M665.8 1009.2L643.8 1020.2L643.8 998.2L665.8 1009.2" fill="#0000ff" stroke="#0000ff" stroke-width="2" stroke-linejoin="round"/>
 <path d="M328.0 1041.0L686.0 1041.0" fill="none" stroke="#0000ff" stroke-width="6" stroke-linejoin="round"/>
 <path d="M708.0 1041.0L686.0 1052.0L686.0 1030.0L708.0 1041.0" fill="#0000ff" stroke="#0000ff" stroke-width="2" stroke-linejoin="round"/>
-<path d="M328.0 1083.9L662.2 1083.9" fill="none" stroke="#0000ff" stroke-width="6" stroke-linejoin="round"/>
-<path d="M684.2 1083.9L662.2 1094.9L662.2 1072.9L684.2 1083.9" fill="#0000ff" stroke="#0000ff" stroke-width="2" stroke-linejoin="round"/>
-<path d="M328.0 1126.8L591.0 1126.8" fill="none" stroke="#0000ff" stroke-width="6" stroke-linejoin="round"/>
-<path d="M613.0 1126.8L591.0 1137.8L591.0 1115.8L613.0 1126.8" fill="#0000ff" stroke="#0000ff" stroke-width="2" stroke-linejoin="round"/>
-<path d="M328.0 1169.6L472.2 1169.6" fill="none" stroke="#0000ff" stroke-width="6" stroke-linejoin="round"/>
-<path d="M494.2 1169.6L472.2 1180.6L472.2 1158.6L494.2 1169.6" fill="#0000ff" stroke="#0000ff" stroke-width="2" stroke-linejoin="round"/>
+<path d="M328.0 1072.8L643.8 1072.8" fill="none" stroke="#0000ff" stroke-width="6" stroke-linejoin="round"/>
+<path d="M665.8 1072.8L643.8 1083.8L643.8 1061.8L665.8 1072.8" fill="#0000ff" stroke="#0000ff" stroke-width="2" stroke-linejoin="round"/>
+<path d="M328.0 1104.6L517.1 1104.6" fill="none" stroke="#0000ff" stroke-width="6" stroke-linejoin="round"/>
+<path d="M539.1 1104.6L517.1 1115.6L517.1 1093.6L539.1 1104.6" fill="#0000ff" stroke="#0000ff" stroke-width="2" stroke-linejoin="round"/>
 <text x="910" y="991" font-size="56" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">Flow</text>
 <text x="910" y="1059" font-size="42" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">How much liquid does a</text>
 <text x="910" y="1113" font-size="42" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">narrow channel let through?</text>
-<rect x="60" y="1354" width="1500" height="578" fill="#ffffff" stroke="#000000" stroke-width="4"/>
-<rect x="110" y="1538.06" width="70" height="180" fill="#aaaaaa" stroke="#000000" stroke-width="4"/>
-<path d="M110 1572.06L144 1538.06" stroke="#000000" stroke-width="3" fill="none"/>
-<path d="M110 1606.06L144 1572.06" stroke="#000000" stroke-width="3" fill="none"/>
-<path d="M110 1640.06L144 1606.06" stroke="#000000" stroke-width="3" fill="none"/>
-<path d="M110 1674.06L144 1640.06" stroke="#000000" stroke-width="3" fill="none"/>
-<path d="M110 1708.06L144 1674.06" stroke="#000000" stroke-width="3" fill="none"/>
-<path d="M180.0 1628.1L810.0 1628.1" fill="none" stroke="#000000" stroke-width="4" stroke-linejoin="round" stroke-dasharray="16 12"/>
-<path d="M180.0 1613.1L195.8 1613.2L211.5 1613.6L227.2 1614.3L243.0 1615.2L258.8 1616.4L274.5 1617.9L290.2 1619.5L306.0 1621.4L321.8 1623.6L337.5 1625.9L353.2 1628.5L369.0 1631.2L384.8 1634.2L400.5 1637.3L416.2 1640.6L432.0 1644.1L447.8 1647.8L463.5 1651.6L479.2 1655.6L495.0 1659.7L510.8 1664.0L526.5 1668.4L542.2 1673.0L558.0 1677.6L573.8 1682.4L589.5 1687.2L605.2 1692.2L621.0 1697.2L636.8 1702.4L652.5 1707.6L668.2 1712.9L684.0 1718.2L699.8 1723.6L715.5 1729.1L731.2 1734.6L747.0 1740.1L762.8 1745.7L778.5 1751.3L794.2 1756.9L810.0 1762.5L810.0 1792.5L794.2 1786.9L778.5 1781.3L762.8 1775.7L747.0 1770.1L731.2 1764.6L715.5 1759.1L699.8 1753.6L684.0 1748.2L668.2 1742.9L652.5 1737.6L636.8 1732.4L621.0 1727.2L605.2 1722.2L589.5 1717.2L573.8 1712.4L558.0 1707.6L542.2 1703.0L526.5 1698.4L510.8 1694.0L495.0 1689.7L479.2 1685.6L463.5 1681.6L447.8 1677.8L432.0 1674.1L416.2 1670.6L400.5 1667.3L384.8 1664.2L369.0 1661.2L353.2 1658.5L337.5 1655.9L321.8 1653.6L306.0 1651.4L290.2 1649.5L274.5 1647.9L258.8 1646.4L243.0 1645.2L227.2 1644.3L211.5 1643.6L195.8 1643.2L180.0 1643.1L180.0 1613.1" fill="#ffff00" stroke="#000000" stroke-width="4" stroke-linejoin="round"/>
-<rect x="173" y="1607.06" width="14" height="42" fill="#ff0000" stroke="#000000" stroke-width="3"/>
-<path d="M798.0 1388.0L798.0 1721.5" fill="none" stroke="#ff0000" stroke-width="12" stroke-linejoin="round"/>
-<path d="M798.0 1757.5L780.0 1721.5L816.0 1721.5L798.0 1757.5" fill="#ff0000" stroke="#ff0000" stroke-width="2" stroke-linejoin="round"/>
-<text x="910" y="1593" font-size="56" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">Bending</text>
-<text x="910" y="1661" font-size="42" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">How far does a pressed strip</text>
-<text x="910" y="1715" font-size="42" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">bend?</text>
+<rect x="60" y="1233.6" width="1500" height="337.2" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<rect x="110" y="1290.02" width="70" height="180" fill="#aaaaaa" stroke="#000000" stroke-width="4"/>
+<path d="M110 1324.02L144 1290.02" stroke="#000000" stroke-width="3" fill="none"/>
+<path d="M110 1358.02L144 1324.02" stroke="#000000" stroke-width="3" fill="none"/>
+<path d="M110 1392.02L144 1358.02" stroke="#000000" stroke-width="3" fill="none"/>
+<path d="M110 1426.02L144 1392.02" stroke="#000000" stroke-width="3" fill="none"/>
+<path d="M110 1460.02L144 1426.02" stroke="#000000" stroke-width="3" fill="none"/>
+<path d="M180.0 1380.0L810.0 1380.0" fill="none" stroke="#000000" stroke-width="4" stroke-linejoin="round" stroke-dasharray="16 12"/>
+<path d="M180.0 1366.0L195.8 1366.1L211.5 1366.3L227.2 1366.7L243.0 1367.2L258.8 1367.9L274.5 1368.7L290.2 1369.6L306.0 1370.7L321.8 1371.9L337.5 1373.2L353.2 1374.6L369.0 1376.1L384.8 1377.8L400.5 1379.5L416.2 1381.4L432.0 1383.3L447.8 1385.4L463.5 1387.5L479.2 1389.7L495.0 1392.0L510.8 1394.4L526.5 1396.8L542.2 1399.4L558.0 1401.9L573.8 1404.6L589.5 1407.3L605.2 1410.1L621.0 1412.9L636.8 1415.7L652.5 1418.6L668.2 1421.6L684.0 1424.6L699.8 1427.6L715.5 1430.6L731.2 1433.7L747.0 1436.8L762.8 1439.8L778.5 1443.0L794.2 1446.1L810.0 1449.2L810.0 1477.2L794.2 1474.1L778.5 1471.0L762.8 1467.8L747.0 1464.8L731.2 1461.7L715.5 1458.6L699.8 1455.6L684.0 1452.6L668.2 1449.6L652.5 1446.6L636.8 1443.7L621.0 1440.9L605.2 1438.1L589.5 1435.3L573.8 1432.6L558.0 1429.9L542.2 1427.4L526.5 1424.8L510.8 1422.4L495.0 1420.0L479.2 1417.7L463.5 1415.5L447.8 1413.4L432.0 1411.3L416.2 1409.4L400.5 1407.5L384.8 1405.8L369.0 1404.1L353.2 1402.6L337.5 1401.2L321.8 1399.9L306.0 1398.7L290.2 1397.6L274.5 1396.7L258.8 1395.9L243.0 1395.2L227.2 1394.7L211.5 1394.3L195.8 1394.1L180.0 1394.0L180.0 1366.0" fill="#ffff00" stroke="#000000" stroke-width="4" stroke-linejoin="round"/>
+<rect x="173" y="1360.02" width="14" height="40" fill="#ff0000" stroke="#000000" stroke-width="3"/>
+<path d="M798.0 1257.6L798.0 1407.2" fill="none" stroke="#ff0000" stroke-width="12" stroke-linejoin="round"/>
+<path d="M798.0 1443.2L780.0 1407.2L816.0 1407.2L798.0 1443.2" fill="#ff0000" stroke="#ff0000" stroke-width="2" stroke-linejoin="round"/>
+<text x="910" y="1352.2" font-size="56" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">Bending</text>
+<text x="910" y="1420.2" font-size="42" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">How far does a pressed strip</text>
+<text x="910" y="1474.2" font-size="42" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">bend?</text>
+<rect x="60" y="1594.8" width="1500" height="337.2" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<rect x="100" y="1846.56" width="760" height="44.352" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<path d="M110 1882.91L134 1858.56" stroke="#aaaaaa" stroke-width="3" fill="none"/>
+<path d="M156 1882.91L180 1858.56" stroke="#aaaaaa" stroke-width="3" fill="none"/>
+<path d="M202 1882.91L226 1858.56" stroke="#aaaaaa" stroke-width="3" fill="none"/>
+<path d="M248 1882.91L272 1858.56" stroke="#aaaaaa" stroke-width="3" fill="none"/>
+<path d="M294 1882.91L318 1858.56" stroke="#aaaaaa" stroke-width="3" fill="none"/>
+<path d="M340 1882.91L364 1858.56" stroke="#aaaaaa" stroke-width="3" fill="none"/>
+<path d="M386 1882.91L410 1858.56" stroke="#aaaaaa" stroke-width="3" fill="none"/>
+<path d="M432 1882.91L456 1858.56" stroke="#aaaaaa" stroke-width="3" fill="none"/>
+<path d="M478 1882.91L502 1858.56" stroke="#aaaaaa" stroke-width="3" fill="none"/>
+<path d="M524 1882.91L548 1858.56" stroke="#aaaaaa" stroke-width="3" fill="none"/>
+<path d="M570 1882.91L594 1858.56" stroke="#aaaaaa" stroke-width="3" fill="none"/>
+<path d="M616 1882.91L640 1858.56" stroke="#aaaaaa" stroke-width="3" fill="none"/>
+<path d="M662 1882.91L686 1858.56" stroke="#aaaaaa" stroke-width="3" fill="none"/>
+<path d="M708 1882.91L732 1858.56" stroke="#aaaaaa" stroke-width="3" fill="none"/>
+<path d="M754 1882.91L778 1858.56" stroke="#aaaaaa" stroke-width="3" fill="none"/>
+<path d="M800 1882.91L824 1858.56" stroke="#aaaaaa" stroke-width="3" fill="none"/>
+<path d="M291.3 1846.6L249.8 1777.3L249.8 1708.0L360.6 1708.0L360.6 1777.3L319.1 1846.6L291.3 1846.6" fill="#ffff00" stroke="#000000" stroke-width="5" stroke-linejoin="round"/>
+<path d="M305.2 1624.8L305.2 1670.4" fill="none" stroke="#ff0000" stroke-width="11" stroke-linejoin="round"/>
+<path d="M305.2 1702.4L289.2 1670.4L321.2 1670.4L305.2 1702.4" fill="#ff0000" stroke="#ff0000" stroke-width="2" stroke-linejoin="round"/>
+<rect x="291.34" y="1846.56" width="27.72" height="12" fill="#ff0000" stroke="#000000" stroke-width="3"/>
+<path d="M627.1 1846.6L599.4 1777.3L599.4 1708.0L710.2 1708.0L710.2 1777.3L682.5 1846.6L627.1 1846.6" fill="#ffff00" stroke="#000000" stroke-width="5" stroke-linejoin="round"/>
+<path d="M654.8 1624.8L654.8 1670.4" fill="none" stroke="#ff0000" stroke-width="11" stroke-linejoin="round"/>
+<path d="M654.8 1702.4L638.8 1670.4L670.8 1670.4L654.8 1702.4" fill="#ff0000" stroke="#ff0000" stroke-width="2" stroke-linejoin="round"/>
+<rect x="627.08" y="1846.56" width="55.44" height="12" fill="#ff0000" stroke="#000000" stroke-width="3"/>
+<text x="910" y="1713.4" font-size="56" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">Pressure and drag</text>
+<text x="910" y="1781.4" font-size="42" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">How hard does a point press</text>
+<text x="910" y="1835.4" font-size="42" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">on the paper?</text>
 </svg>

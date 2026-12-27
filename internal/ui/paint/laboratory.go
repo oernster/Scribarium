@@ -23,7 +23,7 @@ const (
 
 // Laboratory draws the page the subject opens on: a card for each experiment (FR-070).
 func (p *Painter) Laboratory(h worded.Head, of application.LaboratoryPage) atlas.Drawn {
-	const widePx, tallPx, asksStep, most = 54, 56, 54, 3
+	const widePx, tallPx, wideStep, tallStep, most = 50, 56, 44, 54, 2
 	s := p.head(h)
 	for i, c := range of.Cards {
 		at := p.g.Laboratory.Cards[i]
@@ -32,10 +32,12 @@ func (p *Painter) Laboratory(h worded.Head, of application.LaboratoryPage) atlas
 		name, asks := image.Pt(at.Name.X, at.Name.TitleY), image.Pt(at.Asks.X, at.Asks.TitleY)
 		if p.g.Wide() {
 			s.Shrunk(c.Name, name, at.Name.Room, canvas.SansBold, canvas.Middle, widePx, atlas.LabelPx)
-			s.Shrunk(c.Asks, asks, at.Asks.Room, canvas.Sans, canvas.Middle, atlas.KeyPx, atlas.AxisPx)
+			for n, l := range s.Broken(c.Asks, at.Asks.Room, labTitlePx, canvas.Sans) {
+				s.Say(l, asks.Add(image.Pt(0, wideStep*n)), labTitlePx, canvas.Sans, theme.Black, canvas.Middle)
+			}
 		} else {
 			s.Shrunk(c.Name, name, at.Name.Room, canvas.SansBold, canvas.Start, tallPx, atlas.LabelPx)
-			s.Para(c.Asks, asks, at.Asks.Room, most, atlas.LabelPx, asksStep)
+			s.Para(c.Asks, asks, at.Asks.Room, most, atlas.LabelPx, tallStep)
 		}
 		s.Spot(at.Box, SeeExperiment, int(c.View))
 	}
@@ -45,11 +47,12 @@ func (p *Painter) Laboratory(h worded.Head, of application.LaboratoryPage) atlas
 // cardDrawn draws what an experiment is of on its card.
 func (s *sheet) cardDrawn(v application.LaboratoryView, r image.Rectangle) {
 	const (
-		in, lines                = 8, 7 // hundredths over and under the channel; its lines of flow
-		held, wideRest, tallRest = 80, 42, 47
-		room, thick, bent        = 130, 30, 30
-		aside, over, under       = 12, 6, 20
-		width, head              = 12, 36
+		in, lines          = 8, 5 // hundredths over and under the channel; its lines of flow
+		held, rest         = 80, 42
+		room, thick, bent  = 130, 28, 30
+		poreHigh, poreMost = 40, 118 // hundredths; pixels
+		aside, over, under = 12, 6, 20
+		width, head        = 12, 36
 	)
 	switch v {
 	case application.CapillaryRise:
@@ -57,12 +60,14 @@ func (s *sheet) cardDrawn(v application.LaboratoryView, r image.Rectangle) {
 	case application.ChannelFlow:
 		s.channel(share(r, 0, in, hundred, hundred-in), lines, 1)
 	case application.StripBending:
-		rest := tallRest
-		if s.g.Wide() {
-			rest = wideRest
-		}
 		end := s.strip([2]float64{float64(r.Min.X + held), float64(r.Min.Y + r.Dy()*rest/hundred)}, float64(r.Dx()-room), thick, float64(r.Dy()*bent/hundred))
 		pointed(s.Canvas, [2]float64{end[0] - aside, float64(r.Min.Y - over)}, [2]float64{end[0] - aside, end[1] - under}, width, head, theme.Press)
+	case application.InkSoaking:
+		high := min(poreMost, r.Dy()*poreHigh/hundred)
+		y := (r.Min.Y + r.Max.Y - high) / 2
+		s.pore(image.Rect(r.Min.X, y, r.Max.X, y+high), []string{"1 s", "4 s", "9 s"})
+	case application.PressureDrag:
+		s.pressed(r)
 	}
 }
 

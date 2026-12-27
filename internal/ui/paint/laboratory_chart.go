@@ -159,7 +159,7 @@ func (s *sheet) pointsOn(c *plotted) {
 		if i == 0 {
 			col = theme.Mine
 		}
-		if p.Name != "" {
+		if len(p.Name) > 0 {
 			s.Line(float64(p.box.Min.X+p.box.Dx()/2), float64(p.box.Max.Y), p.at[0], p.at[1], line, theme.Black)
 		}
 		s.Disc(p.at[0], p.at[1], radius+edge/2, theme.Black)
@@ -167,8 +167,8 @@ func (s *sheet) pointsOn(c *plotted) {
 	}
 	for _, p := range all {
 		mid, y := p.box.Min.X+p.box.Dx()/2, p.box.Max.Y-pointLow
-		if p.Name != "" {
-			s.Haloed(p.Name, image.Pt(mid, y-pointName), atlas.AxisPx, canvas.Sans, canvas.Middle)
+		for i, l := range p.Name {
+			s.Haloed(l, image.Pt(mid, y-pointName*(len(p.Name)-i)), atlas.AxisPx, canvas.Sans, canvas.Middle)
 		}
 		s.Haloed(p.Says, image.Pt(mid, y), pointPx, canvas.SansBold, canvas.Middle)
 	}
@@ -189,7 +189,7 @@ var (
 	}
 	saidFar = []saidAt{
 		{74, -150, canvas.Middle}, {52, -200, canvas.Middle}, {90, -110, canvas.Start}, {-90, -110, canvas.End}, {-52, -200, canvas.Middle}, {120, -40, canvas.Start}, {-120, -40, canvas.End},
-		{60, -160, canvas.Start}, {-60, -160, canvas.End}, {-52, -260, canvas.Middle}, {150, -200, canvas.Start}, {74, 150, canvas.Middle}, {-74, 150, canvas.Middle},
+		{60, -160, canvas.Start}, {-60, -160, canvas.End}, {-52, -260, canvas.Middle}, {150, -200, canvas.Start}, {74, 150, canvas.Middle}, {-74, 150, canvas.Middle}, {-90, -200, canvas.End},
 	}
 )
 
@@ -199,8 +199,11 @@ var (
 func (s *sheet) besidePoint(c *plotted, p labelled, own int) (best image.Rectangle) {
 	const inside, astray = 8, 1000
 	wide, up, places, others := s.WidthOf(p.Says, pointPx, canvas.SansBold), pointUp, saidNear, saidFar
-	if p.Name != "" {
-		wide, up, places, others = max(wide, s.WidthOf(p.Name, atlas.AxisPx, canvas.Sans)), pointUp+pointName, saidFar, nil
+	for _, l := range p.Name {
+		wide = max(wide, s.WidthOf(l, atlas.AxisPx, canvas.Sans))
+	}
+	if len(p.Name) > 0 {
+		up, places, others = pointUp+pointName*len(p.Name), saidFar, nil
 	}
 	least := math.MaxInt
 	for _, l := range append(places[:len(places):len(places)], others...) {
@@ -236,7 +239,7 @@ func (c *plotted) astray(r image.Rectangle, own int) bool {
 		return math.Hypot(at[0]-x, at[1]-y)
 	}
 	for i, p := range c.Points {
-		if i != own && c.Points[own].Name == "" && far(p) < far(c.Points[own]) {
+		if i != own && len(c.Points[own].Name) == 0 && far(p) < far(c.Points[own]) {
 			return true
 		}
 	}

@@ -50,7 +50,7 @@ func (d *Desk) TheCapillary() CapillaryPage {
 				Letters:  "h height, γ surface tension, θ contact angle, ρ density of the liquid less that of air, g gravity, r radius, ℓ capillary length",
 				Granted:  "A round tube, a liquid at rest and one contact angle. The settings are those of water at 20 °C in a clean tube.",
 			},
-			Ideal: idealOf("tube"), Chart: riseChart(set), Others: CapillaryRise.Others(),
+			Ideal: idealOf("tube"), Chart: riseChart(set), Others: CapillaryRise.Beside(),
 		},
 	}
 	if set != laboratory.FirstRise {

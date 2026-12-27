@@ -20,7 +20,7 @@ func TestOnlyPureHuesAndGreys(t *testing.T) {
 		"ink": {Ink, InkStrokes}, "air": {Air, AirDots}, "what moves": {Ink, Air, Moves, Field, Black},
 		"a still drawing": {White, Black, Metal, Red, Orange, Yellow, Green, Cyan, Purple, Ink},
 		"a principle":     {White, Black, Pale, Liquid, Strokes, Brass, Block, Pull}, "a nib's tip": {White, Black, Brass, Tip},
-		"a chart": {White, Black, Grid, Mine, Other}, "bars": {White, Black, Grid, Bar},
+		"a chart": {White, Black, Grid, Mine, Other}, "bars": {White, Black, Grid, Bar}, "a rating": {White, Black, Rated},
 	} {
 		var seen []string
 		for _, c := range of {

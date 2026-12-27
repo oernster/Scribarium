@@ -20,6 +20,7 @@ are the `LAYOUT` and `PORTRAIT` mock-ups at the root, one for each layout.
 | I-11 | What is no original says so; a kind, a family or a maker with nothing held says so | `TestTheObjectsAreClean`, `TestWhatIsNotHeldAndWhereSourcesDiffer` and `TestTheMakers` in `internal/infrastructure/packed` |
 | I-12 | The laboratory's formulas agree with values worked out apart from the app | the tests of `internal/domain/laboratory` |
 | I-13 | A still drawing that nothing published bears out can be left out by its ID alone, with every way to it | the tests of `internal/infrastructure/packed` |
+| I-14 | An entry that cannot be saved stays on the screen with what was entered; a damaged file of entries is kept apart, never written over | `TestWhatCannotBeSaved` in `internal/application`; `TestADamagedFileIsSetAside` in `internal/infrastructure/mydesk`; `TestAPenThatCannotBeSaved` in `internal/ui/app` |
 
 ## 2. Layers
 
@@ -32,13 +33,16 @@ internal/domain/
   makers                    the people, the firms and the legend, with their patents
   matter                    the inks and the surfaces
   science                   the principles by group, the measured values, the pencil leads
-  laboratory                capillary rise, flow in a channel and bending as formulas, with the
-                            limits of each setting
+  laboratory                capillary rise, flow in a channel, bending, ink soaking along paper and
+                            the pressure of a point as formulas, with the limits of each setting
+  desk                      the reader's own pens, inks, papers and sessions: what an entry may hold,
+                            what stays of one that is deleted
 internal/application        what the app does: Desk (the page of each subject and every word
                             it shows) over the shared desk; files for each subject
 internal/infrastructure/
   packed                    the data and photographs built in and the reading of them
   sources                   what is quoted of each source and the credits
+  mydesk                    the files of the reader's own entries and a notebook for each sample
 internal/ui/
   theme                     what each pure hue is used for, beside the shared hues
   layout                    where everything sits in each layout
@@ -73,6 +77,11 @@ Each of the eight has files of its own name in every layer: `collection`, `mecha
 `application/desk.go`, `application/page.go`, `application/see.go` (the ways from one subject into
 another), `layout/layout.go`, `paint/acts.go`, `paint/front.go` and `app/app.go`.
 
+`mydesk` is what the reader keeps: the pens, inks, papers and sessions (`domain/desk`), the pages
+about them (`application/mydesk*.go`) and the files (`infrastructure/mydesk`). The type `Desk` in
+`application/desk.go` is the whole app's, not the reader's own. An entry keeps its number for good
+and no number is given twice, so a session still names the right pen after another is deleted.
+
 ### 3.3 A mechanism in stages
 
 `packed/data/geometry` holds each part of a mechanism as outlines, already moved to where it is at
@@ -94,11 +103,14 @@ tap finds its way to the subject.
 |---|---|
 | `~/.config/scribarium/state.json` | the bookmarks, the order of the notes, the pens as they were last left |
 | `~/.config/scribarium/notes/` | one file for each thing written about |
+| `~/.config/scribarium/desk.json` | the reader's pens, inks and papers |
+| `~/.config/scribarium/sessions.json` | the writing sessions |
+| `~/.config/scribarium/sessions/` | the sample of each session, one file each |
 | `~/.cache/scribarium/articles/` | one file an article, with an index |
 | `~/.cache/scribarium/pictures/` | each picture as fetched |
 
-Every file is written whole or not at all. Nothing is ever removed to save space. Notes that
-cannot be read are moved aside and kept.
+Every file is written whole or not at all. Nothing is ever removed to save space. Notes and
+entries that cannot be read are moved aside and kept.
 
 ## 4. What comes from the shared module
 
@@ -127,6 +139,8 @@ cannot be read are moved aside and kept.
 | The counts on the front page | counted from the data | written down | a mechanism left out would make them wrong |
 | A maker without a usable portrait | words that say so | a likeness of doubtful standing | a picture of somebody else is a wrong statement |
 | A patent's days | filed and granted apart | one date | neither is the day of the invention |
+| A deleted pen that sessions name | its name stays in them | the sessions go with it | what was written with it is the reader's own |
+| A session's sample | a page of the shared notebook with its tools above it | a small box | it is written with the pen, as notes are |
 | The laboratory's starting values | set as the desk opens | zeros in a new bookmark | a tube of no width has no answer |
 
 See [TESTING.md](TESTING.md) for the gate and what each suite proves;

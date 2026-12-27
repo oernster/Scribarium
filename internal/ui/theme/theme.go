@@ -45,6 +45,9 @@ var (
 // Warned is what says that a formula no longer holds, in bold letters.
 var Warned = shared.Note
 
+// Rated fills the rounds of a session's stars.
+var Rated = shared.Orange
+
 // Grid is a thin line of a chart or between things; Mine is the reader's own point on a curve and
 // Other one beside it; Bar is one of a chart of them.
 var (

@@ -55,7 +55,7 @@ func (d *Desk) TheBending() BendingPage {
 				Letters:  "d how far the end moves, F force, L free length, b width, t thickness, E stiffness",
 				Granted:  "A flat strip, the same all along, held fast at one end. A small bend.",
 			},
-			Ideal: idealOf("strip"), Chart: bendingChart(set), Others: StripBending.Others(),
+			Ideal: idealOf("strip"), Chart: bendingChart(set), Others: StripBending.Beside(),
 		},
 	}
 	if page.Warning.Now {
@@ -90,7 +90,7 @@ func bendingChart(set laboratory.BendingSet) Chart {
 		Doubt: doubt, Curve: curved(ThickKnob.in(dial.Least), most, doubt, up), Points: []ChartPoint{{At: [2]float64{thick, up(thick)}, Says: movement(far(thick))}},
 	}
 	if double := twice * thick; twice*set.Thick <= dial.Most {
-		chart.Points = append(chart.Points, ChartPoint{At: [2]float64{double, up(double)}, Name: "Twice as thick:", Says: movement(far(double))})
+		chart.Points = append(chart.Points, ChartPoint{At: [2]float64{double, up(double)}, Name: []string{"Twice as thick:"}, Says: movement(far(double))})
 	}
 	return chart
 }

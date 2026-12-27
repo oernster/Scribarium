@@ -32,9 +32,14 @@ func (s *sheet) experiment(of application.ExperimentPage, at layout.Experiment) 
 	foot := at.Rows.TitleY + at.Step*len(of.Rows)
 	px := atlas.SmallPx
 	if at.Along {
-		px = at.Px
+		px = min(at.Px, atlas.LabelPx)
 	}
-	s.Rows(of.Rows, at.Rows, at.Rows.TitleY, at.Step, foot+under, px)
+	if of.Refusal.Is() {
+		s.refused(of.Refusal, at)
+	} else {
+		s.Rows(of.Rows, at.Rows, at.Rows.TitleY, at.Step, foot+under, px)
+		s.chart(of.Chart, at.Chart)
+	}
 	if at.Warning.Room > 0 {
 		s.warned(of.Warning, at.Warning, at.Grounds.TitleY-warnedStep)
 	}
@@ -45,18 +50,31 @@ func (s *sheet) experiment(of application.ExperimentPage, at layout.Experiment) 
 	} else {
 		s.Para(of.Ideal, image.Pt(at.Ideal.X, at.Ideal.TitleY), at.Ideal.Room, labLines, labWordPx, labIdealGap)
 	}
-	if at.Warning.Room == 0 {
+	if at.Warning.Room == 0 && of.Warning.Words != "" {
 		s.warned(of.Warning, atlas.Column{X: at.Grounds.X, Room: at.Grounds.Room, TitleY: y + under/2}, s.g.End())
 	}
 	if last := y - labStep; last > s.g.End() {
 		s.Cut = append(s.Cut, "what is under the results")
 	}
-	s.chart(of.Chart, at.Chart)
 	var own []atlas.Button
 	for _, o := range of.Others {
 		own = append(own, atlas.Button{Label: o.Name(), Act: SeeExperiment, At: int(o)})
 	}
 	s.Pressed(s.g.Laboratory.Buttons, append(own, atlas.Button{Label: "Reset", Act: ResetExperiment})...)
+}
+
+// refused says that there is no answer in the place of the figures and why in that of the chart.
+func (s *sheet) refused(of application.Refusal, at layout.Experiment) {
+	const widePx, tallPx, step, apart = 66, 76, 58, 30
+	px := tallPx
+	if s.g.Wide() {
+		px = widePx
+	}
+	s.Label(of.Head, image.Pt(at.Rows.X, at.Rows.TitleY), at.Rows.Room, px, canvas.SansBold, canvas.Start)
+	y := at.Says.TitleY
+	for _, one := range of.Says {
+		y = s.Para(one, image.Pt(at.Says.X, y), at.Says.Room, labLines, atlas.LongPx, step) + apart
+	}
 }
 
 // warnedStep is between the lines of a warning.

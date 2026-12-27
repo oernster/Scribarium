@@ -16,6 +16,8 @@ type laboratoryPainter interface {
 	Capillary(h worded.Head, of application.CapillaryPage) atlas.Drawn
 	Flow(h worded.Head, of application.FlowPage) atlas.Drawn
 	Bending(h worded.Head, of application.BendingPage) atlas.Drawn
+	Soaking(h worded.Head, of application.SoakingPage) atlas.Drawn
+	Pressing(h worded.Head, of application.PressingPage) atlas.Drawn
 }
 
 func (a *pages) laboratory(p Painter, _ string) atlas.Drawn {
@@ -26,6 +28,10 @@ func (a *pages) laboratory(p Painter, _ string) atlas.Drawn {
 		return p.Flow(h, a.desk.TheFlow())
 	case application.StripBending:
 		return p.Bending(h, a.desk.TheBending())
+	case application.InkSoaking:
+		return p.Soaking(h, a.desk.TheSoaking())
+	case application.PressureDrag:
+		return p.Pressing(h, a.desk.ThePressing())
 	default:
 		return p.Laboratory(h, a.desk.TheLaboratory())
 	}

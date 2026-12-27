@@ -15,11 +15,12 @@ const (
 	Surfaces
 	Science
 	Laboratory
+	MyDesk
 	subjects
 )
 
 // Subjects are those with a tile on the front page, in the order of the tiles (FR-001).
-var Subjects = []Subject{Collection, Mechanisms, Timeline, Makers, Inks, Surfaces, Science, Laboratory}
+var Subjects = []Subject{Collection, Mechanisms, Timeline, Makers, Inks, Surfaces, Science, Laboratory, MyDesk}
 
 // Page is what is showing with where each subject was left since the app opened. A bookmark is
 // one with its own subject's place alone. What is kept has the names of its fields, so a new
@@ -34,6 +35,7 @@ type Page struct {
 	Surfaces   SurfacesAt
 	Science    ScienceAt
 	Laboratory LaboratoryAt
+	MyDesk     MyDeskAt
 }
 
 // Of is the subject showing; At the page with another in its place.
@@ -63,6 +65,8 @@ func (p Page) With(from Page) Page {
 		p.Science = from.Science
 	case Laboratory:
 		p.Laboratory = p.Laboratory.with(from.Laboratory)
+	case MyDesk:
+		p.MyDesk = from.MyDesk.settled()
 	}
 	return p
 }

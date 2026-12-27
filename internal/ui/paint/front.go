@@ -36,6 +36,8 @@ func (p *Painter) Front(of application.FrontPage) atlas.Drawn {
 			s.scienceTile(t.Art)
 		case application.Laboratory:
 			s.laboratoryTile(t.Art)
+		case application.MyDesk:
+			s.myDeskTile(t.Art)
 		}
 		mid := t.Box.Min.X + t.Box.Dx()/2
 		s.Label(subject.String(), image.Pt(mid, t.NameY), t.Box.Dx()-nameAside, namePx, canvas.SansBold, canvas.Middle)
@@ -51,33 +53,86 @@ func (s *sheet) lines(words string, room int, st canvas.Style, most, least int) 
 	return s.Broken(words, room, px, st), px
 }
 
-// day draws the object of the day in its box, all of which opens its page. Where a name or a date
-// takes a second line, the photograph gives up its room.
+// day draws the object of the day in its box, all of which opens its page.
 func (p *Painter) day(s *sheet, of application.DayTile) {
 	const (
 		headingPx, namePx, leastName = 42, 54, 42
 		fromPx, leastFrom            = 36, 34
-		nameStep, fromStep           = 48, 40
-		toldPx, step, most           = 36, 44, 4
 	)
 	at := s.g.Day
+	a := canvas.Start
+	if at.Under {
+		a = canvas.Middle
+	}
 	s.Card(at.Box)
-	s.Label(application.DayHeading, image.Pt(at.Heading.X, at.Heading.TitleY), at.Heading.Room, headingPx, canvas.SansBold, canvas.Middle)
+	s.Label(application.DayHeading, image.Pt(at.Heading.X, at.Heading.TitleY), at.Heading.Room, headingPx, canvas.SansBold, a)
 	if of.ID == "" {
 		return
 	}
-	name, nameIn := s.lines(of.Name, at.Name.Room, canvas.SerifBold, namePx, leastName)
-	from, fromIn := s.lines(of.Date+", "+of.Museum, at.From.Room, canvas.Sans, fromPx, leastFrom)
-	fromUp := (len(from) - 1) * fromStep
-	nameUp := fromUp + (len(name)-1)*nameStep
-	at.Photo.Max.Y -= nameUp
-	s.Photographs(p.photographs, false, false, atlas.Shown{Key: of.ID, Held: true, Box: at.Photo})
-	for i, l := range name {
-		s.Label(l, image.Pt(at.Name.X, at.Name.TitleY-nameUp+i*nameStep), at.Name.Room, nameIn, canvas.SerifBold, canvas.Middle)
+	var w dayWords
+	w.name, w.nameIn = s.lines(of.Name, at.Name.Room, canvas.SerifBold, namePx, leastName)
+	w.from, w.fromIn = s.lines(of.Date+", "+of.Museum, at.From.Room, canvas.Sans, fromPx, leastFrom)
+	w.told = of.Told
+	photo := s.dayUnder
+	if !at.Under {
+		photo = s.dayBeside
 	}
-	for i, l := range from {
-		s.Label(l, image.Pt(at.From.X, at.From.TitleY-fromUp+i*fromStep), at.From.Room, fromIn, canvas.Sans, canvas.Middle)
-	}
-	s.Para(of.Told, image.Pt(at.Told.X, at.Told.TitleY), at.Told.Room, most, toldPx, step)
+	s.Photographs(p.photographs, false, false, atlas.Shown{Key: of.ID, Held: true, Box: photo(w)})
 	s.Spot(at.Box, SeeDay, 0)
+}
+
+// dayWords are the words of the object of the day in their lines.
+type dayWords struct {
+	name, from     []string
+	nameIn, fromIn int
+	told           string
+}
+
+// How the sentence of the object of the day is drawn.
+const (
+	dayPx    = 36
+	dayStep  = 46
+	dayClose = 41 // of a long one
+)
+
+// dayUnder draws them under the photograph and answers where that is: where a name or a date takes
+// a second line, the photograph gives up its room.
+func (s *sheet) dayUnder(w dayWords) image.Rectangle {
+	const nameStep, fromStep, most = 48, 40, 5
+	at := s.g.Day
+	fromUp := (len(w.from) - 1) * fromStep
+	nameUp := fromUp + (len(w.name)-1)*nameStep
+	at.Photo.Max.Y -= nameUp
+	for i, l := range w.name {
+		s.Label(l, image.Pt(at.Name.X, at.Name.TitleY-nameUp+i*nameStep), at.Name.Room, w.nameIn, canvas.SerifBold, canvas.Middle)
+	}
+	for i, l := range w.from {
+		s.Label(l, image.Pt(at.From.X, at.From.TitleY-fromUp+i*fromStep), at.From.Room, w.fromIn, canvas.Sans, canvas.Middle)
+	}
+	s.Para(w.told, image.Pt(at.Told.X, at.Told.TitleY), at.Told.Room, most, dayPx, dayStep)
+	return at.Photo
+}
+
+// dayBeside draws them beside the photograph, one under another.
+func (s *sheet) dayBeside(w dayWords) image.Rectangle {
+	const nameOver, fromStep, toFrom, toTold = 12, 44, 60, 70
+	at := s.g.Day
+	y, nameStep := at.Name.TitleY, w.nameIn+nameOver
+	for i, l := range w.name {
+		s.Label(l, image.Pt(at.Name.X, y+i*nameStep), at.Name.Room, w.nameIn, canvas.SerifBold, canvas.Start)
+	}
+	y += (len(w.name)-1)*nameStep + toFrom
+	for i, l := range w.from {
+		s.Label(l, image.Pt(at.From.X, y+i*fromStep), at.From.Room, w.fromIn, canvas.Sans, canvas.Start)
+	}
+	y += (len(w.from)-1)*fromStep + toTold
+	px, step := dayPx, dayStep
+	ends := func() int { return y + (len(s.Broken(w.told, at.Told.Room, px, canvas.Sans))-1)*step }
+	if ends() > at.Photo.Max.Y {
+		px, step = atlas.AxisPx, dayClose
+	}
+	if ends() <= at.Photo.Max.Y { // else its name fills the box; its page tells the rest
+		s.Para(w.told, image.Pt(at.Told.X, y), at.Told.Room, 1+(at.Photo.Max.Y-y)/step, px, step)
+	}
+	return at.Photo
 }

@@ -47,14 +47,17 @@ passed.
 
 `internal/domain`: the laboratory's results agree with reference values worked out apart from the
 app in 60 digits; a setting stays within its limits; a family, a kind and a maker find their
-objects; a moment and a life stand where their dates put them.
+objects; a moment and a life stand where their dates put them; an entry holds only what could have
+been entered.
 
 `internal/application`: every page's words for every subject; the object of the day, each of them
-once before any comes again; what every page leads to; bookmarks from an older or a damaged file.
+once before any comes again; what every page leads to; bookmarks from an older or a damaged file; a pen, an ink, a paper and a
+session entered, changed, deleted and refused where they cannot be written.
 
 `internal/infrastructure`: what is built in reads back whole, holds no scraps of its sources'
 markup and points at nothing Scribarium has not; damaged data is refused; a still that is left out
-takes every way to it along.
+takes every way to it along. The reader's entries are there after a restart; a damaged file of them
+is set aside.
 
 `internal/ui/layout`: what stands on a page stands apart from the rest of it.
 

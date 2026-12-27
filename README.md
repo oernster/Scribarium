@@ -1,6 +1,6 @@
 # Scribarium
 
-![The front page in landscape: the object of the day beside the eight subjects](cmd/screenshot/testdata/scribarium-front-landscape.png)
+![The front page in landscape: the object of the day beside the nine tiles](cmd/screenshot/testdata/scribarium-front-landscape.png)
 
 *The app's own screens, drawn by `cmd/screenshot`. Held the other way round, the
 tablet shows the [portrait page](cmd/screenshot/testdata/scribarium-front-portrait.png).
@@ -41,8 +41,11 @@ wonders how a pen fills, why ink climbs a slit or who first put a ball in a poin
 - **Inks:** 24, from soot to gel, with what sources measured of them.
 - **Surfaces:** 20, from clay to electronic paper.
 - **Science:** 35 principles, with a chart of how hard pencil leads are.
-- **Laboratory:** a liquid in a narrow tube, flow in a channel and the bending of a strip. Set the
-  figures and see the answer.
+- **Laboratory:** a liquid in a narrow tube, flow in a channel, the bending of a strip, ink soaking
+  along paper and the pressure and drag of a point. Set the figures and see the answer.
+- **My desk:** your own pens, inks and papers, named by hand or typed, with a note about each. Write
+  down a session: which pen, ink and paper, how it flowed, felt and feathered, up to five stars
+  and a sample in your own hand. A pen's page lists the sessions with it.
 - **Object of the day** on the front page.
 - **Find** any of them by name, accents or not.
 - **Notes by hand** about any one of them.
@@ -54,7 +57,8 @@ wonders how a pen fills, why ink climbs a slit or who first put a ball in a poin
 Every page says what stands behind it: Sources, Measured, Worked out or Schematic. What no source
 gives is written "not known". The objects are what open collections hold, so they do not stand for
 the whole world. The laboratory is of ideal tubes and strips: it does not tell how a real pen
-writes. The ink on the screen is not the colour of the ink it tells of.
+writes. The ink on the screen is not the colour of the ink it tells of. A sample on My desk is drawn
+on the tablet: it does not show what your ink looks like on paper.
 
 It asks for no account and uses no AI. Nothing leaves the tablet but the
 requests for an article you ask to read. Each names the app, its version and

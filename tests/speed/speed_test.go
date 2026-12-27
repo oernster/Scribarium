@@ -15,6 +15,7 @@ import (
 	"remarkablepro-common/ui/screens"
 
 	"scribarium/internal/application"
+	"scribarium/internal/domain/desk"
 	"scribarium/internal/infrastructure/packed"
 	"scribarium/internal/ui/layout"
 	"scribarium/internal/ui/paint"
@@ -91,6 +92,11 @@ func BenchmarkPages(b *testing.B) {
 		{"capillary", func() { d.SeeExperiment(application.CapillaryRise) }, func(p *paint.Painter) atlas.Drawn { return p.Capillary(d.Head(), d.TheCapillary()) }},
 		{"flow", func() { d.SeeExperiment(application.ChannelFlow) }, func(p *paint.Painter) atlas.Drawn { return p.Flow(d.Head(), d.TheFlow()) }},
 		{"bending", func() { d.SeeExperiment(application.StripBending) }, func(p *paint.Painter) atlas.Drawn { return p.Bending(d.Head(), d.TheBending()) }},
+		{"soaking", func() { d.SeeExperiment(application.InkSoaking) }, func(p *paint.Painter) atlas.Drawn { return p.Soaking(d.Head(), d.TheSoaking()) }},
+		{"pressing", func() { d.SeeExperiment(application.PressureDrag) }, func(p *paint.Painter) atlas.Drawn { return p.Pressing(d.Head(), d.ThePressing()) }},
+		{"my desk, sessions", func() { d.Show(application.MyDesk) }, func(p *paint.Painter) atlas.Drawn { return p.MyDesk(d.Head(), d.TheDesk(), 0) }},
+		{"my desk, pens", func() { d.SeeMyThings(desk.Pen) }, func(p *paint.Painter) atlas.Drawn { return p.MyDesk(d.Head(), d.TheDesk(), 0) }},
+		{"my desk, adding", func() { d.AddThing(desk.Pen) }, func(p *paint.Painter) atlas.Drawn { return p.Entering(d.Head(), d.TheEntry()) }},
 	}
 	size := image.Pt(layout.Portrait.Width, layout.Portrait.Height)
 	surface := make([]byte, qtfb.Bytes(size))

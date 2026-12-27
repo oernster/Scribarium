@@ -37,7 +37,7 @@ func same[T comparable](t *testing.T, what string, got, want T) {
 	}
 }
 
-// FR-001: eight subjects, each opened by its own tile, in the order of the drawings, with the
+// FR-001: nine subjects, each opened by its own tile, in the order of the drawings, with the
 // lines the drawings have.
 func TestTheSubjects(t *testing.T) {
 	t.Parallel()
@@ -52,7 +52,7 @@ func TestTheSubjects(t *testing.T) {
 	}
 	// A still that is left out (FR-033) lowers how many mechanisms are drawn.
 	drawn := len(d.Mechanisms.All())
-	same(t, "the tiles", strings.Join(said, "; "), fmt.Sprintf("Collection: 158 objects, 81 kinds; Mechanisms: %d drawn, 9 by stages; Timeline: 118 moments; Makers: 40 people and firms; Inks: 24, soot to gel; Surfaces: 20, clay to e-paper; Science: 35 principles; Laboratory: rise, flow, bending", drawn))
+	same(t, "the tiles", strings.Join(said, "; "), fmt.Sprintf("Collection: 158 objects, 81 kinds; Mechanisms: %d drawn, 9 by stages; Timeline: 118 moments; Makers: 40 people and firms; Inks: 24, soot to gel; Surfaces: 20, clay to e-paper; Science: 35 principles; Laboratory: five experiments; My desk: your pens and inks", drawn))
 }
 
 // FR-009: every start shows the front page, with the settings every experiment starts with.
@@ -61,7 +61,7 @@ func TestOpensOnTheFrontPage(t *testing.T) {
 	d := opened(Page{Subject: Timeline})
 	same(t, "the first page", d.Page().Subject, Front)
 	same(t, "nothing stands round it", d.Head(), atlas.Head{})
-	same(t, "a tube of 0.1 mm", d.Page().Laboratory, LaboratoryAt{Rise: laboratory.FirstRise, Flow: laboratory.FirstFlow, Bending: laboratory.FirstBending})
+	same(t, "a tube of 0.1 mm", d.Page().Laboratory, LaboratoryAt{Rise: laboratory.FirstRise, Flow: laboratory.FirstFlow, Bending: laboratory.FirstBending, Soaking: laboratory.FirstSoaking, Pressing: laboratory.FirstPressing})
 	d.Show(Collection)
 	d.Contents()
 	same(t, "back on it", d.Page().Subject, Front)
@@ -72,7 +72,7 @@ func TestOpensOnTheFrontPage(t *testing.T) {
 func TestEachSubjectsPage(t *testing.T) {
 	t.Parallel()
 	d := opened()
-	for s, kind := range map[Subject]string{Collection: "Sources", Mechanisms: "Schematic", Timeline: "Sources", Makers: "Sources", Inks: "Sources", Surfaces: "Sources", Science: "Schematic", Laboratory: "Worked out"} {
+	for s, kind := range map[Subject]string{Collection: "Sources", Mechanisms: "Schematic", Timeline: "Sources", Makers: "Sources", Inks: "Sources", Surfaces: "Sources", Science: "Schematic", Laboratory: "Worked out", MyDesk: "Yours"} {
 		d.Show(s)
 		same(t, s.String(), d.Head().Kind, kind)
 		same(t, "its credit is said", d.Head().Credit != "", true)

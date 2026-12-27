@@ -15,6 +15,8 @@ var labKnobs = map[application.LaboratoryView][2]application.Knob{
 	application.CapillaryRise: {application.TubeKnob, application.GravityKnob},
 	application.ChannelFlow:   {application.ChannelKnob, application.ViscosityKnob},
 	application.StripBending:  {application.StripKnob, application.ForceKnob},
+	application.InkSoaking:    {application.PoreKnob, application.SoakThickKnob},
+	application.PressureDrag:  {application.PushKnob, application.FrictionKnob},
 }
 
 // labTaps is more than any setting has steps to its limit.
@@ -29,6 +31,13 @@ func (r rig) experiment() (application.ExperimentPage, atlas.Drawn) {
 	case application.ChannelFlow:
 		of := r.TheFlow()
 		return of.ExperimentPage, r.p.Flow(r.Head(), of)
+	case application.InkSoaking:
+		of := r.TheSoaking()
+		r.Letters(of.Says, of.Says+strings.Join(of.Refusal.Says, ""))
+		return of.ExperimentPage, r.p.Soaking(r.Head(), of)
+	case application.PressureDrag:
+		of := r.ThePressing()
+		return of.ExperimentPage, r.p.Pressing(r.Head(), of)
 	default:
 		of := r.TheBending()
 		return of.ExperimentPage, r.p.Bending(r.Head(), of)
@@ -58,7 +67,7 @@ func (r rig) tried() {
 	r.Fits(name, d)
 }
 
-// FR-070: the page of the three experiments holds its words.
+// FR-070: the page of the experiments holds its words.
 func TestLaboratoryFits(t *testing.T) {
 	over(t, func(r rig) {
 		r.Show(application.Laboratory)
@@ -69,7 +78,7 @@ func TestLaboratoryFits(t *testing.T) {
 // FR-071, FR-072: each experiment holds its words at every step of every setting, the rest as
 // they start.
 func TestEveryStepFits(t *testing.T) {
-	const views = 3
+	const views = 5
 	parted(t, views, func(r rig, part int) {
 		v := application.CapillaryRise + application.LaboratoryView(part)
 		r.SeeExperiment(v)

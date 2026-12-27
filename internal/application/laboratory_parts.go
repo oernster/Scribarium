@@ -18,8 +18,18 @@ type ExperimentPage struct {
 	Grounds  Grounds
 	Ideal    string // what it does not tell (FR-080)
 	Chart    Chart
+	Refusal  Refusal // in the place of the rows and the chart where the formula has no answer
 	Others   []LaboratoryView
 }
+
+// Refusal says why there is no answer; one with no head is none.
+type Refusal struct {
+	Head string
+	Says []string
+}
+
+// Is says that there is one.
+func (r Refusal) Is() bool { return r.Head != "" }
 
 // Warning is where a formula stops holding: Now says that the settings are past that. One with
 // no words is not said.
@@ -57,10 +67,11 @@ type Doubt struct {
 	Words    string
 }
 
-// ChartPoint is one on the curve. Name is said over what it says; empty for none.
+// ChartPoint is one on the curve. The lines of Name are said over what it says; none for none.
 type ChartPoint struct {
-	At         [2]float64
-	Name, Says string
+	At   [2]float64
+	Name []string
+	Says string
 }
 
 // Scale runs From one value to another with a mark at each step.
@@ -153,9 +164,10 @@ func five(v float64) string {
 	return plain(d)
 }
 
-// spaced is a unit as it stands after a figure: a degree's sign has no space before it.
+// spaced is a unit as it stands after a figure: a degree's sign has no space before it, nor has a
+// number of nothing.
 func spaced(unit string) string {
-	if unit == "°" {
+	if unit == "°" || unit == "" {
 		return unit
 	}
 	return " " + unit

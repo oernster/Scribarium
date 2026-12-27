@@ -96,6 +96,8 @@ which hands it over through the `QTFB_KEY` variable. On the tablet it keeps:
 | The log | `/home/root/.cache/scribarium/scribarium.log` |
 | The bookmarks | `/home/root/.config/scribarium/state.json` |
 | The notes, one file for each thing written about | `/home/root/.config/scribarium/notes/` |
+| The reader's pens, inks and papers | `/home/root/.config/scribarium/desk.json` |
+| The writing sessions | `/home/root/.config/scribarium/sessions.json`; the samples in `sessions/` beside it |
 
 ```powershell
 ssh root@<tablet address> "tail -n 40 /home/root/.cache/scribarium/scribarium.log"
@@ -140,7 +142,7 @@ the tests hold them to their rules.
 
 ## Removing it
 
-These delete the app, then everything it kept, bookmarks and notes included. They cannot
+These delete the app, then everything it kept: bookmarks, notes and all of My desk. They cannot
 be undone.
 
 ```powershell

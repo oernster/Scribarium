@@ -2,6 +2,7 @@ package application
 
 import (
 	"fmt"
+	"slices"
 
 	"remarkablepro-common/application/atlas"
 	"remarkablepro-common/application/credits"
@@ -19,15 +20,19 @@ const (
 	CapillaryRise
 	ChannelFlow
 	StripBending
+	InkSoaking
+	PressureDrag
 	laboratoryViews
 )
 
 // LaboratoryAt is where the reader is among the experiments, with the settings of each.
 type LaboratoryAt struct {
-	View    LaboratoryView
-	Rise    laboratory.RiseSet
-	Flow    laboratory.FlowSet
-	Bending laboratory.BendingSet
+	View     LaboratoryView
+	Rise     laboratory.RiseSet
+	Flow     laboratory.FlowSet
+	Bending  laboratory.BendingSet
+	Soaking  laboratory.SoakingSet
+	Pressing laboratory.PressingSet
 }
 
 // experiment is what is said of one wherever it is named. Asks is the question it answers; also
@@ -52,19 +57,26 @@ var experiments = [laboratoryViews]experiment{
 		name: "Bending", title: "Bending", asks: "How far does a pressed strip bend?", also: []string{"Strip"},
 		credit: "Formula: Wikipedia (Deflection, Second moment of area, Euler-Bernoulli beam theory), CC BY-SA 4.0.", from: StripKnob, to: ForceKnob,
 	},
+	InkSoaking: {
+		name: "Ink soaking", title: "Ink soaking", asks: "How far does a liquid soak along paper?", also: []string{"Pore", "Washburn"},
+		credit: "Formula: Wikipedia, Washburn's equation, CC BY-SA 4.0. Copy paper: Materials 13, 2754, CC BY 4.0.", from: PoreKnob, to: SoakThickKnob,
+	},
+	PressureDrag: {
+		name: "Pressure and drag", title: "Pressure and drag", asks: "How hard does a point press on the paper?", also: []string{"Friction"},
+		credit: "Formula: Wikipedia, Pressure and Friction, CC BY-SA 4.0.", from: PushKnob, to: FrictionKnob,
+	},
 }
+
+// inOrder is how the experiments stand on the page the subject opens on, a liquid's first.
+var inOrder = []LaboratoryView{CapillaryRise, InkSoaking, ChannelFlow, StripBending, PressureDrag}
 
 // Name is what the buttons to an experiment call it.
 func (v LaboratoryView) Name() string { return experiments[v].name }
 
-// Others are the experiments but v, in their order.
-func (v LaboratoryView) Others() (out []LaboratoryView) {
-	for o := CapillaryRise; o < laboratoryViews; o++ {
-		if o != v {
-			out = append(out, o)
-		}
-	}
-	return out
+// Beside are the experiments before v and after it, the last beside the first.
+func (v LaboratoryView) Beside() []LaboratoryView {
+	at, all := slices.Index(inOrder, v), len(inOrder)
+	return []LaboratoryView{inOrder[(at+all-1)%all], inOrder[(at+1)%all]}
 }
 
 // laboratoryTopic is the desk as this subject uses it.
@@ -112,7 +124,7 @@ func (t laboratoryTopic) Called() string {
 
 // Entries are the experiments, each with the settings it was left with.
 func (t laboratoryTopic) Entries() (out []atlas.Findable[Page]) {
-	for _, v := range AllExperiments.Others() {
+	for _, v := range inOrder {
 		out = append(out, atlas.Findable[Page]{
 			Name: v.Name(), Under: t.of.String(), Also: append([]string{experiments[v].title}, experiments[v].also...),
 			Page: Page{Subject: Laboratory, Laboratory: LaboratoryAt{View: v}},
@@ -127,6 +139,9 @@ var formulasFrom = []cited.Words{
 	{From: cited.Source{Name: cited.FromWiki + "Hagen-Poiseuille equation", Revision: 1375932864}}, {From: cited.Source{Name: cited.FromWiki + "Reynolds number", Revision: 1392477450}},
 	{From: cited.Source{Name: cited.FromWiki + "Deflection (engineering)", Revision: 1315389755}}, {From: cited.Source{Name: cited.FromWiki + "Second moment of area", Revision: 1342166681}},
 	{From: cited.Source{Name: cited.FromWiki + "Euler-Bernoulli beam theory", Revision: 1385426116}},
+	{From: cited.Source{Name: cited.FromWiki + "Washburn's equation", Revision: 1390551379}}, {From: cited.Source{Name: cited.FromWiki + "Pressure", Revision: 1393008146}},
+	{From: cited.Source{Name: cited.FromWiki + "Friction", Revision: 1390799154}},
+	{From: cited.Source{Name: "Materials 13, 2754", Address: "https://www.mdpi.com/1996-1944/13/12/2754", Licence: "CC BY 4.0"}},
 }
 
 func (t laboratoryTopic) Behind() (heading string, words []string) {
@@ -149,7 +164,7 @@ type LaboratoryPage struct{ Cards []ExperimentCard }
 
 // TheLaboratory is that page.
 func (d *Desk) TheLaboratory() (page LaboratoryPage) {
-	for _, v := range AllExperiments.Others() {
+	for _, v := range inOrder {
 		page.Cards = append(page.Cards, ExperimentCard{View: v, Name: v.Name(), Asks: experiments[v].asks})
 	}
 	return page

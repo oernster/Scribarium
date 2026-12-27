@@ -14,8 +14,8 @@ import (
 func TestTheFrontPageIsThatOfTheDrawing(t *testing.T) {
 	t.Parallel()
 	for l, want := range map[surface.Layout]struct{ day, photo, first, art, last image.Rectangle }{
-		surface.Landscape: {rect(40, 146, 1032, 864), rect(60, 218, 992, 468), rect(1088, 146, 508, 424), rect(1106, 164, 472, 282), rect(1612, 1026, 508, 424)},
-		surface.Portrait:  {rect(60, 146, 994, 914), rect(80, 218, 954, 518), rect(1070, 146, 489, 449), rect(1088, 164, 453, 307), rect(1070, 1541, 489, 449)},
+		surface.Landscape: {rect(40, 146, 822, 1304), rect(60, 222, 782, 834), rect(878, 146, 403, 424), rect(896, 164, 367, 282), rect(1716, 1026, 403, 424)},
+		surface.Portrait:  {rect(60, 146, 1499, 728), rect(80, 166, 820, 688), rect(60, 890, 489, 356), rect(78, 908, 453, 214), rect(1070, 1634, 489, 356)},
 	} {
 		g := For(l)
 		if len(g.Front) != len(application.Subjects) {

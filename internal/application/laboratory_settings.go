@@ -32,6 +32,15 @@ const (
 	ThickKnob
 	StiffnessKnob
 	ForceKnob
+
+	PoreKnob
+	SoakTensionKnob
+	SoakAngleKnob
+	SoakThickKnob
+
+	PushKnob
+	PointKnob
+	FrictionKnob
 	Knobs // how many there are
 )
 
@@ -84,6 +93,15 @@ var knobs = [Knobs]struct {
 	ThickKnob:     {"Thickness", "mm", laboratory.ThickHundredths, 100, ladder{{30, 2}, {60, 5}}},
 	StiffnessKnob: {"Stiffness", "GPa", laboratory.StiffnessGigapascals, 1, ladder{{250, 10}}},
 	ForceKnob:     {"Force on the end", "N", laboratory.ForceHundredths, 100, ladder{{10, 1}, {100, 5}}},
+
+	PoreKnob:        {"Pore radius", "µm", laboratory.PoreTenths, 10, ladder{{10, 1}, {50, 5}, {200, 10}}},
+	SoakTensionKnob: {"Surface tension", "mN/m", laboratory.TensionHundreds, 100, ladder{{7600, 200}}},
+	SoakAngleKnob:   {"Contact angle", "°", laboratory.SoakDegrees, 1, ladder{{120, 5}}},
+	SoakThickKnob:   {"Viscosity", "mPa·s", laboratory.SoakThickTenths, 10, ladder{{20, 1}, {100, 10}, {1000, 100}}},
+
+	PushKnob:     {"Force", "N", laboratory.PushTenths, 10, ladder{{10, 1}, {50, 5}}},
+	PointKnob:    {"Width of the point", "mm", laboratory.PointHundredths, 100, ladder{{50, 5}, {200, 10}}},
+	FrictionKnob: {"Friction number", "", laboratory.FrictionHundreds, 100, ladder{{50, 5}, {150, 10}}},
 }
 
 // knob is where a setting is kept.
@@ -92,6 +110,8 @@ func (at *LaboratoryAt) knob(k Knob) *int {
 		TubeKnob: &at.Rise.Radius, TensionKnob: &at.Rise.Tension, AngleKnob: &at.Rise.Angle, DensityKnob: &at.Rise.Heavier, GravityKnob: &at.Rise.Gravity,
 		ChannelKnob: &at.Flow.Radius, LengthKnob: &at.Flow.Length, PressureKnob: &at.Flow.Pressure, ViscosityKnob: &at.Flow.Viscosity,
 		StripKnob: &at.Bending.Length, WideKnob: &at.Bending.Wide, ThickKnob: &at.Bending.Thick, StiffnessKnob: &at.Bending.Stiffness, ForceKnob: &at.Bending.Force,
+		PoreKnob: &at.Soaking.Radius, SoakTensionKnob: &at.Soaking.Tension, SoakAngleKnob: &at.Soaking.Angle, SoakThickKnob: &at.Soaking.Viscosity,
+		PushKnob: &at.Pressing.Force, PointKnob: &at.Pressing.Wide, FrictionKnob: &at.Pressing.Friction,
 	}[k]
 }
 
@@ -110,6 +130,7 @@ func (d *Desk) Change(k Knob, way int) {
 func (d *Desk) ResetExperiment() {
 	d.page.Laboratory = d.page.Laboratory.with(LaboratoryAt{
 		View: d.page.Laboratory.View, Rise: laboratory.FirstRise, Flow: laboratory.FirstFlow, Bending: laboratory.FirstBending,
+		Soaking: laboratory.FirstSoaking, Pressing: laboratory.FirstPressing,
 	})
 }
 
@@ -123,6 +144,12 @@ func (at LaboratoryAt) mended() LaboratoryAt {
 	}
 	if !at.Bending.Holds() {
 		at.Bending = laboratory.FirstBending
+	}
+	if !at.Soaking.Holds() {
+		at.Soaking = laboratory.FirstSoaking
+	}
+	if !at.Pressing.Holds() {
+		at.Pressing = laboratory.FirstPressing
 	}
 	return at
 }
@@ -138,6 +165,10 @@ func (at LaboratoryAt) with(from LaboratoryAt) LaboratoryAt {
 		at.Flow = cmp.Or(from.Flow, at.Flow)
 	case StripBending:
 		at.Bending = cmp.Or(from.Bending, at.Bending)
+	case InkSoaking:
+		at.Soaking = cmp.Or(from.Soaking, at.Soaking)
+	case PressureDrag:
+		at.Pressing = cmp.Or(from.Pressing, at.Pressing)
 	}
 	return at
 }

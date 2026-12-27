@@ -128,18 +128,14 @@ func ball(c canvas.Canvas) {
 	pointed(c, arc[len(arc)-3], arc[len(arc)-1], thin, head, theme.Black)
 }
 
-// laboratoryTile shows a liquid that flows through a channel over a strip that is pressed.
+// laboratoryTile shows a liquid that flows through a channel over two points that are pressed.
 func (s *sheet) laboratoryTile(r image.Rectangle) {
 	const (
-		channelTall, rest, drop, push = 44, 68, 22, 50 // in hundredths
-		held, room, thick             = 74, 130, 22
-		width, head, aside, over      = 9, 26, 8, 16
-		lines                         = 5
+		channelTall, pressedFrom = 40, 47 // in hundredths
+		lines                    = 3
 	)
 	s.channel(share(r, 0, 0, hundred, channelTall), lines, 1)
-	from := [2]float64{float64(r.Min.X + held), float64(r.Min.Y + r.Dy()*rest/hundred)}
-	end := s.strip(from, float64(r.Dx()-room), thick, float64(r.Dy()*drop/hundred))
-	pointed(s.Canvas, [2]float64{end[0] - aside, float64(r.Min.Y + r.Dy()*push/hundred)}, [2]float64{end[0] - aside, end[1] - over}, width, head, theme.Press)
+	s.pressed(share(r, 0, pressedFrom, hundred, hundred))
 }
 
 // channelWall is how thick the wall of one so high is drawn.

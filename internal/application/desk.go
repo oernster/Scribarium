@@ -6,7 +6,6 @@ package application
 import (
 	"remarkablepro-common/application/atlas"
 	"remarkablepro-common/application/logging"
-	"remarkablepro-common/domain/dates"
 
 	"scribarium/internal/domain/collection"
 	"scribarium/internal/domain/makers"
@@ -27,21 +26,20 @@ type Sources struct {
 	Science    *science.List
 }
 
-// Own is what the app asks of the tablet itself. Today is the day by its clock.
-type Own struct{ Today func() dates.Date }
-
 // Desk is what is showing. Only the run loop uses it.
 type Desk struct {
 	Sources
 	*atlas.Desk[Subject, Page]
 	page Page
 	own  Own
+	mine *mine
 }
 
 // Open is the desk on the front page with each subject as it first shows (FR-009) and the
 // bookmarks. A state that cannot be read is logged and leaves none of them.
 func Open(from Sources, own Own, store atlas.Store[Page], books atlas.Notebooks, log logging.Logger) *Desk {
 	d := &Desk{Sources: from, own: own}
+	d.openMine(books, log)
 	d.Desk = atlas.Open(atlas.Seam[Subject, Page]{
 		Page: &d.page, Subjects: Subjects, Topic: d.topic, NotFor: notFor,
 		On: func(p Page) atlas.Topic[Page] { return d.on(p).topic(p.Subject) },
@@ -80,6 +78,8 @@ func (d *Desk) topic(s Subject) atlas.Topic[Page] {
 		return scienceTopic{rest}
 	case Laboratory:
 		return laboratoryTopic{rest}
+	case MyDesk:
+		return deskTopic{rest}
 	}
 	return nil
 }

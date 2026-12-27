@@ -32,6 +32,7 @@ type Painter interface {
 	surfacesPainter
 	sciencePainter
 	laboratoryPainter
+	deskPainter
 }
 
 // Deps are the collaborators the composition root hands over.
@@ -54,6 +55,7 @@ type pages struct {
 	desk     *application.Desk
 	painters loop.Painters[Painter]
 	view     view
+	alters   bool // whether a box written in changed something else on its page
 }
 
 // New builds the run loop, opening on the front page (FR-009).
@@ -91,6 +93,8 @@ func (a *pages) Page(l surface.Layout, says string) atlas.Drawn {
 		return a.science(p, says)
 	case application.Laboratory:
 		return a.laboratory(p, says)
+	case application.MyDesk:
+		return a.myDesk(p, says)
 	}
 	return p.Front(a.desk.TheFront())
 }
@@ -117,6 +121,8 @@ func (a *pages) Tap(l surface.Layout, s atlas.Spot, at image.Point) {
 		a.scienceTap(p, s, at)
 	case paint.LaboratoryActs:
 		a.laboratoryTap(p, s, at)
+	case paint.MyDeskActs:
+		a.myDeskTap(p, s, at)
 	case paint.SeeDay:
 		a.desk.SeeObject(a.desk.TheFront().Day.ID)
 	}

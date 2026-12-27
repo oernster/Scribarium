@@ -68,7 +68,7 @@ func TestFinding(t *testing.T) {
 func TestTheActsStayApart(t *testing.T) {
 	t.Parallel()
 	seen := map[atlas.Act]bool{0: true}
-	for _, a := range []atlas.Act{paint.CollectionActs, paint.ObjectActs, paint.MechanismsActs, paint.TimelineActs, paint.MakersActs, paint.InksActs, paint.SurfacesActs, paint.ScienceActs, paint.LaboratoryActs, paint.FrontActs} {
+	for _, a := range []atlas.Act{paint.CollectionActs, paint.ObjectActs, paint.MechanismsActs, paint.TimelineActs, paint.MakersActs, paint.InksActs, paint.SurfacesActs, paint.ScienceActs, paint.LaboratoryActs, paint.MyDeskActs, paint.FrontActs} {
 		if seen[a] || a.Block() != a {
 			t.Errorf("%d is no block of its own", a)
 		}

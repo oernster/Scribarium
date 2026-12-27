@@ -19,6 +19,7 @@ const (
 	SurfacesActs
 	ScienceActs
 	LaboratoryActs
+	MyDeskActs
 	FrontActs
 )
 
@@ -39,6 +40,7 @@ func init() {
 		{application.Timeline, "Timeline", application.Makers}, {application.Makers, "Makers", application.Timeline},
 		{application.Inks, "Inks", application.Surfaces}, {application.Surfaces, "Surfaces", application.Inks},
 		{application.Science, "Science", application.Laboratory}, {application.Laboratory, "Experiments", application.Science},
+		{application.MyDesk, "My desk", application.Laboratory},
 	} {
 		firsts.Control[int(of.from)] = atlas.Control{Label: of.first, Nav: atlas.NavFirst}
 		firsts.Onward[int(of.from)] = atlas.Control{Label: of.on.String(), Act: atlas.Open, At: slices.Index(application.Subjects, of.on)}

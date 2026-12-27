@@ -10,7 +10,7 @@ import (
 )
 
 // The knobs of each experiment, the first and the last.
-var labKnobs = map[LaboratoryView][2]Knob{CapillaryRise: {TubeKnob, GravityKnob}, ChannelFlow: {ChannelKnob, ViscosityKnob}, StripBending: {StripKnob, ForceKnob}}
+var labKnobs = map[LaboratoryView][2]Knob{CapillaryRise: {TubeKnob, GravityKnob}, ChannelFlow: {ChannelKnob, ViscosityKnob}, StripBending: {StripKnob, ForceKnob}, InkSoaking: {PoreKnob, SoakThickKnob}, PressureDrag: {PushKnob, FrictionKnob}}
 
 // labTaps is more than any setting has steps to its limit.
 const labTaps = 100
@@ -33,6 +33,10 @@ func (d desk) experiment() ExperimentPage {
 		return d.TheCapillary().ExperimentPage
 	case ChannelFlow:
 		return d.TheFlow().ExperimentPage
+	case InkSoaking:
+		return d.TheSoaking().ExperimentPage
+	case PressureDrag:
+		return d.ThePressing().ExperimentPage
 	}
 	return d.TheBending().ExperimentPage
 }
@@ -50,21 +54,22 @@ func (d desk) result(i int) string {
 	return strings.Join(strings.Fields(r.Label+" "+r.Note+" "+r.Value), " ")
 }
 
-// FR-070, FR-003: the three experiments, each with a line; each page names its sources and leads to
-// the other two.
+// FR-070, FR-003: the five experiments, each with a line; each page names its sources and leads to
+// the one before it and the one after it, the last beside the first.
 func TestTheExperiments(t *testing.T) {
 	t.Parallel()
 	d := opened()
 	cards := d.TheLaboratory().Cards
-	same(t, "how many", len(cards), 3)
-	for i, name := range []string{"Capillary rise: How high does a liquid climb in a narrow tube?", "Flow: How much liquid does a narrow channel let through?", "Bending: How far does a pressed strip bend?"} {
+	same(t, "how many", len(cards), 5)
+	for i, name := range []string{"Capillary rise: How high does a liquid climb in a narrow tube?", "Ink soaking: How far does a liquid soak along paper?", "Flow: How much liquid does a narrow channel let through?", "Bending: How far does a pressed strip bend?", "Pressure and drag: How hard does a point press on the paper?"} {
 		same(t, "a card", cards[i].Name+": "+cards[i].Asks, name)
 		d.SeeExperiment(cards[i].View)
 		same(t, "its kind", d.Head().Kind, "Worked out")
 		same(t, "its credit", strings.HasPrefix(d.Head().Credit, "Formula: Wikipedia"), true)
 		of := d.experiment()
-		same(t, "its others", len(of.Others), 2)
-		same(t, "itself among them", of.Others[0] == cards[i].View || of.Others[1] == cards[i].View, false)
+		same(t, "how many beside it", len(of.Others), 2)
+		same(t, "the one before", of.Others[0], cards[(i+len(cards)-1)%len(cards)].View)
+		same(t, "the one after", of.Others[1], cards[(i+1)%len(cards)].View)
 		same(t, "what it takes for granted", of.Grounds.Granted != "" && of.Grounds.Letters != "" && len(of.Grounds.Formulas) > 0, true)
 		d.First()
 		same(t, "back on the list", d.Page().Laboratory.View, AllExperiments)
@@ -75,7 +80,7 @@ func TestTheExperiments(t *testing.T) {
 func TestWhatAnExperimentDoesNotTell(t *testing.T) {
 	t.Parallel()
 	d := opened()
-	for v, thing := range map[LaboratoryView]string{CapillaryRise: "tube", ChannelFlow: "channel", StripBending: "strip"} {
+	for v, thing := range map[LaboratoryView]string{CapillaryRise: "tube", ChannelFlow: "channel", StripBending: "strip", InkSoaking: "pore", PressureDrag: "point"} {
 		d.SeeExperiment(v)
 		same(t, v.Name(), d.experiment().Ideal, "Of an ideal "+thing+". It tells neither how much a pen writes nor how wide its line is nor what force is safe for a nib.")
 	}
@@ -89,6 +94,8 @@ func TestTheSettings(t *testing.T) {
 		"Tube radius 100 µm 5 to 1000", "Surface tension 72.74 mN/m 20 to 76", "Contact angle 0° the least: 0", "Density 998.2 kg/m³ 700 to 1300", "Gravity 9.80665 m/s² 1.62 to 24.79",
 		"Channel radius 50 µm 10 to 200", "Length 10 mm 1 to 100", "Pressure 1000 Pa −5000 to 5000", "Viscosity 2 mPa·s 0.5 to 1000",
 		"Free length 5 mm 2 to 15", "Width 1 mm 0.5 to 4", "Thickness 0.2 mm 0.1 to 0.6", "Stiffness 100 GPa 50 to 250", "Force on the end 0.05 N 0 to 1",
+		"Pore radius 1 µm 0.1 to 20", "Surface tension 72.74 mN/m 20 to 76", "Contact angle 0° the least: 0", "Viscosity 1 mPa·s 0.5 to 100",
+		"Force 1 N 0 to 5", "Width of the point 0.5 mm 0.1 to 2", "Friction number 0.2 0 to 1.5",
 	}
 	d := opened()
 	first := d.Page().Laboratory

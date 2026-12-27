@@ -19,6 +19,8 @@ const (
 	worked   = "Worked out"
 	// schematic is of a drawing of the app's own.
 	schematic = "Schematic"
+	// ofYours is of what the reader keeps of their own.
+	ofYours = "Yours"
 )
 
 const (
@@ -38,7 +40,7 @@ const (
 
 var names = [subjects]string{
 	Collection: "Collection", Mechanisms: "Mechanisms", Timeline: "Timeline", Makers: "Makers",
-	Inks: "Inks", Surfaces: "Surfaces", Science: "Science", Laboratory: "Laboratory",
+	Inks: "Inks", Surfaces: "Surfaces", Science: "Science", Laboratory: "Laboratory", MyDesk: "My desk",
 }
 
 func (s Subject) String() string { return names[s] }
@@ -55,7 +57,8 @@ func (d *Desk) under() (out [subjects]string) {
 		Inks:       fmt.Sprintf("%d, soot to gel", len(d.Inks.All())),
 		Surfaces:   fmt.Sprintf("%d, clay to e-paper", len(d.Surfaces.All())),
 		Science:    fmt.Sprintf("%d principles", len(d.Science.All())),
-		Laboratory: "rise, flow, bending",
+		Laboratory: "five experiments",
+		MyDesk:     "your pens and inks",
 	}
 }
 

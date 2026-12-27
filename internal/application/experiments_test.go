@@ -137,7 +137,7 @@ func TestHowFarAStripBends(t *testing.T) {
 	same(t, "the end", d.result(0), "The end moves 31.25 µm")
 	same(t, "the stress", d.result(1), "Stress at the root 37.5 MPa")
 	same(t, "the chart", of.Chart.Title, "Movement in µm, by thickness in mm")
-	same(t, "twice as thick", of.Chart.Points[1].Name+" "+of.Chart.Points[1].Says, "Twice as thick: 3.9063 µm")
+	same(t, "twice as thick", strings.Join(of.Chart.Points[1].Name, " ")+" "+of.Chart.Points[1].Says, "Twice as thick: 3.9063 µm")
 	thick := laboratory.FirstBending
 	thick.Thick = 40
 	d = labBending(thick)
