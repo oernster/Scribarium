@@ -1,0 +1,8 @@
+{
+  "id": "scribarium",
+  "name": "Scribarium",
+  "description": "The story of writing instruments, from clay to e-paper: pens, brushes and pencils from open collections, how they work, who made them, what they wrote with and on, with a laboratory of ink and nibs.",
+  "application": "scribarium",
+  "qtfb": true,
+  "supportsRotation": true
+}

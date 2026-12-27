@@ -1,0 +1,15 @@
+[
+{"ID": "pressed-and-incised", "Name": "Pressed and incised", "Whole": "Pressed and incised marks", "Marks": "a dent or a scratch", "Object": "the-metropolitan-museum-of-art-86-11-251"},
+{"ID": "brushes", "Name": "Brushes", "Whole": "Brushes and their ink", "Marks": "ink from a soft brush", "Object": "the-metropolitan-museum-of-art-02-18-623a-c"},
+{"ID": "reed-pens-and-quills", "Name": "Reed pens and quills", "Whole": "Reed pens and quills", "Marks": "a cut reed or feather", "Object": "norsk-folkemuseum-nf-1914-0455"},
+{"ID": "dip-pens", "Name": "Dip pens", "Whole": "Metal and glass dip pens", "Marks": "a nib dipped in ink", "Object": "rijksmuseum-ng-698-9-c"},
+{"ID": "sticks-and-pencils", "Name": "Sticks and pencils", "Whole": "Dry sticks and cased cores", "Marks": "a core that wears away", "Object": "national-museum-of-african-ame-2015-249-8"},
+{"ID": "mechanical-pencils", "Name": "Mechanical pencils", "Whole": "Mechanical pencils", "Marks": "a lead that is moved on", "Object": "rijksmuseum-bk-1973-717"},
+{"ID": "reservoir-pens", "Name": "Reservoir pens", "Whole": "Reservoir pens", "Marks": "a nib with its own ink", "Object": "rijksmuseum-ng-698-10"},
+{"ID": "ball-pens", "Name": "Ball pens", "Whole": "Rolling-ball pens", "Marks": "a ball that rolls ink on", "Object": "mus-e-postes-restantes-id-0165"},
+{"ID": "porous-points", "Name": "Porous points", "Whole": "Porous points", "Marks": "ink through a porous tip", "Object": "national-museum-of-african-ame-2018-24-8ab"},
+{"ID": "drafting", "Name": "Drafting", "Whole": "Drafting and lettering", "Marks": "lines of an even width", "Object": "the-metropolitan-museum-of-art-41-160-67a-l"},
+{"ID": "copying", "Name": "Copying", "Whole": "Copying and remote writing", "Marks": "holes, dots or a far hand", "Object": "national-museum-of-american-hi-ga-89797-216086"},
+{"ID": "digital-pens", "Name": "Digital pens", "Whole": "Digital pens", "Marks": "a tip that is sensed", "Object": "computer-history-museum-pdp-1-light-pen-agr"},
+{"ID": "tools-of-the-desk", "Name": "Tools of the desk", "Whole": "Tools of the desk", "Marks": "no mark of their own", "Object": "the-metropolitan-museum-of-art-57-131-13a-c"}
+]
