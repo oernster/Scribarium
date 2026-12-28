@@ -17,10 +17,11 @@ var labKnobs = map[application.LaboratoryView][2]application.Knob{
 	application.StripBending:  {application.StripKnob, application.ForceKnob},
 	application.InkSoaking:    {application.PoreKnob, application.SoakThickKnob},
 	application.PressureDrag:  {application.PushKnob, application.FrictionKnob},
+	application.DepthOfColour: {application.StrengthKnob, application.DepthKnob},
 }
 
 // labTaps is more than any setting has steps to its limit.
-const labTaps = 100
+const labTaps = 150
 
 // experiment draws the one showing and answers the common part of its page.
 func (r rig) experiment() (application.ExperimentPage, atlas.Drawn) {
@@ -38,6 +39,10 @@ func (r rig) experiment() (application.ExperimentPage, atlas.Drawn) {
 	case application.PressureDrag:
 		of := r.ThePressing()
 		return of.ExperimentPage, r.p.Pressing(r.Head(), of)
+	case application.DepthOfColour:
+		of := r.TheColour()
+		r.Letters(of.Light, of.Light+of.Shows+of.Deep+of.Through)
+		return of.ExperimentPage, r.p.Colour(r.Head(), of)
 	default:
 		of := r.TheBending()
 		return of.ExperimentPage, r.p.Bending(r.Head(), of)
@@ -63,7 +68,7 @@ func (r rig) tried() {
 			}
 		}
 	}
-	r.Letters(name, strings.ReplaceAll(of.Grounds.Letters, "ℓ", "")+of.Grounds.Granted+of.Warning.Words+of.Ideal+of.Chart.Title)
+	r.Letters(name, strings.ReplaceAll(of.Grounds.Letters, "ℓ", "")+of.Grounds.Granted+of.Warning.Words+of.Ideal+of.Chart.Title+of.Chart.Short)
 	r.Fits(name, d)
 }
 
@@ -78,7 +83,7 @@ func TestLaboratoryFits(t *testing.T) {
 // FR-071, FR-072: each experiment holds its words at every step of every setting, the rest as
 // they start.
 func TestEveryStepFits(t *testing.T) {
-	const views = 5
+	views := len(labKnobs)
 	parted(t, views, func(r rig, part int) {
 		v := application.CapillaryRise + application.LaboratoryView(part)
 		r.SeeExperiment(v)

@@ -22,6 +22,9 @@ const (
 	StripBending
 	InkSoaking
 	PressureDrag
+	DepthOfColour
+	AgedPaper
+	PenTrace
 	laboratoryViews
 )
 
@@ -33,14 +36,16 @@ type LaboratoryAt struct {
 	Bending  laboratory.BendingSet
 	Soaking  laboratory.SoakingSet
 	Pressing laboratory.PressingSet
+	Colour   laboratory.ColourSet
 }
 
 // experiment is what is said of one wherever it is named. Asks is the question it answers; also
-// are other names it is found by; from and to are the first and the last of its knobs.
+// are other names it is found by; from and to are the first and the last of its knobs, which one
+// that is measured has none of. Basis is the word for its figures where they are not worked out.
 type experiment struct {
 	name, title, asks string
 	also              []string
-	credit            string
+	credit, basis     string
 	from, to          Knob
 }
 
@@ -65,10 +70,23 @@ var experiments = [laboratoryViews]experiment{
 		name: "Pressure and drag", title: "Pressure and drag", asks: "How hard does a point press on the paper?", also: []string{"Friction"},
 		credit: "Formula: Wikipedia, Pressure and Friction, CC BY-SA 4.0.", from: PushKnob, to: FrictionKnob,
 	},
+	DepthOfColour: {
+		name: "Depth of colour", title: "Depth of colour", asks: "How much light gets through a dye?", also: []string{"Dye", "Absorbance", "Beer-Lambert"},
+		credit: "Formula: Wikipedia, Beer-Lambert law and Transmittance, CC BY-SA 4.0.", from: StrengthKnob, to: DepthKnob,
+	},
+	AgedPaper: {
+		name: "Aged paper", title: "Aged paper", asks: "What does ink do to paper as it ages?", also: []string{"Folding strength"},
+		credit: "Republished courtesy of the National Institute of Standards and Technology. RP779, 1935.", basis: measured, from: Knobs,
+	},
+	PenTrace: {
+		name: "Trace of a pen", title: "Trace of a pen", asks: "How long, how fast and how hard did you write?", also: []string{"Handwriting", "Speed of a pen"},
+		credit: "Measured on this tablet by its own marker. Formula: Wikipedia, Speed, CC BY-SA 4.0.", basis: measuredHere, from: Knobs,
+	},
 }
 
-// inOrder is how the experiments stand on the page the subject opens on, a liquid's first.
-var inOrder = []LaboratoryView{CapillaryRise, InkSoaking, ChannelFlow, StripBending, PressureDrag}
+// inOrder is how the experiments stand on the page the subject opens on, a liquid's first,
+// those that are measured last.
+var inOrder = []LaboratoryView{CapillaryRise, InkSoaking, ChannelFlow, StripBending, PressureDrag, DepthOfColour, AgedPaper, PenTrace}
 
 // Name is what the buttons to an experiment call it.
 func (v LaboratoryView) Name() string { return experiments[v].name }
@@ -91,7 +109,12 @@ func (t laboratoryTopic) Heading() string {
 	return experiments[t.at()].title
 }
 
-func (t laboratoryTopic) Basis() string { return worked }
+func (t laboratoryTopic) Basis() string {
+	if t.at() == AllExperiments {
+		return workedOrMeasured
+	}
+	return or(experiments[t.at()].basis, worked)
+}
 
 func (t laboratoryTopic) Credits() string {
 	if t.at() == AllExperiments {
@@ -115,6 +138,9 @@ func (t laboratoryTopic) Called() string {
 	of := experiments[t.at()]
 	if t.at() == AllExperiments {
 		return t.of.String()
+	}
+	if of.from > of.to {
+		return of.name
 	}
 	if with := t.page.Laboratory.changed(of.from, of.to); with != "" {
 		return of.name + ": " + with
@@ -142,13 +168,17 @@ var formulasFrom = []cited.Words{
 	{From: cited.Source{Name: cited.FromWiki + "Washburn's equation", Revision: 1390551379}}, {From: cited.Source{Name: cited.FromWiki + "Pressure", Revision: 1393008146}},
 	{From: cited.Source{Name: cited.FromWiki + "Friction", Revision: 1390799154}},
 	{From: cited.Source{Name: "Materials 13, 2754", Address: "https://www.mdpi.com/1996-1944/13/12/2754", Licence: "CC BY 4.0"}},
+	{From: cited.Source{Name: cited.FromWiki + "Beer-Lambert law", Revision: 1392571181}}, {From: cited.Source{Name: cited.FromWiki + "Transmittance", Revision: 1387297475}},
+	{From: cited.Source{Name: cited.FromWiki + "Speed", Revision: 1391639062}},
+	{From: cited.Source{Name: "National Bureau of Standards: Research Paper 779", Address: "https://nvlpubs.nist.gov/nistpubs/jres/14/jresv14n4p463_A1b.pdf", Licence: "Republished courtesy of the National Institute of Standards and Technology"}},
 }
 
 func (t laboratoryTopic) Behind() (heading string, words []string) {
 	return t.of.String(), append([]string{
-		"Every result is worked out on the tablet by the formula its page shows. The formulas were tried against values worked out apart from this app. A result has five digits at most; what is taken for granted stands under each formula.",
+		"Every result but those of aged paper is worked out on the tablet by the formula its page shows. The formulas were tried against values worked out apart from this app. A result has five digits at most; what is taken for granted stands under each formula.",
 		fmt.Sprintf("The tube starts with water at 20 °C: a surface tension of %s and a density of %s. That density is the water's own, with nothing taken off for the air.",
 			TensionKnob.with(laboratory.FirstRise.Tension), DensityKnob.with(laboratory.FirstRise.Heavier)),
+		"What aged paper kept of its strength is a printed table of 1935, as it was measured then. The trace of a pen is measured by the marker while its page shows; nothing of it is kept unless you ask.",
 		"Everything was read on 26 December 2026.",
 	}, credits.Sources(append(formulasFrom[:len(formulasFrom):len(formulasFrom)], t.water()...))...)
 }

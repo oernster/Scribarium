@@ -36,14 +36,22 @@ func (p drawn) Pressing(h worded.Head, of application.PressingPage) atlas.Drawn 
 	return p.Said(p.Painter.Pressing(h, of), "pressing: %s", of.Rows[0].Value)
 }
 
+func (p drawn) Colour(h worded.Head, of application.ColourPage) atlas.Drawn {
+	return p.Said(p.Painter.Colour(h, of), "colour: %s", of.Through)
+}
+
+func (p drawn) Aged(h worded.Head, of application.AgedPage) atlas.Drawn {
+	return p.Said(p.Painter.Aged(h, of), "aged: %d", len(of.Papers))
+}
+
 // FR-001, FR-008: the subject opens from its tile, turns with the tablet and leads back to the
 // front page.
 func TestLaboratoryOpens(t *testing.T) {
 	t.Parallel()
 	r := opened(t, application.Laboratory)
-	r.Sees("laboratory: 5")
+	r.Sees("laboratory: 8")
 	r.Screen.Turn(t, surface.Landscape)
-	r.Sees("laboratory: 5")
+	r.Sees("laboratory: 8")
 	r.Does(atlas.Go, atlas.NavContents)
 	r.Sees("front")
 }
@@ -53,7 +61,7 @@ func TestLaboratoryOpens(t *testing.T) {
 func TestTheExperiments(t *testing.T) {
 	t.Parallel()
 	r := opened(t, application.Laboratory)
-	r.Sees("laboratory: 5")
+	r.Sees("laboratory: 8")
 	r.Does(paint.SeeExperiment, int(application.StripBending))
 	r.Sees("bending: 31.25 µm")
 	r.Does(paint.StepMore, int(application.ForceKnob))
@@ -70,10 +78,18 @@ func TestTheExperiments(t *testing.T) {
 	r.Sees("soaking: Not drawn in")
 	r.Does(paint.SeeExperiment, int(application.CapillaryRise))
 	r.Sees("capillary")
+	r.Does(atlas.Go, atlas.NavFirst)
+	r.Sees("laboratory: 8")
 	r.Does(paint.SeeExperiment, int(application.PressureDrag))
 	r.Sees("pressing: 5.093 MPa")
+	r.Does(paint.SeeExperiment, int(application.DepthOfColour))
+	r.Sees("colour: 10%")
+	r.Does(paint.StepLess, int(application.DepthKnob))
+	r.Sees("colour: 12.589%")
+	r.Does(paint.SeeExperiment, int(application.AgedPaper))
+	r.Sees("aged: 7")
 	r.Does(atlas.Go, atlas.NavFirst)
-	r.Sees("laboratory: 5")
+	r.Sees("laboratory: 8")
 }
 
 // FR-008, FR-009: a tube set to 50 µm is still so when the tablet is turned and after the front
@@ -81,7 +97,7 @@ func TestTheExperiments(t *testing.T) {
 func TestASettingStays(t *testing.T) {
 	t.Parallel()
 	r := opened(t, application.Laboratory)
-	r.Sees("laboratory: 5")
+	r.Sees("laboratory: 8")
 	r.Does(paint.SeeExperiment, int(application.CapillaryRise))
 	r.Sees("capillary: 148.62 mm in 100 µm")
 	for range 5 {
@@ -93,7 +109,7 @@ func TestASettingStays(t *testing.T) {
 	r.Does(atlas.Go, atlas.NavContents)
 	r.Sees("front")
 	r.Does(atlas.Open, slices.Index(application.Subjects, application.Laboratory))
-	r.Sees("laboratory: 5")
+	r.Sees("laboratory: 8")
 	r.Does(paint.SeeExperiment, int(application.CapillaryRise))
 	r.Sees("capillary: 297.23 mm in 50 µm")
 }

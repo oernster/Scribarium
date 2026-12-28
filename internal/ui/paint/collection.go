@@ -24,6 +24,10 @@ const (
 	ChooseRegion
 	ChooseCentury
 	ChooseMuseum
+	ToWhere        // the maps of where they were made: 0 with the countries listed, 1 with what is on none
+	CollectionLand // the country in place At of that list
+	CollectionMap  // a map: atlas.TheWorld or atlas.TheNear
+	CollectionMade // an object of the list beside the maps, by its place among all of them
 )
 
 const chooseLabel = "Choose"
@@ -49,7 +53,7 @@ func (p *Painter) Collection(h worded.Head, of application.CollectionPage) atlas
 		s.Label(r.Value, image.Pt(at[n].Min.X+numberX, y), numberX, numberPx, canvas.SansBold, canvas.End)
 		s.Label(r.Label, image.Pt(at[n].Min.X+whatX, y), at[n].Dx()-whatX, atlas.LabelPx, canvas.Sans, canvas.Start)
 	}
-	s.Pressed(s.g.Along(2), atlas.Button{Label: "All objects by date", Act: CollectionList, At: int(application.EveryObject)}, atlas.Button{Label: chooseLabel, Act: ToChoose})
+	s.Pressed(s.g.Along(3), atlas.Button{Label: "All by date", Act: CollectionList, At: int(application.EveryObject)}, atlas.Button{Label: "Where they were made", Act: ToWhere}, atlas.Button{Label: chooseLabel, Act: ToChoose})
 	return s.Finish(h)
 }
 

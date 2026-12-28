@@ -82,7 +82,7 @@ func Sample() application.Own {
 		{N: 2, Used: [desk.Sorts]int{pencil, 0, thin}, Date: since(time.April, 28), Said: [desk.Qualities]int{3, 2, 1, 3}},
 		{N: 1, Used: [desk.Sorts]int{fountain, purple, cream}, Date: since(time.April, 21), Said: [desk.Qualities]int{2, 3, 1, 0}},
 	}
-	return application.Own{Things: things, Sessions: sessions, Today: func() dates.Date { return today }, Samples: samples{
+	return application.Own{Things: things, Sessions: sessions, Today: func() dates.Date { return today }, Trace: noTrace{}, Marker: marker{}, Samples: samples{
 		5: page(ink.Blue, line, "the line stays even", "no blots on the cream pad", "it dries slowly"), 4: page(ink.Green, line, "it glides on the card"), 3: page(ink.Blue, line, "it spreads on thin paper"),
 		2: page(ink.Black, line, "soft and dark on the bend"), 1: page(ink.Magenta, line, "dry on the first stroke"),
 	}}
@@ -90,7 +90,7 @@ func Sample() application.Own {
 
 // nothing is what a new reader has, on a tablet with no room to keep more.
 func nothing() application.Own {
-	return application.Own{Things: full[desk.Thing]{}, Sessions: full[desk.Session]{}, Samples: samples{}, Today: func() dates.Date { return today }}
+	return application.Own{Things: full[desk.Thing]{}, Sessions: full[desk.Session]{}, Samples: samples{}, Today: func() dates.Date { return today }, Trace: noTrace{}, Marker: marker{}}
 }
 
 // full is empty and cannot be written.

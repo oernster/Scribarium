@@ -10,7 +10,7 @@ import (
 )
 
 // The knobs of each experiment, the first and the last.
-var labKnobs = map[LaboratoryView][2]Knob{CapillaryRise: {TubeKnob, GravityKnob}, ChannelFlow: {ChannelKnob, ViscosityKnob}, StripBending: {StripKnob, ForceKnob}, InkSoaking: {PoreKnob, SoakThickKnob}, PressureDrag: {PushKnob, FrictionKnob}}
+var labKnobs = map[LaboratoryView][2]Knob{CapillaryRise: {TubeKnob, GravityKnob}, ChannelFlow: {ChannelKnob, ViscosityKnob}, StripBending: {StripKnob, ForceKnob}, InkSoaking: {PoreKnob, SoakThickKnob}, PressureDrag: {PushKnob, FrictionKnob}, DepthOfColour: {StrengthKnob, DepthKnob}}
 
 // labTaps is more than any setting has steps to its limit.
 const labTaps = 100
@@ -37,6 +37,12 @@ func (d desk) experiment() ExperimentPage {
 		return d.TheSoaking().ExperimentPage
 	case PressureDrag:
 		return d.ThePressing().ExperimentPage
+	case DepthOfColour:
+		return d.TheColour().ExperimentPage
+	case AgedPaper:
+		return ExperimentPage{Others: d.TheAged().Others}
+	case PenTrace:
+		return ExperimentPage{Others: d.TheTrace().Others}
 	}
 	return d.TheBending().ExperimentPage
 }
@@ -54,23 +60,31 @@ func (d desk) result(i int) string {
 	return strings.Join(strings.Fields(r.Label+" "+r.Note+" "+r.Value), " ")
 }
 
-// FR-070, FR-003: the five experiments, each with a line; each page names its sources and leads to
+// FR-070, FR-003: the eight experiments, each with a line; each page names its sources and leads to
 // the one before it and the one after it, the last beside the first.
 func TestTheExperiments(t *testing.T) {
 	t.Parallel()
 	d := opened()
 	cards := d.TheLaboratory().Cards
-	same(t, "how many", len(cards), 5)
-	for i, name := range []string{"Capillary rise: How high does a liquid climb in a narrow tube?", "Ink soaking: How far does a liquid soak along paper?", "Flow: How much liquid does a narrow channel let through?", "Bending: How far does a pressed strip bend?", "Pressure and drag: How hard does a point press on the paper?"} {
+	same(t, "how many", len(cards), 8)
+	for i, name := range []string{"Capillary rise: How high does a liquid climb in a narrow tube?", "Ink soaking: How far does a liquid soak along paper?", "Flow: How much liquid does a narrow channel let through?", "Bending: How far does a pressed strip bend?", "Pressure and drag: How hard does a point press on the paper?",
+		"Depth of colour: How much light gets through a dye?", "Aged paper: What does ink do to paper as it ages?", "Trace of a pen: How long, how fast and how hard did you write?"} {
 		same(t, "a card", cards[i].Name+": "+cards[i].Asks, name)
 		d.SeeExperiment(cards[i].View)
-		same(t, "its kind", d.Head().Kind, "Worked out")
-		same(t, "its credit", strings.HasPrefix(d.Head().Credit, "Formula: Wikipedia"), true)
+		kind, credit := "Worked out", "Formula: Wikipedia"
+		switch cards[i].View {
+		case AgedPaper:
+			kind, credit = "Measured", "Republished courtesy of the National Institute of Standards and Technology."
+		case PenTrace:
+			kind, credit = "Measured here", "Measured on this tablet by its own marker."
+		}
+		same(t, "its kind", d.Head().Kind, kind)
+		same(t, "its credit", strings.HasPrefix(d.Head().Credit, credit), true)
 		of := d.experiment()
 		same(t, "how many beside it", len(of.Others), 2)
 		same(t, "the one before", of.Others[0], cards[(i+len(cards)-1)%len(cards)].View)
 		same(t, "the one after", of.Others[1], cards[(i+1)%len(cards)].View)
-		same(t, "what it takes for granted", of.Grounds.Granted != "" && of.Grounds.Letters != "" && len(of.Grounds.Formulas) > 0, true)
+		same(t, "what it takes for granted", kind != "Worked out" || of.Grounds.Granted != "" && of.Grounds.Letters != "" && len(of.Grounds.Formulas) > 0, true)
 		d.First()
 		same(t, "back on the list", d.Page().Laboratory.View, AllExperiments)
 	}
@@ -96,6 +110,7 @@ func TestTheSettings(t *testing.T) {
 		"Free length 5 mm 2 to 15", "Width 1 mm 0.5 to 4", "Thickness 0.2 mm 0.1 to 0.6", "Stiffness 100 GPa 50 to 250", "Force on the end 0.05 N 0 to 1",
 		"Pore radius 1 µm 0.1 to 20", "Surface tension 72.74 mN/m 20 to 76", "Contact angle 0° the least: 0", "Viscosity 1 mPa·s 0.5 to 100",
 		"Force 1 N 0 to 5", "Width of the point 0.5 mm 0.1 to 2", "Friction number 0.2 0 to 1.5",
+		"Strength of the dye 10,000 0 to 100,000 L/(mol cm)", "Concentration 0.0001 mol/L 0 to 0.01", "Depth 1 cm 0.0001 to 10",
 	}
 	d := opened()
 	first := d.Page().Laboratory
@@ -154,6 +169,14 @@ func TestWhatAKeptExperimentIsCalled(t *testing.T) {
 	rows, _ := d.Bookmarks()
 	same(t, "one that was changed", rows[0].Name, "Flow: 45 µm, −5000 Pa")
 	same(t, "one that was not", rows[1].Name, "Flow, as it starts")
+	d.SeeExperiment(DepthOfColour)
+	d.tap(StrengthKnob, 1)
+	d.Keep()
+	d.SeeExperiment(AgedPaper)
+	d.Keep()
+	rows, _ = d.Bookmarks()
+	same(t, "one with nothing to set", rows[0].Name, "Aged paper")
+	same(t, "a dye", rows[1].Name, "Depth of colour: 20,000 L/(mol cm)")
 }
 
 // labDigits are how many a figure has, without the noughts before the first and its power of ten.

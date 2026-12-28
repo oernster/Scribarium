@@ -5,6 +5,8 @@ import (
 	"fmt"
 	"slices"
 
+	"remarkablepro-common/domain/countries"
+
 	"scribarium/internal/domain/collection"
 	"scribarium/internal/domain/makers"
 	"scribarium/internal/domain/matter"
@@ -46,7 +48,7 @@ func (f *faults) unless(holds bool, who, says string) {
 }
 
 // check holds every name to what it names, those of mechanisms that will be left out as well.
-func (l lists) check() error {
+func (l lists) check(lands *countries.Outlines) error {
 	var f faults
 	var (
 		families = of(l.families, func(v collection.Family) string { return v.ID })
@@ -78,6 +80,7 @@ func (l lists) check() error {
 		f.need(v.ID, families, v.Family)
 		f.need(v.ID, kinds, v.Kind)
 		f.need(v.ID, who, v.Makers...)
+		f.unless(v.Country == "" || lands.Land(v.Country) != nil, v.ID, v.Country)
 	}
 	for _, v := range l.mechanisms {
 		f.unless(v.Group >= 0 && v.Group < mechanisms.Groups, v.ID, "its group")

@@ -4,6 +4,7 @@ import (
 	"image"
 
 	worded "remarkablepro-common/application/atlas"
+	"remarkablepro-common/domain/ink"
 	"remarkablepro-common/ui/atlas"
 
 	"scribarium/internal/application"
@@ -18,6 +19,10 @@ type laboratoryPainter interface {
 	Bending(h worded.Head, of application.BendingPage) atlas.Drawn
 	Soaking(h worded.Head, of application.SoakingPage) atlas.Drawn
 	Pressing(h worded.Head, of application.PressingPage) atlas.Drawn
+	Colour(h worded.Head, of application.ColourPage) atlas.Drawn
+	Aged(h worded.Head, of application.AgedPage) atlas.Drawn
+	Tracing(h worded.Head, of application.TracePage, written ink.Words) atlas.Drawn
+	TraceInk(frame *image.RGBA, w ink.Words, part image.Rectangle)
 }
 
 func (a *pages) laboratory(p Painter, _ string) atlas.Drawn {
@@ -32,6 +37,12 @@ func (a *pages) laboratory(p Painter, _ string) atlas.Drawn {
 		return p.Soaking(h, a.desk.TheSoaking())
 	case application.PressureDrag:
 		return p.Pressing(h, a.desk.ThePressing())
+	case application.DepthOfColour:
+		return p.Colour(h, a.desk.TheColour())
+	case application.AgedPaper:
+		return p.Aged(h, a.desk.TheAged())
+	case application.PenTrace:
+		return p.Tracing(h, a.desk.TheTrace(), a.desk.TraceInk())
 	default:
 		return p.Laboratory(h, a.desk.TheLaboratory())
 	}
@@ -48,5 +59,7 @@ func (a *pages) laboratoryTap(_ Painter, s atlas.Spot, _ image.Point) {
 		a.desk.Change(application.Knob(s.At), 1)
 	case paint.ResetExperiment:
 		a.desk.ResetExperiment()
+	case paint.TraceDoes:
+		a.desk.TraceTap(application.TraceAct(s.At))
 	}
 }

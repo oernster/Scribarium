@@ -17,6 +17,9 @@ const (
 	sourced  = "Sources"
 	measured = "Measured"
 	worked   = "Worked out"
+	// measuredHere is of what the tablet itself measures; the other of a list of both.
+	measuredHere     = "Measured here"
+	workedOrMeasured = "Worked out or measured"
 	// schematic is of a drawing of the app's own.
 	schematic = "Schematic"
 	// ofYours is of what the reader keeps of their own.
@@ -57,7 +60,7 @@ func (d *Desk) under() (out [subjects]string) {
 		Inks:       fmt.Sprintf("%d, soot to gel", len(d.Inks.All())),
 		Surfaces:   fmt.Sprintf("%d, clay to e-paper", len(d.Surfaces.All())),
 		Science:    fmt.Sprintf("%d principles", len(d.Science.All())),
-		Laboratory: "five experiments",
+		Laboratory: "eight experiments",
 		MyDesk:     "your pens and inks",
 	}
 }

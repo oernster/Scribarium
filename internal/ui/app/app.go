@@ -56,6 +56,7 @@ type pages struct {
 	painters loop.Painters[Painter]
 	view     view
 	alters   bool // whether a box written in changed something else on its page
+	leaves   bool // whether the page showing was left for another screen
 }
 
 // New builds the run loop, opening on the front page (FR-009).
@@ -68,7 +69,7 @@ func New(d Deps) *loop.Loop {
 
 // Turn goes to a page of the list showing; Leave back to the desk's own page.
 func (a *pages) Turn(page int) { a.view.page, a.view.turned = page, true }
-func (a *pages) Leave()        { a.view = view{} }
+func (a *pages) Leave()        { a.view, a.leaves = view{}, true }
 
 // Page is what is showing, drawn; says is what came of asking for its article.
 func (a *pages) Page(l surface.Layout, says string) atlas.Drawn {

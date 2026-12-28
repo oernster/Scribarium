@@ -71,6 +71,10 @@ func run() int {
 	}
 	pictures := atlas.Pictures{Read: packed.Picture, Log: log}
 
+	own := mydesk.In(session.Config, log)
+	books, marker := session.Written()
+	own.Marker = marker
+
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGTERM, os.Interrupt)
 	defer stop()
 	app.New(app.Deps{
@@ -78,8 +82,8 @@ func run() int {
 			Stock: shelf.Open(session.Cache, scribarium.Agent(), log), Has: atlas.Has(fonts), Log: log, Screen: session.Screen,
 			After: time.After, Awake: awake.New(appName, log).Hold, Info: info,
 		},
-		Desk: application.Open(application.Sources(all), mydesk.In(session.Config, log), statefile.New[worded.State[application.Page]](filepath.Join(session.Config, stateFile), stateFormat),
-			session.Notebooks(), log),
+		Desk: application.Open(application.Sources(all), own, statefile.New[worded.State[application.Page]](filepath.Join(session.Config, stateFile), stateFormat),
+			books, log),
 		Painters: loop.Painters[app.Painter]{
 			Landscape: paint.New(layout.Landscape, fonts, info.About).Showing(pictures), Portrait: paint.New(layout.Portrait, fonts, info.About).Showing(pictures),
 		},

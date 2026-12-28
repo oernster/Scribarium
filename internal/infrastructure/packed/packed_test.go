@@ -86,7 +86,7 @@ func TestBadDataIsRefused(t *testing.T) {
 	stage := folder(MechanismsFile, `[{"ID": "lever", "Drawn": [{}], "Steps": [{"Stages": [2]}]}]`)
 	stage[Geometry+"/lever.json"] = &fstest.MapFile{Data: []byte(`{"Stages": [{}]}`)}
 	for what, in := range map[string]fstest.MapFS{
-		"no files": {}, "no data": folder(ObjectsFile, "{"), "a family": folder(KindsFile, `[{"ID": "a", "Family": "b"}]`), "no family": folder(KindsFile, `[{"ID": "a"}]`),
+		"no files": {}, "a country that is on no map": folder(ObjectsFile, `[{"ID": "o", "Country": "XX"}]`), "no data": folder(ObjectsFile, "{"), "a family": folder(KindsFile, `[{"ID": "a", "Family": "b"}]`), "no family": folder(KindsFile, `[{"ID": "a"}]`),
 		"a sort of event": folder(MomentsFile, `[{"ID": "a", "Region": "Europe", "Sort": "dreamt"}]`), "no sort": folder(MomentsFile, `[{"ID": "a", "Region": "Europe"}]`),
 		"a kind": folder(SurfacesFile, `[{"ID": "a", "Wrote": [{"Kind": "b"}]}]`), "an ink": folder(PrinciplesFile, `[{"ID": "a", "Inks": ["b"]}]`),
 		"a figure": folder(InksFile, `[{"ID": "a", "Measured": ["b"]}]`), "an experiment": folder(PrinciplesFile, `[{"ID": "a", "Experiment": "b"}]`),

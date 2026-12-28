@@ -20,7 +20,7 @@ var Credits = []screens.Credit{
 	{Project: "Inks and paper: National Bureau of Standards", Terms: "Courtesy of NIST"},
 	{Project: "Water: IAPWS", Terms: "Attribution to the IAPWS"},
 	{Project: "Pencil leads: V. Bertin, preprint", Terms: "CC BY 4.0"},
-	{Project: "Mechanisms: patents out of force", Terms: "Public domain"},
+	{Project: "Old patents. Outlines: Natural Earth", Terms: "Public domain"},
 	{Project: "Objects, photographs: museums, Commons", Terms: "Credited with each"},
 }
 

@@ -52,18 +52,34 @@ func (t objectTopic) Reading() string { return "" }
 func (t objectTopic) Enter() { t.page.Collection.View = Families }
 
 // Lead goes from picking an object back to where that was asked for, from any other of these
-// pages to the list of the objects.
+// pages to the list of the objects: beside the maps where that is the one shown last and it holds
+// the object.
 func (t objectTopic) Lead() {
-	if t.page.Collection.View == PickObject {
+	switch at := &t.page.Collection; {
+	case at.View == PickObject:
 		t.BackToCompare()
-		return
+	case t.fromTheMaps():
+		t.where(at.Among.ID, at.Among.ID == "")
+	default:
+		at.View = AllObjects
 	}
-	t.page.Collection.View = AllObjects
 }
 
-// Step goes round the objects by date.
+// fromTheMaps reports whether the object was opened from the list beside them.
+func (t objectTopic) fromTheMaps() bool {
+	at := t.page.Collection
+	return at.View == OneObject && at.Among.Listing == MadeIn && t.object().Country == at.Among.ID
+}
+
+// Step goes round the objects by date: those made where this one was if it was opened from the maps.
 func (t objectTopic) Step(n int) {
-	if at := &t.page.Collection; at.View == OneObject {
+	at := &t.page.Collection
+	switch {
+	case t.fromTheMaps():
+		among := t.Collection.MadeIn(at.Among.ID)
+		here := slices.IndexFunc(among, func(o *collection.Object) bool { return o.ID == at.Object })
+		at.Object = among[(here+n+len(among))%len(among)].ID
+	case at.View == OneObject:
 		at.Object = t.Collection.Objects.Beside(at.Object, n)
 	}
 }
@@ -177,7 +193,7 @@ func (d *Desk) TheObject() ObjectPage {
 		page.Words = o.Words.Sentences
 	}
 	for _, r := range [][2]string{
-		{"Maker", o.Maker}, {"Date", o.Date}, {"Made in", o.Place}, {"Materials", o.Materials}, {"Size", o.Size}, {"Museum", o.Museum}, {"Its number", o.Number},
+		{"Maker", o.Maker}, {"Date", o.Date}, {"Made in", o.MadeAt()}, {"Materials", o.Materials}, {"Size", o.Size}, {"Museum", o.Museum}, {"Its number", o.Number},
 	} {
 		page.Rows = append(page.Rows, atlas.Plain(r[0], or(r[1], NotKnown)))
 	}

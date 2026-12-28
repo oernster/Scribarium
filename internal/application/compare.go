@@ -72,7 +72,7 @@ func (d *Desk) besideRows(of []*collection.Object, most int) (rows []atlas.Compa
 		told func(*collection.Object) string
 	}{
 		{"Date", func(o *collection.Object) string { return o.Date }},
-		{"Made in", func(o *collection.Object) string { return o.Place }},
+		{"Made in", func(o *collection.Object) string { return o.MadeAt() }},
 		{"Maker", func(o *collection.Object) string { return o.Maker }},
 		{"Family", d.familyOf},
 		{"Materials", func(o *collection.Object) string { return o.Materials }},

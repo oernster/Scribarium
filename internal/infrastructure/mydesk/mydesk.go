@@ -1,5 +1,6 @@
-// Package mydesk is where what the reader keeps of their own is kept (FR-090, FR-091): a file of
-// the pens, inks and papers, one of the sessions and a notebook for each session's sample.
+// Package mydesk is where what the reader keeps of their own is kept (FR-090, FR-091, FR-101): a
+// file of the pens, inks and papers, one of the sessions, one of the trace of a pen and a notebook
+// for each session's sample.
 package mydesk
 
 import (
@@ -31,13 +32,14 @@ const (
 // ErrDamaged refuses entries that could not have been entered.
 var ErrDamaged = errors.New("not what a desk holds")
 
-// In is what is kept in a folder.
+// In is what is kept in a folder. The marker that measures a trace is not among it.
 func In(folder string, log logging.Logger) application.Own {
 	return application.Own{
 		Things:   &store[desk.Thing, thing]{kept: statefile.New[file[desk.Thing, thing]](filepath.Join(folder, thingsFile), thingsFormat), as: wired},
 		Sessions: &store[desk.Session, session]{kept: statefile.New[file[desk.Session, session]](filepath.Join(folder, sessionsFile), sessionsFormat), as: func(s desk.Session) session { return session(s) }},
 		Samples:  notebooks.ByNumber(filepath.Join(folder, samplesDir), log),
 		Today:    clock.Today,
+		Trace:    traces{statefile.New[traced](filepath.Join(folder, traceFile), traceFormat)},
 	}
 }
 

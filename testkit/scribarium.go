@@ -8,10 +8,12 @@ import (
 	"time"
 
 	"remarkablepro-common/domain/dates"
+	"remarkablepro-common/domain/surface"
 	commonkit "remarkablepro-common/testkit"
 
 	"scribarium/internal/application"
 	"scribarium/internal/domain/desk"
+	"scribarium/internal/domain/trace"
 	"scribarium/internal/infrastructure/packed"
 )
 
@@ -35,6 +37,24 @@ type Own struct {
 	Sessions Entries[desk.Session]
 	Samples  commonkit.Numbered
 	Day      dates.Date
+	Trace    commonkit.Kept[trace.Trace]
+	Marker   Marker
+}
+
+// Marker is the pen's own device: what it reads of each touch, told only while it is followed.
+type Marker struct {
+	Follows bool
+	Reads   map[int][]surface.Reading
+}
+
+func (m *Marker) Follow(on bool) { m.Follows = on }
+
+// Traced is what it read of a touch.
+func (m *Marker) Traced(touch int) []surface.Reading {
+	if !m.Follows {
+		return nil
+	}
+	return m.Reads[touch]
 }
 
 // Entries are those kept, with the highest number there has been.
@@ -51,7 +71,7 @@ func NewOwn() *Own { return &Own{Day: Today} }
 
 // Kept is it as the desk is given it.
 func (o *Own) Kept() application.Own {
-	return application.Own{Things: &o.Things, Sessions: &o.Sessions, Samples: &o.Samples, Today: func() dates.Date { return o.Day }}
+	return application.Own{Things: &o.Things, Sessions: &o.Sessions, Samples: &o.Samples, Today: func() dates.Date { return o.Day }, Trace: &o.Trace, Marker: &o.Marker}
 }
 
 // Picture stands for a photograph: a plain grey one, so that a photograph changed or added

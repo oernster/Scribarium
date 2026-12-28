@@ -15,6 +15,7 @@ type Collection struct {
 	Kind     OneKind
 	Choose   Choose
 	None     atlas.Column // where it is said that no object fits
+	Where    atlas.MadePlaces
 }
 
 const cardGap = 16
@@ -40,6 +41,7 @@ func (g *Geometry) collection() {
 	c.None = atlas.Column{X: atlas.Side, Room: g.Width - atlas.Side - atlas.Side, TitleY: noneDown}
 	c.Kind.place(g)
 	c.Choose.place(g)
+	c.Where = g.Made()
 }
 
 // KindCards are the places of the n kinds of a family; beside is what they leave free after the

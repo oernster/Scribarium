@@ -12,6 +12,8 @@ import (
 	"io/fs"
 	"path"
 
+	"remarkablepro-common/domain/countries"
+	outlines "remarkablepro-common/infrastructure/countries"
 	"remarkablepro-common/infrastructure/photographs"
 
 	"scribarium/internal/domain/collection"
@@ -66,6 +68,7 @@ type All struct {
 	Inks       *matter.Inks
 	Surfaces   *matter.Surfaces
 	Science    *science.List
+	Outlines   *countries.Outlines
 }
 
 // lists are what the files hold.
@@ -110,13 +113,17 @@ func Read(in fs.FS) (All, error) {
 	if wrong != nil {
 		return All{}, wrong
 	}
-	if err := l.check(); err != nil {
+	lands, err := outlines.Load()
+	if err != nil {
+		return All{}, err
+	}
+	if err := l.check(lands); err != nil {
 		return All{}, err
 	}
 	l.leaveOut()
 	return All{
 		Collection: collection.New(l.families, l.kinds, l.objects), Mechanisms: mechanisms.New(l.mechanisms, l.drawings), Moments: moments.New(l.moments),
-		Makers: makers.New(l.makers), Inks: matter.NewInks(l.inks), Surfaces: matter.NewSurfaces(l.surfaces), Science: science.New(l.principles, l.values),
+		Makers: makers.New(l.makers), Inks: matter.NewInks(l.inks), Surfaces: matter.NewSurfaces(l.surfaces), Science: science.New(l.principles, l.values), Outlines: lands,
 	}, nil
 }
 

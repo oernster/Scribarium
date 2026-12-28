@@ -41,7 +41,7 @@ func TestAnObjectsPage(t *testing.T) {
 	of := d.TheObject()
 	same(t, "the title", d.Head().Title, "Inkstone")
 	same(t, "its name", of.Name, "Inkstone in the Form of a Koto")
-	same(t, "the record", inOneLine(of.Rows), "Maker: not known; Date: 1600s; Made in: not known; Materials: Stoneware with underglaze iron decoration (Shino ware, Mino type); Size: Overall: 4.4 x 19.2 x 7 cm (1 3/4 x 7 9/16 x 2 3/4 in.); Museum: Cleveland Museum of Art; Its number: 1971.168")
+	same(t, "the record", inOneLine(of.Rows), "Maker: not known; Date: 1600s; Made in: Japan, Momoyama period (1573-1615) to Edo period (1615-1858); Materials: Stoneware with underglaze iron decoration (Shino ware, Mino type); Size: Overall: 4.4 x 19.2 x 7 cm (1 3/4 x 7 9/16 x 2 3/4 in.); Museum: Cleveland Museum of Art; Its number: 1971.168")
 	same(t, "the words", strings.Join(of.Words, " "), "This hollow ink stone shaped like a musical instrument called a koto reflects the witty idea that music can inspire writing. The koto’s string and bridge were incised into the clay and then painted with underglaze iron pigment.")
 	same(t, "the credit", d.Head().Credit, "Words, record and photograph: Cleveland Museum of Art, CC0.")
 	same(t, "where it leads", strings.Join(of.Also, "; "), "Inkstone; Inkstick; Ink brush")

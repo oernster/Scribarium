@@ -20,6 +20,7 @@ const (
 	OneObject
 	SideBySide
 	PickObject // asks which object stands beside the others
+	WhereMade  // on maps, with a list beside them
 	collectionViews
 )
 
@@ -29,7 +30,8 @@ const MostBeside = 3
 // CollectionAt is where the reader is in the collection. Family, Kind and Object are the IDs of
 // those last looked at; Beside those side by side, empty for none; Place is the one that another
 // is being picked for. Choice is what the objects are chosen by and Among which of them the list
-// has.
+// has. Land is the code of the country whose objects are listed beside the maps; OffMap says that
+// those of no country are; with neither the countries themselves are.
 type CollectionAt struct {
 	View                 CollectionView
 	Family, Kind, Object string
@@ -37,6 +39,8 @@ type CollectionAt struct {
 	Place                int
 	Choice               Choice
 	Among                Among
+	Land                 string
+	OffMap               bool
 }
 
 // with is at gone to the page from is on: what that page does not show stays as the reader left
@@ -58,6 +62,8 @@ func (at CollectionAt) with(from CollectionAt) CollectionAt {
 		}
 	case Choosing:
 		at.Choice = from.Choice
+	case WhereMade:
+		at.Land, at.OffMap = from.Land, from.OffMap
 	}
 	return at
 }
@@ -118,6 +124,7 @@ func (t collectionTopic) Mend(p *Page) {
 	}
 	at.Choice, at.Among = t.mendedChoice(at.Choice), t.mendedAmong(at.Among)
 	t.mendBeside(at)
+	t.mendWhere(at)
 }
 
 func (t collectionTopic) Enter() { t.at().View = Families }
@@ -176,7 +183,8 @@ func (t collectionTopic) Matter() (atlas.Thing, bool) {
 	return atlas.Thing{Key: "kind/" + k.ID, Name: k.Name, Sort: "Kind of instrument"}, true
 }
 
-// Entries are the families, each with its kinds by every name they go by, then the objects
+// Entries are the families, each with its kinds by every name they go by, the countries objects
+// were made in, then the objects
 // (FR-014).
 func (t collectionTopic) Entries() (all []atlas.Findable[Page]) {
 	for _, f := range t.Desk.Collection.Families.All() {
@@ -192,7 +200,7 @@ func (t collectionTopic) Entries() (all []atlas.Findable[Page]) {
 			})
 		}
 	}
-	return append(all, t.objectEntries()...)
+	return append(append(all, t.landEntries()...), t.objectEntries()...)
 }
 
 // family and kind are those showing.

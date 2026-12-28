@@ -41,6 +41,10 @@ const (
 	PushKnob
 	PointKnob
 	FrictionKnob
+
+	StrengthKnob
+	ThickOfDyeKnob
+	DepthKnob
 	Knobs // how many there are
 )
 
@@ -102,6 +106,10 @@ var knobs = [Knobs]struct {
 	PushKnob:     {"Force", "N", laboratory.PushTenths, 10, ladder{{10, 1}, {50, 5}}},
 	PointKnob:    {"Width of the point", "mm", laboratory.PointHundredths, 100, ladder{{50, 5}, {200, 10}}},
 	FrictionKnob: {"Friction number", "", laboratory.FrictionHundreds, 100, ladder{{50, 5}, {150, 10}}},
+
+	StrengthKnob:   {"Strength of the dye", "L/(mol cm)", laboratory.StrengthLitres, 1, ladder{{10000, 1000}, {100000, 10000}}},
+	ThickOfDyeKnob: {"Concentration", "mol/L", laboratory.ThickMicromoles, 1e6, ladder{{10, 1}, {100, 10}, {1000, 100}, {10000, 1000}}},
+	DepthKnob:      {"Depth", "cm", laboratory.DepthTenThousandths, 1e4, ladder{{10, 1}, {100, 10}, {1000, 100}, {10000, 1000}, {100000, 10000}}},
 }
 
 // knob is where a setting is kept.
@@ -112,6 +120,7 @@ func (at *LaboratoryAt) knob(k Knob) *int {
 		StripKnob: &at.Bending.Length, WideKnob: &at.Bending.Wide, ThickKnob: &at.Bending.Thick, StiffnessKnob: &at.Bending.Stiffness, ForceKnob: &at.Bending.Force,
 		PoreKnob: &at.Soaking.Radius, SoakTensionKnob: &at.Soaking.Tension, SoakAngleKnob: &at.Soaking.Angle, SoakThickKnob: &at.Soaking.Viscosity,
 		PushKnob: &at.Pressing.Force, PointKnob: &at.Pressing.Wide, FrictionKnob: &at.Pressing.Friction,
+		StrengthKnob: &at.Colour.Strength, ThickOfDyeKnob: &at.Colour.Thick, DepthKnob: &at.Colour.Depth,
 	}[k]
 }
 
@@ -130,7 +139,7 @@ func (d *Desk) Change(k Knob, way int) {
 func (d *Desk) ResetExperiment() {
 	d.page.Laboratory = d.page.Laboratory.with(LaboratoryAt{
 		View: d.page.Laboratory.View, Rise: laboratory.FirstRise, Flow: laboratory.FirstFlow, Bending: laboratory.FirstBending,
-		Soaking: laboratory.FirstSoaking, Pressing: laboratory.FirstPressing,
+		Soaking: laboratory.FirstSoaking, Pressing: laboratory.FirstPressing, Colour: laboratory.FirstColour,
 	})
 }
 
@@ -151,6 +160,9 @@ func (at LaboratoryAt) mended() LaboratoryAt {
 	if !at.Pressing.Holds() {
 		at.Pressing = laboratory.FirstPressing
 	}
+	if !at.Colour.Holds() {
+		at.Colour = laboratory.FirstColour
+	}
 	return at
 }
 
@@ -169,6 +181,8 @@ func (at LaboratoryAt) with(from LaboratoryAt) LaboratoryAt {
 		at.Soaking = cmp.Or(from.Soaking, at.Soaking)
 	case PressureDrag:
 		at.Pressing = cmp.Or(from.Pressing, at.Pressing)
+	case DepthOfColour:
+		at.Colour = cmp.Or(from.Colour, at.Colour)
 	}
 	return at
 }
@@ -192,6 +206,9 @@ func (d *Desk) settings(from, to Knob) (out []Setting) {
 		case !s.More:
 			s.Under = "the most: " + k.plain(v)
 		}
+		if k == StrengthKnob { // its unit is long
+			s.Value, s.Under = k.plain(v), s.Under+" "+knobs[k].unit
+		}
 		out = append(out, s)
 	}
 	return out
@@ -202,6 +219,9 @@ func (d *Desk) settings(from, to Knob) (out []Setting) {
 func (k Knob) in(v int) float64 { return float64(v) / knobs[k].per }
 
 func (k Knob) plain(v int) string {
+	if k == StrengthKnob { // its thousands are many
+		return atlas.Count(v)
+	}
 	return strings.ReplaceAll(strconv.FormatFloat(k.in(v), 'f', -1, 64), "-", figures.Minus)
 }
 

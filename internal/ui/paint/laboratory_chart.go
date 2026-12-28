@@ -31,16 +31,21 @@ func (c *plotted) at(p [2]float64) [2]float64 {
 	}
 }
 
-// chart draws a curve over its scales with the points on it. Where the formula does not hold the
-// ground is hatched, the curve is dashed and words say so.
-func (s *sheet) chart(of application.Chart, at layout.Chart) {
+// chartFrame is the line round a chart.
+const chartFrame = 4
+
+// scales draws the title and the scales of a chart.
+func (s *sheet) scales(of application.Chart, at layout.Chart) *plotted {
 	const (
-		grid, frame, whole, broken = 2, 4, 8, 6
-		down, aside, drop          = 42, 14, 12
-		on, off                    = 16, 12
+		grid              = 2
+		down, aside, drop = 42, 14, 12
 	)
 	c := &plotted{Chart: of, box: at.Box}
-	s.Shrunk(of.Title, image.Pt(at.Title.X, at.Title.TitleY), at.Title.Room, canvas.SansBold, canvas.Start, labTitlePx, atlas.LeastPx)
+	title := of.Title
+	if of.Short != "" && !s.g.Wide() {
+		title = of.Short
+	}
+	s.Shrunk(title, image.Pt(at.Title.X, at.Title.TitleY), at.Title.Room, canvas.SansBold, canvas.Start, labTitlePx, atlas.LeastPx)
 	for _, m := range of.Across.Marks {
 		x := int(c.at([2]float64{m.At, of.Up.From})[0])
 		s.Fill(image.Rect(x-grid/2, c.box.Min.Y, x+grid/2, c.box.Max.Y), theme.Grid)
@@ -51,6 +56,14 @@ func (s *sheet) chart(of application.Chart, at layout.Chart) {
 		s.Fill(image.Rect(c.box.Min.X, y-grid/2, c.box.Max.X, y+grid/2), theme.Grid)
 		s.Shrunk(m.Label, image.Pt(c.box.Min.X-aside, y+drop), c.box.Min.X-aside-aside/2, canvas.Sans, canvas.End, atlas.AxisPx, atlas.LeastPx)
 	}
+	return c
+}
+
+// chart draws a curve over its scales with the points on it. Where the formula does not hold the
+// ground is hatched, the curve is dashed and words say so.
+func (s *sheet) chart(of application.Chart, at layout.Chart) {
+	const whole, broken, on, off = 8, 6, 16, 12
+	c := s.scales(of, at)
 	s.doubted(c)
 	for _, part := range of.Curve {
 		var line points
@@ -64,7 +77,7 @@ func (s *sheet) chart(of application.Chart, at layout.Chart) {
 			screens.Strokes(s.Canvas, theme.Black, whole, line)
 		}
 	}
-	s.Outline(c.box, frame, theme.Black)
+	s.Outline(c.box, chartFrame, theme.Black)
 	s.pointsOn(c)
 	s.doubtTold(c)
 }

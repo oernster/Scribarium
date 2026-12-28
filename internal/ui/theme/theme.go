@@ -3,7 +3,11 @@
 // colour. None is told by its colour alone (NFR-COLOUR-004).
 package theme
 
-import shared "remarkablepro-common/ui/theme"
+import (
+	"image/color"
+
+	shared "remarkablepro-common/ui/theme"
+)
 
 // The page's ground and its ink.
 var (
@@ -27,6 +31,24 @@ var (
 	Strip = shared.Yellow
 	Held  = shared.Red
 	Press = shared.Red
+)
+
+// Hue is any of them.
+type Hue = color.RGBA
+
+// What light goes through and the light.
+var (
+	Dye   = shared.Blue
+	Light = shared.Yellow
+)
+
+// Aged are the bars of a paper: bare, then under each of the three inks.
+var Aged = [...]Hue{shared.White, shared.Red, shared.Yellow, shared.Blue}
+
+// Now is the line of what a pen writes; Kept that of what was kept before.
+var (
+	Now  = shared.Blue
+	Kept = shared.Red
 )
 
 // Vane is that of a feather.

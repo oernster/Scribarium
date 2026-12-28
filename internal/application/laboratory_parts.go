@@ -49,6 +49,7 @@ type Grounds struct {
 // where the formula does not hold.
 type Chart struct {
 	Title      string
+	Short      string // the title where there is little room; none where it always has enough
 	Across, Up Scale
 	Curve      []Stretch
 	Doubt      Doubt
@@ -152,9 +153,12 @@ const mostDigits = 5
 
 // five is a result in at most five digits, a half rounded up once from all of them, with no comma
 // in it. One that is very small or large is written with a power of ten.
-func five(v float64) string {
+func five(v float64) string { return digits(v, mostDigits) }
+
+// digits is the same in at most so many.
+func digits(v float64, many int) string {
 	const all, least, most = 12, -4, 6 // the digits a sum is sure of; the powers written plainly
-	d := figures.Near(v, all).Round(mostDigits)
+	d := figures.Near(v, all).Round(many)
 	plain := func(d figures.Decimal) string {
 		return strings.ReplaceAll(figures.Plain(d.Float(), mostDigits).String(), ",", "")
 	}

@@ -57,3 +57,25 @@ func TestTheCenturyOfAnObject(t *testing.T) {
 		}
 	}
 }
+
+// FR-102: a culture stands for the place only where it names a country; an object is counted in one
+// country or in none.
+func TestWhereItWasMade(t *testing.T) {
+	t.Parallel()
+	l := New(nil, nil, []Object{
+		{ID: "placed", Place: "Thebes", Culture: "Egyptian", Country: "EG"},
+		{ID: "by culture", Culture: "China", Country: "CN"},
+		{ID: "no country", Culture: "Mesopotamian"},
+	})
+	for i, want := range []string{"Thebes", "China", ""} {
+		o := l.Objects.All()[i]
+		if got := o.MadeAt(); got != want {
+			t.Errorf("%s was made at %q, not %q", o.ID, got, want)
+		}
+	}
+	for country, want := range map[string]string{"EG": "placed", "CN": "by culture", "": "no country"} {
+		if got := l.MadeIn(country); len(got) != 1 || got[0].ID != want {
+			t.Errorf("%d objects are made in %q, not %s alone", len(got), country, want)
+		}
+	}
+}

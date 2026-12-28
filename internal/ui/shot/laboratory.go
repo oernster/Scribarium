@@ -27,4 +27,10 @@ func laboratoryShots(add adds, p *paint.Painter, d *application.Desk) {
 	d.ResetExperiment()
 	d.SeeExperiment(application.PressureDrag)
 	add("pressure", p.Pressing(d.Head(), d.ThePressing()))
+	d.SeeExperiment(application.DepthOfColour)
+	add("colour", p.Colour(d.Head(), d.TheColour()))
+	d.SeeExperiment(application.AgedPaper)
+	add("aged", p.Aged(d.Head(), d.TheAged()))
+	d.SeeExperiment(application.PenTrace)
+	traceShots(add, p, d)
 }

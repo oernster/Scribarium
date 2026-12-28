@@ -32,6 +32,8 @@ type Kind struct {
 // record has nothing; Year is where it stands among the others, below 0 before our era.
 type Object struct {
 	ID, Name, Maker, Date, Place string
+	Culture                      string // whose it is, where the record says that and no place
+	Country                      string // the code of the one it was made in; empty where the record names no single one
 	Materials, Size              string
 	Museum, Number               string
 	Family, Kind, Region         string // no Family and no Kind where the record does not say
@@ -44,6 +46,15 @@ type Object struct {
 	Words                        *cited.Words
 	Picture                      *cited.Picture
 	Makers                       []string // those its record names without doubt (FR-051)
+}
+
+// MadeAt is where the record says it was made: its place, else the culture where that names a
+// country.
+func (o *Object) MadeAt() string {
+	if o.Place == "" && o.Country != "" {
+		return o.Culture
+	}
+	return o.Place
 }
 
 // Undated is the century of an object whose record has no date.
@@ -86,6 +97,11 @@ func (l *List) OfFamily(id string) []*Object {
 // OfNoKind are the objects of a family whose record does not tell which kind they are.
 func (l *List) OfNoKind(family string) []*Object {
 	return l.Objects.Where(func(o *Object) bool { return o.Family == family && o.Kind == "" })
+}
+
+// MadeIn are the objects made in the country of a code; for no code those with none.
+func (l *List) MadeIn(country string) []*Object {
+	return l.Objects.Where(func(o *Object) bool { return o.Country == country })
 }
 
 // By are the objects somebody made.

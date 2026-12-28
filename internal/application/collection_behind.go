@@ -7,6 +7,7 @@ import (
 
 	"remarkablepro-common/application/credits"
 	"remarkablepro-common/domain/cited"
+	"remarkablepro-common/domain/countries"
 )
 
 // Behind names every source of the subject and says what the records leave out (FR-004).
@@ -52,6 +53,7 @@ func (t collectionTopic) Behind() (heading string, words []string) {
 		fmt.Sprintf("Objects stand by the first year their date gives; one dated by a century stands within the part it names. %d have no date in their record and stand last. The records of %d do not tell which kind they are; %d of those are in no family.", undated, kindless, strays),
 		"The words told of an object are whole sentences of its museum or of whoever published its photograph: "+credits.Line(ofObjects)+".",
 		fmt.Sprintf("Photographs are held of %d of the objects. Each is credited on its object's page. Their licences: %s.", pictured, strings.Join(licences, ", ")),
+		t.whereBehind(), countries.Told,
 		"Everything here was read on "+ReadOn+".",
 	)
 }

@@ -3,6 +3,7 @@ package paint
 import (
 	"image"
 	"image/color"
+	"math"
 
 	worded "remarkablepro-common/application/atlas"
 	"remarkablepro-common/ui/atlas"
@@ -19,25 +20,25 @@ const (
 	StepLess                                // the knob
 	StepMore                                // the knob
 	ResetExperiment                         // nothing
+	TraceDoes                               // what the button does
 )
 
 // Laboratory draws the page the subject opens on: a card for each experiment (FR-070).
 func (p *Painter) Laboratory(h worded.Head, of application.LaboratoryPage) atlas.Drawn {
-	const widePx, tallPx, wideStep, tallStep, most = 50, 56, 44, 54, 2
+	const namePx, step, foot = 48, 44, 14
 	s := p.head(h)
 	for i, c := range of.Cards {
 		at := p.g.Laboratory.Cards[i]
 		s.Card(at.Box)
 		s.cardDrawn(c.View, at.Art)
 		name, asks := image.Pt(at.Name.X, at.Name.TitleY), image.Pt(at.Asks.X, at.Asks.TitleY)
-		if p.g.Wide() {
-			s.Shrunk(c.Name, name, at.Name.Room, canvas.SansBold, canvas.Middle, widePx, atlas.LabelPx)
-			for n, l := range s.Broken(c.Asks, at.Asks.Room, labTitlePx, canvas.Sans) {
-				s.Say(l, asks.Add(image.Pt(0, wideStep*n)), labTitlePx, canvas.Sans, theme.Black, canvas.Middle)
+		s.Shrunk(c.Name, name, at.Name.Room, canvas.SansBold, canvas.Middle, namePx, atlas.LabelPx)
+		for n, l := range s.Broken(c.Asks, at.Asks.Room, labTitlePx, canvas.Sans) {
+			line := asks.Add(image.Pt(0, step*n))
+			if line.Y > at.Box.Max.Y-foot {
+				s.Cut = append(s.Cut, c.Asks)
 			}
-		} else {
-			s.Shrunk(c.Name, name, at.Name.Room, canvas.SansBold, canvas.Start, tallPx, atlas.LabelPx)
-			s.Para(c.Asks, asks, at.Asks.Room, most, atlas.LabelPx, tallStep)
+			s.Say(l, line, labTitlePx, canvas.Sans, theme.Black, canvas.Middle)
 		}
 		s.Spot(at.Box, SeeExperiment, int(c.View))
 	}
@@ -48,8 +49,10 @@ func (p *Painter) Laboratory(h worded.Head, of application.LaboratoryPage) atlas
 func (s *sheet) cardDrawn(v application.LaboratoryView, r image.Rectangle) {
 	const (
 		in, lines          = 8, 5 // hundredths over and under the channel; its lines of flow
-		held, rest         = 80, 42
-		room, thick, bent  = 130, 28, 30
+		held, rest         = 50, 42
+		room, thick, bent  = 90, 24, 30
+		start, tall        = 14, 86 // hundredths of the dye's box
+		enters, leaves     = 16, 20
 		poreHigh, poreMost = 40, 118 // hundredths; pixels
 		aside, over, under = 12, 6, 20
 		width, head        = 12, 36
@@ -68,7 +71,37 @@ func (s *sheet) cardDrawn(v application.LaboratoryView, r image.Rectangle) {
 		s.pore(image.Rect(r.Min.X, y, r.Max.X, y+high), []string{"1 s", "4 s", "9 s"})
 	case application.PressureDrag:
 		s.pressed(r)
+	case application.DepthOfColour:
+		s.beam(share(r, 0, start, hundred, tall), r.Dx()*enters/hundred, r.Dx()*leaves/hundred, tenth())
+	case application.AgedPaper:
+		s.agedCard(r)
+	case application.PenTrace:
+		s.traceCard(r)
 	}
+}
+
+// tenth is a beam of which a tenth gets through.
+func tenth() (shares []float64) {
+	const steps = 40
+	for i := range steps + 1 {
+		shares = append(shares, math.Pow(10, -float64(i)/steps))
+	}
+	return shares
+}
+
+// agedCard draws the bars of three papers.
+func (s *sheet) agedCard(r image.Rectangle) {
+	const each, wide, up, top, edge, most = 4.4, 13, 6, 14, 3, 100.0
+	bar, foot := float64(r.Dx())/wide, r.Max.Y-up
+	for g, paper := range [][]float64{{83, 51, 41, 62}, {42, 0, 16, 17}, {72, 50, 54, 52}} {
+		for k, v := range paper {
+			x := r.Min.X + int(bar*(each*float64(g)+float64(k)))
+			if v > 0 {
+				s.Panel(image.Rect(x, foot-int(float64(r.Dy()-top)*v/most), x+int(bar)-edge-edge/2, foot), 0, edge, theme.Aged[k], theme.Black)
+			}
+		}
+	}
+	s.Fill(image.Rect(r.Min.X, foot-barFoot/2, r.Max.X, foot+barFoot-barFoot/2), theme.Black)
 }
 
 // tubesCard draws three tubes, each half as wide as the one before, so that the liquid climbs twice as

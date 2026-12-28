@@ -143,6 +143,9 @@ type deskBoxes struct {
 
 // Boxes are those of the page showing; nil for one with none.
 func (a *pages) Boxes(l surface.Layout) writing.Boxed {
+	if a.desk.OnTrace() {
+		return traceBox{a.desk, a.painters.For(l), &a.leaves}
+	}
 	of := a.desk.BoxesShowing()
 	if of == nil {
 		return nil

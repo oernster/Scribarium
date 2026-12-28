@@ -86,6 +86,12 @@ Whole sentences, figures and the constructions that drawings follow.
 
 What an object is made of, its size, its maker and its date are as the record of its museum has them.
 The page of each photograph above leads to that record or tells of it.
+
+- The country each object is counted under on the map is the one its record names, by the place it was
+  made or found, else by a culture that is a country's name; it is the country as it is today. One
+  with no single country is on no map.
+- The outlines of the countries are from [Natural Earth](https://www.naturalearthdata.com/)
+  5.1.2 at 1:50 million, in the public domain, with Crimea drawn as part of Ukraine.
 `
 )
 

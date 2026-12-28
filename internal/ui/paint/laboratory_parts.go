@@ -56,11 +56,15 @@ func (s *sheet) experiment(of application.ExperimentPage, at layout.Experiment) 
 	if last := y - labStep; last > s.g.End() {
 		s.Cut = append(s.Cut, "what is under the results")
 	}
-	var own []atlas.Button
-	for _, o := range of.Others {
-		own = append(own, atlas.Button{Label: o.Name(), Act: SeeExperiment, At: int(o)})
+	s.Pressed(s.g.Laboratory.Buttons, append(waysTo(of.Others), atlas.Button{Label: "Reset", Act: ResetExperiment})...)
+}
+
+// waysTo are the buttons to other experiments.
+func waysTo(others []application.LaboratoryView) (out []atlas.Button) {
+	for _, o := range others {
+		out = append(out, atlas.Button{Label: o.Name(), Act: SeeExperiment, At: int(o)})
 	}
-	s.Pressed(s.g.Laboratory.Buttons, append(own, atlas.Button{Label: "Reset", Act: ResetExperiment})...)
+	return out
 }
 
 // refused says that there is no answer in the place of the figures and why in that of the chart.

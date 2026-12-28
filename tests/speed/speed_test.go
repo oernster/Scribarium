@@ -7,7 +7,10 @@ import (
 	"image"
 	"log"
 	"testing"
+	"time"
 
+	"remarkablepro-common/domain/ink"
+	"remarkablepro-common/domain/surface"
 	"remarkablepro-common/infrastructure/qtfb"
 	"remarkablepro-common/ui/atlas"
 	"remarkablepro-common/ui/atlas/shots"
@@ -38,13 +41,44 @@ var pictures = atlas.Pictures{Read: packed.Picture, Log: log.Default()}
 // afresh is p with every photograph still to be read.
 func afresh(p *paint.Painter) *paint.Painter { return p.Showing(pictures) }
 
+// long is a marker that read about as much as is measured, in strokes of a second.
+type long struct{}
+
+func (long) Follow(bool) {}
+func (long) Traced(touch int) (out []surface.Reading) {
+	const rate, swing = 480, 400
+	for i := range rate {
+		out = append(out, surface.Reading{When: time.Duration(touch)*time.Second + time.Duration(i)*time.Second/rate, X: float64(i) / rate, Count: (i * i) % swing * surface.MostCount / swing})
+	}
+	return out
+}
+
+// traced has as much measured beside as much that was kept.
+func traced(d *application.Desk) {
+	const strokes = 120
+	d.SeeExperiment(application.PenTrace)
+	writes := func() {
+		for touch := range strokes {
+			d.WriteTrace(ink.Words{Strokes: []ink.Stroke{ink.Drawn(ink.Ballpoint, ink.Black, []ink.Point{{X: 10, Y: 10, W: 3}, {X: 900, Y: 300, W: 3}})}})
+			d.Traced(surface.Nib{Touch: touch})
+		}
+		d.Measure()
+	}
+	writes()
+	d.TraceTap(application.KeepsTrace)
+	d.TraceTap(application.ClearsTrace)
+	writes()
+}
+
 // NFR-SPEED-001: from a tap to the frame handed to AppLoad.
 func BenchmarkPages(b *testing.B) {
 	fonts, err := canvas.NewFonts()
 	if err != nil {
 		b.Fatal(err)
 	}
-	d := application.Open(testkit.Sources(), shot.Sample(), shots.Nowhere[application.Page]{}, &shots.Notebooks{}, log.Default())
+	own := shot.Sample()
+	own.Marker = long{}
+	d := application.Open(testkit.Sources(), own, shots.Nowhere[application.Page]{}, &shots.Notebooks{}, log.Default())
 	theMechanism := func(p *paint.Painter) atlas.Drawn { return p.Mechanism(d.Head(), d.TheMechanism(), "") }
 	still := "" // the last that does not go by stages, if there is one
 	for _, m := range d.Mechanisms.All() {
@@ -72,6 +106,9 @@ func BenchmarkPages(b *testing.B) {
 		{"compare, the first time", func() {}, func(p *paint.Painter) atlas.Drawn {
 			return afresh(p).Compare(d.Head(), d.TheCompare(application.NothingAsked))
 		}},
+		{"where they were made", func() { d.SeeLandAt(0) }, func(p *paint.Painter) atlas.Drawn {
+			return p.Where(d.Head(), d.TheWhere(p.Geometry().Collection.Where.Rooms()), 0)
+		}},
 		{"makers", func() { d.Show(application.Makers) }, func(p *paint.Painter) atlas.Drawn { return p.Makers(d.Head(), d.TheMakers(), 0) }},
 		{"makers, the first time", func() {}, func(p *paint.Painter) atlas.Drawn { return afresh(p).Makers(d.Head(), d.TheMakers(), 0) }},
 		{"maker, the first time", func() { d.SeeMaker("gray") }, func(p *paint.Painter) atlas.Drawn { return afresh(p).Maker(d.Head(), d.TheMaker(), "") }},
@@ -94,19 +131,22 @@ func BenchmarkPages(b *testing.B) {
 		{"bending", func() { d.SeeExperiment(application.StripBending) }, func(p *paint.Painter) atlas.Drawn { return p.Bending(d.Head(), d.TheBending()) }},
 		{"soaking", func() { d.SeeExperiment(application.InkSoaking) }, func(p *paint.Painter) atlas.Drawn { return p.Soaking(d.Head(), d.TheSoaking()) }},
 		{"pressing", func() { d.SeeExperiment(application.PressureDrag) }, func(p *paint.Painter) atlas.Drawn { return p.Pressing(d.Head(), d.ThePressing()) }},
+		{"colour", func() { d.SeeExperiment(application.DepthOfColour) }, func(p *paint.Painter) atlas.Drawn { return p.Colour(d.Head(), d.TheColour()) }},
+		{"aged paper", func() { d.SeeExperiment(application.AgedPaper) }, func(p *paint.Painter) atlas.Drawn { return p.Aged(d.Head(), d.TheAged()) }},
+		{"trace, two of two minutes", func() { traced(d) }, func(p *paint.Painter) atlas.Drawn { return p.Tracing(d.Head(), d.TheTrace(), d.TraceInk()) }},
 		{"my desk, sessions", func() { d.Show(application.MyDesk) }, func(p *paint.Painter) atlas.Drawn { return p.MyDesk(d.Head(), d.TheDesk(), 0) }},
 		{"my desk, pens", func() { d.SeeMyThings(desk.Pen) }, func(p *paint.Painter) atlas.Drawn { return p.MyDesk(d.Head(), d.TheDesk(), 0) }},
 		{"my desk, adding", func() { d.AddThing(desk.Pen) }, func(p *paint.Painter) atlas.Drawn { return p.Entering(d.Head(), d.TheEntry()) }},
 	}
 	size := image.Pt(layout.Portrait.Width, layout.Portrait.Height)
-	surface := make([]byte, qtfb.Bytes(size))
+	frame := make([]byte, qtfb.Bytes(size))
 	for _, page := range pages {
 		page.to()
 		for turn, g := range map[qtfb.Turn]layout.Geometry{qtfb.TurnNone: layout.Portrait, qtfb.TurnLeft: layout.Landscape} {
 			p := paint.New(g, fonts, screens.About{}).Showing(pictures)
 			b.Run(fmt.Sprintf("%s/%s", page.name, g.Layout), func(b *testing.B) {
 				for b.Loop() {
-					if err := qtfb.Pack(surface, page.draw(p).Frame, size, turn); err != nil {
+					if err := qtfb.Pack(frame, page.draw(p).Frame, size, turn); err != nil {
 						b.Fatal(err)
 					}
 				}

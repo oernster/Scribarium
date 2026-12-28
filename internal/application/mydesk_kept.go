@@ -33,6 +33,9 @@ type Own struct {
 	Sessions Kept[desk.Session]
 	Samples  Samples
 	Today    func() dates.Date
+	// Trace is where the trace of a pen is kept and Marker is what measures one.
+	Trace  Traces
+	Marker Marker
 }
 
 // mine is what is on the reader's desk: what is kept, the writing read of the samples and what

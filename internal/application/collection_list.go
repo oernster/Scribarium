@@ -17,11 +17,12 @@ const (
 	OfAKind
 	OfNoFamily
 	OfNoKind // those of a family whose record does not tell their kind
+	MadeIn   // those made in a country; for none those of no country
 	listings
 )
 
-// Among is a list of objects; ID is that of its family or kind. A list of a family changes no
-// choice of the reader's (FR-009).
+// Among is a list of objects; ID is that of its family or kind, of MadeIn the code of
+// its country. A list of a family changes no choice of the reader's (FR-009).
 type Among struct {
 	Listing Listing
 	ID      string
@@ -47,6 +48,8 @@ func (d *Desk) objectsOf(a Among, c Choice) []*collection.Object {
 		return d.Collection.OfFamily("")
 	case OfNoKind:
 		return d.Collection.OfNoKind(a.ID)
+	case MadeIn:
+		return d.Collection.MadeIn(a.ID)
 	case EveryObject:
 		c = Choice{}
 	}
@@ -64,6 +67,8 @@ func (d *Desk) inWords(a Among, c Choice) string {
 		return "the family " + d.Collection.Families.One(a.ID).Name + ", kind not recorded"
 	case OfNoFamily:
 		return "in no family, since the record tells too little"
+	case MadeIn:
+		return d.made().In(a.ID)
 	case EveryObject:
 		return ""
 	}
