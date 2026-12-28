@@ -33,6 +33,8 @@ wonders how a pen fills, why ink climbs a slit or who first put a ball in a poin
 - **Collection:** 158 objects from open museum collections, each with its photograph, beside 81
   kinds of instrument in 13 families. Choose objects by family, part of the world, century or
   museum; put two or three side by side. A model says that it is one.
+- **Where they were made:** two maps count the objects of this collection made in each of 21
+  countries. A tap on one lists them; those whose records name no single country have a list too.
 - **Mechanisms:** 30 of them, from a stylus in clay to a pen sensed by a screen. Nine are drawn
   stage by stage: tap from one to the next and see where the ink goes and where the air does.
 - **Timeline:** 118 moments, each with what sort of event it was. A patent filed is told apart
@@ -42,7 +44,12 @@ wonders how a pen fills, why ink climbs a slit or who first put a ball in a poin
 - **Surfaces:** 20, from clay to electronic paper.
 - **Science:** 35 principles, with a chart of how hard pencil leads are.
 - **Laboratory:** a liquid in a narrow tube, flow in a channel, the bending of a strip, ink soaking
-  along paper and the pressure and drag of a point. Set the figures and see the answer.
+  along paper, the pressure and drag of a point and how much light a dye lets through. Set the
+  figures and see the answer.
+- **Paper that aged under ink:** how much of its strength each of seven papers kept, as measured by
+  the National Bureau of Standards.
+- **The trace of a pen:** write on the page for it and see how long the line is, how fast you wrote and
+  how the pressure rose and fell. Keep one and the next stands beside it.
 - **My desk:** your own pens, inks and papers, named by hand or typed, with a note about each. Write
   down a session: which pen, ink and paper, how it flowed, felt and feathered, up to five stars
   and a sample in your own hand. A pen's page lists the sessions with it.
@@ -58,7 +65,8 @@ Every page says what stands behind it: Sources, Measured, Worked out or Schemati
 gives is written "not known". The objects are what open collections hold, so they do not stand for
 the whole world. The laboratory is of ideal tubes and strips: it does not tell how a real pen
 writes. The ink on the screen is not the colour of the ink it tells of. A sample on My desk is drawn
-on the tablet: it does not show what your ink looks like on paper.
+on the tablet: it does not show what your ink looks like on paper. A trace gives pressure as the
+marker's own count, never as a force. The map counts this collection, not all that a country made.
 
 It asks for no account and uses no AI. Nothing leaves the tablet but the
 requests for an article you ask to read. Each names the app, its version and
@@ -72,6 +80,7 @@ this page, as Wikipedia asks.
 | Screen | AppLoad's qtfb, through [reMarkablePro-common](https://github.com/oernster/reMarkablePro-common) |
 | Objects and their photographs | the open collections of [The Metropolitan Museum of Art](https://www.metmuseum.org/art/collection), the [Cleveland Museum of Art](https://www.clevelandart.org/open-access), the [Rijksmuseum](https://www.rijksmuseum.nl/en), the [Smithsonian](https://www.si.edu/openaccess), the [Walters Art Museum](https://art.thewalters.org) and others; [Wikimedia Commons](https://commons.wikimedia.org). [SOURCES.md](SOURCES.md) names each maker |
 | Kinds, mechanisms, moments, makers, inks, surfaces and principles | sentences of [Wikipedia](https://en.wikipedia.org), each at a recorded revision; sentences and figures of the National Bureau of Standards; expired patents |
+| Outlines of countries | [Natural Earth](https://www.naturalearthdata.com), through reMarkablePro-common |
 | Hardness of pencil leads | [a preprint](https://doi.org/10.21203/rs.3.rs-10448967) that others have not reviewed |
 | Articles | Wikipedia's MediaWiki API and Wikimedia Commons |
 | Fonts | DejaVu Sans and DejaVu Serif, embedded |

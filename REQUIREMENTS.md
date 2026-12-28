@@ -464,7 +464,7 @@ Acceptance: inspection of the golden images.
 **FR-070 The experiments** (Must)
 Scribarium shall list the experiments of that release, each with a small drawing and one line on
 what it answers.
-Acceptance: 1.0.0 shows three; 1.1.0 shows five.
+Acceptance: 1.0.0 shows three; 1.1.0 shows five; 1.2.0 shows eight.
 
 **FR-071 Every experiment** (Must)
 Scribarium shall show on every experiment its settings with their units, its result, a chart or a
@@ -582,12 +582,13 @@ shows "not known".
 
 **FR-101 Only on that page** (Must, phase 3)
 Scribarium shall read the pen's trace on that page alone and keep it only when the reader asks.
-Acceptance: a test finds nothing written after leaving the page.
+Acceptance: `TestATraceIsGone` finds nothing written after leaving the page.
 
 **FR-102 Where they were made** (Must, phase 3)
 Scribarium shall draw a map with the countries filled by how many of the objects were made there; it
 shall say that the numbers count this collection.
-Acceptance: an object with no country in its record stands in a list beside the map.
+Acceptance: an object with no country in its record stands in a list beside the map; every number has
+its key on the page.
 
 ### 3.11 Non-functional requirements
 

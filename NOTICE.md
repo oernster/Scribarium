@@ -46,6 +46,20 @@ Commons are its uploader's, whom the app names.
 
 - **Changed here:** marks for slanted letters are left out, as are sentences that tell nothing of
   the object. Loose spaces are closed. Nothing else within a sentence is changed.
+- **Countries:** the country an object was made in is given here where its record names one alone.
+  It is the country as it is today.
+
+## The map
+
+The outlines of countries are from [Natural Earth](https://www.naturalearthdata.com), in the public
+domain. They are changed in one way: Crimea is drawn as part of Ukraine.
+
+## Laboratory
+
+The formulas are those of Wikipedia's articles Jurin's law, Capillary length, Hagen-Poiseuille
+equation, Reynolds number, Deflection (engineering), Second moment of area, Euler-Bernoulli beam
+theory, Washburn's equation, Pressure, Friction, Beer-Lambert law, Transmittance and Speed. How much
+of their folding strength seven papers kept is table 3 of Research Paper 779, named above.
 
 ## Drawings of mechanisms
 

@@ -33,8 +33,10 @@ internal/domain/
   makers                    the people, the firms and the legend, with their patents
   matter                    the inks and the surfaces
   science                   the principles by group, the measured values, the pencil leads
-  laboratory                capillary rise, flow in a channel, bending, ink soaking along paper and
-                            the pressure of a point as formulas, with the limits of each setting
+  laboratory                capillary rise, flow in a channel, bending, ink soaking along paper, the
+                            pressure of a point and the light a dye lets through as formulas, with the
+                            limits of each setting; paper that aged under ink, as measured
+  trace                     what the pen's own readings come to: length, time, speed, pressure
   desk                      the reader's own pens, inks, papers and sessions: what an entry may hold,
                             what stays of one that is deleted
 internal/application        what the app does: Desk (the page of each subject and every word
@@ -42,7 +44,8 @@ internal/application        what the app does: Desk (the page of each subject an
 internal/infrastructure/
   packed                    the data and photographs built in and the reading of them
   sources                   what is quoted of each source and the credits
-  mydesk                    the files of the reader's own entries and a notebook for each sample
+  mydesk                    the files of the reader's own entries, a notebook for each sample, the
+                            trace kept
 internal/ui/
   theme                     what each pure hue is used for, beside the shared hues
   layout                    where everything sits in each layout
@@ -82,6 +85,14 @@ about them (`application/mydesk*.go`) and the files (`infrastructure/mydesk`). T
 `application/desk.go` is the whole app's, not the reader's own. An entry keeps its number for good
 and no number is given twice, so a session still names the right pen after another is deleted.
 
+The trace of a pen (`domain/trace`, `application/trace.go`) is measured from the marker's own device,
+which the shared `infrastructure/marker` reads. The box it is written in is one of the shared
+`ui/writing` that measures; it is read on that page alone. The strokes are dropped as the page is left
+unless the reader keeps them.
+
+Where the objects were made (`collection_where.go` in each layer) is the shared page of that kind; the
+app gives it the objects, the part of the world its near map shows and the words.
+
 ### 3.3 A mechanism in stages
 
 `packed/data/geometry` holds each part of a mechanism as outlines, already moved to where it is at
@@ -106,6 +117,7 @@ tap finds its way to the subject.
 | `~/.config/scribarium/desk.json` | the reader's pens, inks and papers |
 | `~/.config/scribarium/sessions.json` | the writing sessions |
 | `~/.config/scribarium/sessions/` | the sample of each session, one file each |
+| `~/.config/scribarium/trace.json` | the trace of a pen the reader kept, one at a time |
 | `~/.cache/scribarium/articles/` | one file an article, with an index |
 | `~/.cache/scribarium/pictures/` | each picture as fetched |
 
@@ -123,6 +135,8 @@ entries that cannot be read are moved aside and kept.
 | `ui/reader`, `infrastructure/shelf` | fetching, keeping and showing a Wikipedia article |
 | `infrastructure/launch`, `statefile`, `notebooks`, `awake`, `genicon`, `pngfile` | the start, the files kept, staying awake while fetching, the launcher icon, the pictures of the screens |
 | `domain/surface`, `infrastructure/qtfb` | the screen: turns, taps, the pen and parts shown again |
+| `infrastructure/marker`, `ui/writing` | the marker's own readings; boxes to write in, one that measures |
+| `infrastructure/countries`, `application/atlas`, `ui/atlas` | the outlines of the countries; the page of where things were made |
 | `ui/canvas`, `ui/theme`, `ui/screens` | drawing, the pure hues, the menu, About and the licence |
 | `testkit`, `testkit/atlaskit`, `archtest` | golden images, the fake screen, an app under test, the guards |
 | `gate.ps1`, `build-app.ps1`, `deploy-app.ps1` and their `.sh` twins | what the scripts here run |
@@ -141,6 +155,8 @@ entries that cannot be read are moved aside and kept.
 | A patent's days | filed and granted apart | one date | neither is the day of the invention |
 | A deleted pen that sessions name | its name stays in them | the sessions go with it | what was written with it is the reader's own |
 | A session's sample | a page of the shared notebook with its tools above it | a small box | it is written with the pen, as notes are |
+| Pressure in a trace | the marker's own count, 0 to 4,096 | newtons | nothing published says what force a count stands for |
+| An object found, not made, in a country | counted where its record says it is from | left off the map | the page says so; the record knows no more |
 | The laboratory's starting values | set as the desk opens | zeros in a new bookmark | a tube of no width has no answer |
 
 See [TESTING.md](TESTING.md) for the gate and what each suite proves;

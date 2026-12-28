@@ -48,11 +48,12 @@ passed.
 `internal/domain`: the laboratory's results agree with reference values worked out apart from the
 app in 60 digits; a setting stays within its limits; a family, a kind and a maker find their
 objects; a moment and a life stand where their dates put them; an entry holds only what could have
-been entered.
+been entered; the length, time and speed of a trace are those worked out by hand.
 
 `internal/application`: every page's words for every subject; the object of the day, each of them
 once before any comes again; what every page leads to; bookmarks from an older or a damaged file; a pen, an ink, a paper and a
-session entered, changed, deleted and refused where they cannot be written.
+session entered, changed, deleted and refused where they cannot be written; a trace measured, kept and
+dropped; every object counted under its country or listed as on no map.
 
 `internal/infrastructure`: what is built in reads back whole, holds no scraps of its sources'
 markup and points at nothing Scribarium has not; damaged data is refused; a still that is left out
@@ -64,7 +65,8 @@ is set aside.
 `internal/ui/theme`: every colour is a pure hue, black, white or a grey.
 
 `internal/ui/app` runs the real loop on a fake screen that taps, drags, writes, turns and
-closes: every way from one page to another. What the loop does for every such app is tested in
+closes: every way from one page to another. A made-up marker gives the readings of a trace; nothing of
+one is left once its page is. What the loop does for every such app is tested in
 reMarkablePro-common.
 
 `tests/fit` draws every page in both layouts, the front page with the object of every day: nothing
