@@ -90,34 +90,27 @@ this page, as Wikipedia asks.
 
 ## Install
 
-1. Back up your documents first: turning on developer mode erases the tablet.
-   [Keep your documents](https://github.com/oernster/reMarkablePro-common/blob/main/SETUP.md#before-you-start-keep-your-documents)
-   shows how to back them up and restore them afterwards.
-2. Prepare the tablet with
-   [SETUP.md](https://github.com/oernster/reMarkablePro-common/blob/main/SETUP.md):
-   developer mode, SSH, then xovi and AppLoad.
-3. Clone this repository and run its build and deploy scripts. The shared module
-   is fetched beside it automatically the first time.
+On Windows, [InkFoundry](https://ernster.dev/InkFoundry/) does it:
 
-With Go 1.26 installed and the tablet prepared:
+1. Keep your documents first: the apps need developer mode and turning it on
+   erases the tablet. [How to back up](https://ernster.dev/Scribarium/backup.html).
+2. [Download InkFoundry](https://github.com/oernster/InkFoundry/releases/latest),
+   run it and connect the tablet with its cable. It prepares the tablet.
+3. Tick Scribarium and press Install.
+4. Open AppLoad on the tablet and start Scribarium.
+
+### On macOS or Linux, else from source
+
+Prepare the tablet once with the
+[setup guide](https://github.com/oernster/reMarkablePro-common/blob/main/SETUP.md).
+Then, with Go 1.26 installed:
 
 ```powershell
 git clone https://github.com/oernster/Scribarium.git
-```
-
-```powershell
 Set-Location Scribarium
-```
-
-```powershell
 .\build.ps1
-```
-
-```powershell
 .\deploy.ps1 -Tablet <tablet address>
 ```
-
-On macOS and Linux:
 
 ```sh
 git clone https://github.com/oernster/Scribarium.git
@@ -126,10 +119,8 @@ cd Scribarium
 ./deploy.sh <tablet address>
 ```
 
-Then start Scribarium from AppLoad. After a reMarkable software update, AppLoad
-does not come back until xovi is set up again:
-[After a reMarkable software update](https://github.com/oernster/reMarkablePro-common/blob/main/SETUP.md#after-a-remarkable-software-update)
-gives the steps.
+After a reMarkable software update, AppLoad has to be
+[set up again](https://github.com/oernster/reMarkablePro-common/blob/main/SETUP.md#after-a-remarkable-software-update).
 
 ## Test
 
