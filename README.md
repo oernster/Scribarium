@@ -1,10 +1,9 @@
 # Scribarium
 
-![The front page in landscape: the object of the day beside the nine tiles](cmd/screenshot/testdata/scribarium-front-landscape.png)
+![The front page in landscape: the object of the day beside the nine tiles](docs/scribarium-front-landscape.png)
 
 *The app's own screens, drawn by `cmd/screenshot`. Held the other way round, the
-tablet shows the [portrait page](cmd/screenshot/testdata/scribarium-front-portrait.png).
-Grey boxes stand where the app shows photographs.*
+tablet shows the [portrait page](docs/scribarium-front-portrait.png).*
 
 The story of writing instruments, from clay to e-paper, for the reMarkable Paper Pro. Its words,
 records and photographs are built in, so it needs no network.
