@@ -14,12 +14,23 @@ import (
 type makersPainter interface {
 	Makers(h worded.Head, of application.MakersPage, page int) atlas.Drawn
 	Maker(h worded.Head, of application.MakerPage, says string) atlas.Drawn
+	Lookup(h worded.Head, of application.LookupPage, page int) atlas.Drawn
+	Countries(h worded.Head, of application.CountriesPage) atlas.Drawn
+	Looked(h worded.Head, of application.LookedPage, says string) atlas.Drawn
 }
 
 func (a *pages) makers(p Painter, says string) atlas.Drawn {
 	h := a.desk.Head()
-	if a.desk.Page().Makers.View == application.OneMaker {
+	switch a.desk.Page().Makers.View {
+	case application.OneMaker:
+		if a.desk.OnlyLooked() {
+			return p.Looked(h, a.desk.TheLooked(), says)
+		}
 		return p.Maker(h, a.desk.TheMaker(), says)
+	case application.LookUp:
+		return p.Lookup(h, a.desk.TheLookup(), a.view.page)
+	case application.PickLand:
+		return p.Countries(h, a.desk.TheCountries())
 	}
 	return p.Makers(h, a.desk.TheMakers(), a.view.page)
 }
@@ -36,5 +47,31 @@ func (a *pages) makersTap(_ Painter, s atlas.Spot, _ image.Point) {
 		a.desk.SeeMoment(a.desk.TheMaker().Moments[s.At].ID)
 	case paint.MakerLeadsOn:
 		a.desk.SeeFromMaker(s.At)
+	default:
+		a.lookupTap(s)
+	}
+}
+
+// lookupTap answers a tap on the lookup.
+func (a *pages) lookupTap(s atlas.Spot) {
+	switch s.Act {
+	case paint.OpenLookup:
+		a.desk.LookUp()
+	case paint.OpenLooked:
+		a.desk.SeeLooked(s.At)
+	case paint.PickCraft:
+		a.desk.PickCraft(s.At)
+	case paint.ChooseCountry:
+		a.desk.ChooseCountry()
+	case paint.PickCountry:
+		a.desk.PickCountry(s.At)
+	case paint.AnyCountry:
+		a.desk.AnyCountry()
+	case paint.BackToLookup:
+		a.desk.BackToLookup()
+	case paint.OpenNear:
+		a.desk.SeeNear(s.At)
+	case paint.LookedLeadsOn:
+		a.desk.SeeFromLooked(s.At)
 	}
 }

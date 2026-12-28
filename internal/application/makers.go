@@ -19,13 +19,32 @@ type MakersView int
 const (
 	AllMakers MakersView = iota
 	OneMaker
+	LookUp
+	PickLand
 	makersViews
 )
 
 // MakersAt is where the reader is among the makers. Maker is the ID of the one last looked at.
+// Craft and Country are what the lookup was last chosen by; Looked says that the page of the maker
+// was opened from it.
 type MakersAt struct {
-	View  MakersView
-	Maker string
+	View    MakersView
+	Maker   string
+	Craft   makers.Craft
+	Country string
+	Looked  bool
+}
+
+// settled is what a bookmark keeps: a maker's page is one however it was opened, a list is one
+// whoever was looked at before.
+func (at MakersAt) settled() MakersAt {
+	switch at.View {
+	case OneMaker:
+		return MakersAt{View: OneMaker, Maker: at.Maker}
+	case LookUp, PickLand:
+		return MakersAt{View: at.View, Craft: at.Craft, Country: at.Country}
+	}
+	return at
 }
 
 // makersTopic is the desk as this subject uses it.
@@ -36,17 +55,37 @@ func (t makersTopic) Basis() string { return sourced }
 func (t makersTopic) one() bool { return t.page.Makers.View == OneMaker }
 
 func (t makersTopic) Heading() string {
-	if t.one() {
+	switch t.page.Makers.View {
+	case OneMaker:
 		return t.maker().Name
+	case LookUp:
+		return LookupTitle
+	case PickLand:
+		return ChooseTitle
 	}
 	return Makers.String()
 }
 
-func (t makersTopic) Called() string { return t.Heading() }
+func (t makersTopic) Called() string {
+	if of := MakersOf(t.craft()); t.page.Makers.View == LookUp {
+		return of + inCountry(t.page.Makers.Country)
+	} else if t.page.Makers.View == PickLand {
+		return of + " by country"
+	}
+	return t.Heading()
+}
 
 func (t makersTopic) Credits() string {
-	if t.one() {
+	switch t.page.Makers.View {
+	case OneMaker:
+		if t.onlyLooked() {
+			return lookedCredit(t.maker())
+		}
 		return t.makerCredit()
+	case LookUp:
+		return lookupCredit
+	case PickLand:
+		return countryCredit
 	}
 	return "Names and dates: " + credits.Wikipedia + "; Wikidata, CC0 1.0. Portraits: on their pages."
 }
@@ -60,19 +99,38 @@ func (t makersTopic) Reading() string {
 
 func (t makersTopic) Mend(p *Page) {
 	at := &p.Makers
-	if at.View < 0 || at.View >= makersViews || at.View == OneMaker && t.Desk.Makers.One(at.Maker) == nil {
+	if at.Craft != "" && !slices.Contains(makers.Crafts, at.Craft) {
+		at.Craft, at.Country = "", ""
+	}
+	m := t.Desk.Lookup.One(at.Maker)
+	elsewhere := at.View == OneMaker && m != nil && !slices.Contains(m.Countries, at.Country)
+	if elsewhere || len(t.Desk.Lookup.In(at.Craft.Or(), at.Country)) == 0 { // no such country (FR-109)
+		at.Country = ""
+	}
+	if at.View < 0 || at.View >= makersViews || at.View == OneMaker && m == nil {
 		at.View = AllMakers
 	}
 }
 
 func (t makersTopic) Enter() { t.page.Makers.View = AllMakers }
 
-// Lead goes to the list, which opens at the one that was showing.
-func (t makersTopic) Lead() { t.Enter() }
+// Lead goes to the list the page was opened from, which opens at the one that was showing: the
+// lookup's for whoever was looked up.
+func (t makersTopic) Lead() {
+	if at := &t.page.Makers; t.one() && t.looked() || at.View == PickLand {
+		at.Craft, at.View, at.Looked = t.craft(), LookUp, false
+		return
+	}
+	t.Enter()
+}
 
-// Step goes round all of them: the people in the order they lived, then the firms.
+// Step goes round the list the page was opened from: the people in the order they lived with the
+// firms after them or what the lookup lists.
 func (t makersTopic) Step(n int) {
-	if at := &t.page.Makers; t.one() {
+	switch at := &t.page.Makers; {
+	case t.one() && t.looked():
+		t.stepLooked(n)
+	case t.one():
 		at.Maker = t.Desk.Makers.Beside(at.Maker, n)
 	}
 }
@@ -91,12 +149,14 @@ func (t makersTopic) Matter() (atlas.Thing, bool) {
 // Entries are the makers by their names, a firm by those of its founders too (FR-014).
 func (t makersTopic) Entries() (all []atlas.Findable[Page]) {
 	const by = "founded by "
-	of := t.Desk.Makers.All()
+	of := t.Desk.Lookup.All()
 	for i := range of {
 		m := &of[i]
 		var also []string
 		if _, founders, ok := strings.Cut(m.Role, by); ok {
 			also = []string{founders}
+		} else if m.Founder != "" {
+			also = []string{m.Founder}
 		}
 		all = append(all, atlas.Findable[Page]{
 			Name: m.Name, Under: Makers.String() + ": " + livedOf(m), Also: also,
@@ -109,9 +169,15 @@ func (t makersTopic) Entries() (all []atlas.Findable[Page]) {
 func (t makersTopic) Behind() (heading string, words []string) {
 	var of []cited.Words
 	pictured, unlike := 0, 0
-	all := t.Desk.Makers.All()
-	for _, m := range all {
+	untold, recorded := 0, 0
+	for _, m := range t.Desk.Lookup.All() {
 		of = append(append(of, m.Words...), m.Disputed...)
+		if len(m.Words) == 0 {
+			untold++
+		}
+		if m.Record != nil {
+			recorded++
+		}
 		if m.Portrait != nil {
 			pictured++
 			if m.Portrait.Of != "" {
@@ -121,6 +187,9 @@ func (t makersTopic) Behind() (heading string, words []string) {
 	}
 	return Makers.String(), append([]string{
 		"What is told of a person or a firm are whole sentences of their sources, unchanged. Dates are as printed; where the page prints none in a plain form they are those of Wikidata, CC0 1.0. They were read on " + ReadOn + ".",
+		fmt.Sprintf("The lookup has %d makers: those that the English Wikipedia or Wikidata has a page or a record of. It is no list of all there were: most are of Europe and of North America. %d of them are held by the facts of their records alone.", len(t.Desk.Lookup.All()), untold),
+		fmt.Sprintf("The facts of %d makers are from their records in Wikidata, CC0 1.0; the others are from the articles their words are of.", recorded),
+		"The country is that of today in which somebody worked. The seat of a firm is where it is run from, which need not be where anything was made. Ended is said of the last year of a firm, whether it closed, was sold or became part of another.",
 		"An object stands on a maker's page only where its record names them as its maker, in the maker's field or in the object's own title, with no doubt. A replica never does.",
 		"Where a source denies a claim or gives it to somebody else, that sentence stands on the page too.",
 		fmt.Sprintf("Portraits are held of %d of the %d people and none of a firm, from Wikimedia Commons; each is credited on its person's page. %d of them are no likeness and say so. No likeness is drawn of the others.", pictured, len(t.Desk.Makers.People()), unlike),
@@ -129,7 +198,7 @@ func (t makersTopic) Behind() (heading string, words []string) {
 }
 
 // maker is the one showing.
-func (d *Desk) maker() *makers.Maker { return d.Makers.One(d.page.Makers.Maker) }
+func (d *Desk) maker() *makers.Maker { return d.Lookup.One(d.page.Makers.Maker) }
 
 // livedOf is when somebody lived or a firm was founded, as printed.
 func livedOf(m *makers.Maker) string { return or(m.Life, "dates "+NotKnown) }

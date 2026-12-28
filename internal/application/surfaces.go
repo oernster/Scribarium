@@ -7,6 +7,7 @@ import (
 	"remarkablepro-common/domain/cited"
 
 	"scribarium/internal/domain/collection"
+	"scribarium/internal/domain/makers"
 	"scribarium/internal/domain/matter"
 )
 
@@ -129,6 +130,7 @@ func (d *Desk) surface() *matter.Surface { return d.Surfaces.One(d.page.Surfaces
 
 // TheSurfaces is the page of them all.
 func (d *Desk) TheSurfaces() (l MatterList) {
+	l.Makers = MakersOf(makers.Paper)
 	for at, s := range d.Surfaces.All() {
 		l.add(int(s.Group), s.Group.String(), cardOf(at, s.ID, s.Title, s.Photograph), s.ID == d.page.Surfaces.Surface)
 	}

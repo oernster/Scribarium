@@ -52,7 +52,7 @@ func TestTheSubjects(t *testing.T) {
 	}
 	// A still that is left out (FR-033) lowers how many mechanisms are drawn.
 	drawn := len(d.Mechanisms.All())
-	same(t, "the tiles", strings.Join(said, "; "), fmt.Sprintf("Collection: 158 objects, 81 kinds; Mechanisms: %d drawn, 9 by stages; Timeline: 118 moments; Makers: 40 people and firms; Inks: 24, soot to gel; Surfaces: 20, clay to e-paper; Science: 35 principles; Laboratory: eight experiments; My desk: your pens and inks", drawn))
+	same(t, "the tiles", strings.Join(said, "; "), fmt.Sprintf("Collection: 158 objects, 81 kinds; Mechanisms: %d drawn, 9 by stages; Timeline: 118 moments; Makers: 427 people and firms; Inks: 24, soot to gel; Surfaces: 20, clay to e-paper; Science: 35 principles; Laboratory: eight experiments; My desk: your pens and inks", drawn))
 }
 
 // FR-009: every start shows the front page, with the settings every experiment starts with.

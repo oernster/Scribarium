@@ -30,6 +30,7 @@ type MatterGroup struct {
 type MatterList struct {
 	Groups []MatterGroup
 	Chosen int
+	Makers string // what the button to those who made it says (FR-103)
 }
 
 // listCredit is under both.

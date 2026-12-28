@@ -9,6 +9,7 @@ import (
 	"image"
 	"io/fs"
 	"path"
+	"slices"
 
 	"remarkablepro-common/domain/countries"
 	outlines "remarkablepro-common/infrastructure/countries"
@@ -32,9 +33,11 @@ const (
 	MechanismsFile = "mechanisms.json"
 	// StillsFile lists the mechanisms drawn once. Without its line there one of them is left out
 	// of the app, with whatever leads to it (FR-033).
-	StillsFile     = "stills.json"
-	MomentsFile    = "moments.json"
-	MakersFile     = "makers.json"
+	StillsFile  = "stills.json"
+	MomentsFile = "moments.json"
+	MakersFile  = "makers.json"
+	// MoreFile lists those that the lookup alone has.
+	MoreFile       = "makers-more.json"
 	InksFile       = "inks.json"
 	SurfacesFile   = "surfaces.json"
 	PrinciplesFile = "principles.json"
@@ -47,7 +50,7 @@ const (
 )
 
 // Lists are the files of which each holds one list.
-var Lists = []string{FamiliesFile, KindsFile, ObjectsFile, MechanismsFile, StillsFile, MomentsFile, MakersFile, InksFile, SurfacesFile, PrinciplesFile, ValuesFile}
+var Lists = []string{FamiliesFile, KindsFile, ObjectsFile, MechanismsFile, StillsFile, MomentsFile, MakersFile, MoreFile, InksFile, SurfacesFile, PrinciplesFile, ValuesFile}
 
 //go:embed data
 var files embed.FS
@@ -64,6 +67,7 @@ type All struct {
 	Mechanisms *mechanisms.List
 	Moments    *moments.Line
 	Makers     *makers.List
+	Lookup     *makers.Lookup
 	Inks       *matter.Inks
 	Surfaces   *matter.Surfaces
 	Science    *science.List
@@ -79,6 +83,7 @@ type lists struct {
 	stills     []mechanisms.Still
 	moments    []moments.Moment
 	makers     []makers.Maker
+	more       []makers.Maker
 	inks       []matter.Ink
 	surfaces   []matter.Surface
 	principles []science.Principle
@@ -100,7 +105,7 @@ func Load() (All, error) {
 func Read(in fs.FS) (All, error) {
 	l := lists{drawings: map[string]*mechanisms.Drawing{}}
 	var wrong error
-	for i, into := range []any{&l.families, &l.kinds, &l.objects, &l.mechanisms, &l.stills, &l.moments, &l.makers, &l.inks, &l.surfaces, &l.principles, &l.values} {
+	for i, into := range []any{&l.families, &l.kinds, &l.objects, &l.mechanisms, &l.stills, &l.moments, &l.makers, &l.more, &l.inks, &l.surfaces, &l.principles, &l.values} {
 		wrong = errors.Join(wrong, packing.List(in, Lists[i], into, ErrData))
 	}
 	for _, m := range l.mechanisms {
@@ -122,7 +127,7 @@ func Read(in fs.FS) (All, error) {
 	l.leaveOut()
 	return All{
 		Collection: collection.New(l.families, l.kinds, l.objects), Mechanisms: mechanisms.New(l.mechanisms, l.drawings), Moments: moments.New(l.moments),
-		Makers: makers.New(l.makers), Inks: matter.NewInks(l.inks), Surfaces: matter.NewSurfaces(l.surfaces), Science: science.New(l.principles, l.values), Outlines: lands,
+		Makers: makers.New(l.makers), Lookup: makers.NewLookup(slices.Concat(l.makers, l.more)), Inks: matter.NewInks(l.inks), Surfaces: matter.NewSurfaces(l.surfaces), Science: science.New(l.principles, l.values), Outlines: lands,
 	}, nil
 }
 

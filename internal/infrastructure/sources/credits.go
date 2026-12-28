@@ -91,6 +91,11 @@ func named(all packed.All) (out []cited.Source) {
 	for _, m := range all.Mechanisms.All() {
 		out = append(out, m.Drawn...)
 	}
+	for _, m := range all.Lookup.All() {
+		if m.Record != nil {
+			out = append(out, *m.Record)
+		}
+	}
 	for _, p := range all.Science.All() {
 		if p.Formula != nil {
 			out = append(out, p.Formula.From)

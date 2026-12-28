@@ -29,5 +29,7 @@ func (a *pages) inksTap(s atlas.Spot) {
 		a.desk.SeeInkAt(s.At)
 	case paint.FollowInk:
 		a.desk.FollowInk(s.At)
+	case paint.LookUpInk:
+		a.desk.LookUpInk()
 	}
 }

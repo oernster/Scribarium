@@ -56,7 +56,7 @@ func (p Page) With(from Page) Page {
 	case Timeline:
 		p.Timeline = from.Timeline
 	case Makers:
-		p.Makers = from.Makers
+		p.Makers = from.Makers.settled()
 	case Inks:
 		p.Inks = from.Inks
 	case Surfaces:

@@ -14,6 +14,7 @@ import (
 const (
 	OpenInk   = InksActs + iota // the place of the ink among all
 	FollowInk                   // the place of the way on from an ink
+	LookUpInk                   // the makers of ink in the lookup
 )
 
 // The sizes of what is told of a thing.
@@ -25,11 +26,11 @@ const (
 
 // Inks draws a page of the inks; one less than nought is that of the ink last looked at (FR-055).
 func (p *Painter) Inks(h worded.Head, of application.MatterList, page int) atlas.Drawn {
-	return p.listed(h, of, page, ofAnInk, OpenInk)
+	return p.listed(h, of, page, ofAnInk, OpenInk, LookUpInk)
 }
 
 // listed draws a page of the inks or of the surfaces, two groups on each.
-func (p *Painter) listed(h worded.Head, of application.MatterList, page int, kept string, see atlas.Act) atlas.Drawn {
+func (p *Painter) listed(h worded.Head, of application.MatterList, page int, kept string, see, makers atlas.Act) atlas.Drawn {
 	const groups = 2
 	s := p.head(h)
 	place := atlas.PlaceIn(len(of.Groups), groups, page, of.Chosen)
@@ -47,7 +48,7 @@ func (p *Painter) listed(h worded.Head, of application.MatterList, page int, kep
 		}
 	}
 	s.Photographs(p.photographs, true, false, photographs...)
-	s.Turning(place)
+	s.Turning(place, atlas.Button{Label: of.Makers, Act: makers})
 	return s.Finish(h)
 }
 

@@ -29,8 +29,8 @@ failure fails the gate:
 3. `go vet ./...` for `linux/arm64`, the tablet.
 4. `staticcheck` (fetched through `go run` on first use).
 5. `go test ./...`: every suite.
-6. Coverage of the domain and application layers, failing below the floor and naming every
-   function short of it.
+6. Coverage of the domain and application layers, failing below the floor or where a statement
+   was run by no test; it names each.
 
 Read the exit code, never the text: `$LASTEXITCODE` is 0 when every step
 passed.
@@ -53,7 +53,8 @@ been entered; the length, time and speed of a trace are those worked out by hand
 `internal/application`: every page's words for every subject; the object of the day, each of them
 once before any comes again; what every page leads to; bookmarks from an older or a damaged file; a pen, an ink, a paper and a
 session entered, changed, deleted and refused where they cannot be written; a trace measured, kept and
-dropped; every object counted under its country or listed as on no map.
+dropped; every object counted under its country or listed as on no map; every maker looked up by craft,
+country and name, with the way back to the list.
 
 `internal/infrastructure`: what is built in reads back whole, holds no scraps of its sources'
 markup and points at nothing Scribarium has not; damaged data is refused; a still that is left out

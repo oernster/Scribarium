@@ -17,12 +17,13 @@ const (
 	OpenSurface   = SurfacesActs + iota // the place of the surface among all
 	OpenWriter                          // the place of the instrument among those told of
 	FollowSurface                       // the place of the way on from a surface
+	LookUpPaper                         // the makers of paper in the lookup
 )
 
 // Surfaces draws a page of the surfaces; one less than nought is that of the surface last looked
 // at (FR-060).
 func (p *Painter) Surfaces(h worded.Head, of application.MatterList, page int) atlas.Drawn {
-	return p.listed(h, of, page, ofASurface, OpenSurface)
+	return p.listed(h, of, page, ofASurface, OpenSurface, LookUpPaper)
 }
 
 // Surface draws one surface: its photograph, its words, its measured values, what wrote on it and

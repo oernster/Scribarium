@@ -19,6 +19,15 @@ const (
 	OpenMade                            // an object of the maker showing
 	OpenTheirMoment                     // a moment the maker has a part in
 	MakerLeadsOn                        // the place among the pages the maker leads to
+	OpenLookup                          // the lookup
+	OpenLooked                          // a maker in the lookup's list
+	PickCraft                           // a craft
+	ChooseCountry                       // the choice of a country
+	PickCountry                         // one of those; the first is all of them
+	AnyCountry                          // every country again
+	BackToLookup                        // the lookup as it was
+	OpenNear                            // a firm founded near then
+	LookedLeadsOn                       // the place among the pages a maker of the lookup leads to
 )
 
 // ofTheirOwn is what stands before the ID in the key of the picture of what somebody made.
@@ -41,7 +50,7 @@ func (p *Painter) Makers(h worded.Head, of application.MakersPage, page int) atl
 	}
 	s.Photographs(p.photographs, true, false, faces...)
 	firms := of.FirstFirm / layout.MakersEach
-	s.Turning(turn, atlas.Button{Label: "Firms", Act: atlas.Turn, At: firms, On: turn.Page == firms})
+	s.Turning(turn, atlas.Button{Label: "Firms", Act: atlas.Turn, At: firms, On: turn.Page == firms}, atlas.Button{Label: "Look up", Act: OpenLookup})
 	return s.Finish(h)
 }
 

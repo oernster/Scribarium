@@ -45,7 +45,7 @@ func Words(all packed.All) (out []sources.Told) {
 			one(m.ID, &m.Other.Words)
 		}
 	}
-	for _, m := range all.Makers.All() {
+	for _, m := range all.Lookup.All() {
 		add(m.ID, m.Words, m.Disputed)
 	}
 	for _, i := range all.Inks.All() {

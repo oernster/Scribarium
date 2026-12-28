@@ -77,7 +77,12 @@ func TestALineOfTimeChosen(t *testing.T) {
 		}
 		same(t, "every moment on one line", held, len(d.Moments.All()))
 	}
-	pace := d.TheTimeline().Pace
+	last := len(d.Moments.All()) - 1
+	d.StayAt(last)
+	d.LayOut(false)
+	page := d.TheTimeline()
+	same(t, "the last moment is still the one listed", page.Rows[page.Chosen].At, last)
+	pace := page.Pace
 	for i := range len(pace) - 1 {
 		same(t, "where a part goes on", pace[i].To, pace[i+1].From)
 	}

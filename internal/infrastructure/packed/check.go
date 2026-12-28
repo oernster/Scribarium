@@ -107,6 +107,21 @@ func (l lists) check(lands *countries.Outlines) error {
 		f.need(v.ID, kinds, v.Kinds...)
 		f.need(v.ID, works, v.Mechanisms...)
 	}
+	made := of(makers.Crafts, func(c makers.Craft) string { return string(c) })
+	once := names{}
+	for _, v := range slices.Concat(l.makers, l.more) {
+		f.unless(!once[v.ID], v.ID, "a maker twice")
+		once[v.ID] = true
+		f.unless(v.Filed != "" && len(v.Crafts) > 0 && len(v.Countries) > 0, v.ID, "nothing to look it up by")
+		for _, c := range v.Crafts {
+			f.unless(c != "", v.ID, "an empty craft")
+			f.need(v.ID, made, string(c))
+		}
+	}
+	for _, v := range l.more {
+		f.unless(v.Is == makers.Person || v.Is == makers.Firm, v.ID, string(v.Is))
+		f.unless(v.Record != nil || len(v.Words) > 0, v.ID, "no source")
+	}
 	for _, v := range l.inks {
 		f.unless(v.Group >= 0 && v.Group < matter.InkGroups, v.ID, "its group")
 		f.need(v.ID, surfaces, v.Surfaces...)

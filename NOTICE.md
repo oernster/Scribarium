@@ -9,8 +9,8 @@ The files are in `internal/infrastructure/packed/data`.
 
 ## Kinds, mechanisms, moments, makers, inks, surfaces and principles
 
-`families.json`, `kinds.json`, `mechanisms.json`, `moments.json`, `makers.json`, `inks.json`, `surfaces.json` and
-`principles.json` hold whole sentences of Wikipedia's articles, under
+`families.json`, `kinds.json`, `mechanisms.json`, `moments.json`, `makers.json`, `makers-more.json`, `inks.json`,
+`surfaces.json` and `principles.json` hold whole sentences of Wikipedia's articles, under
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 - **By:** Wikipedia's contributors. The files name each article with the number of the
@@ -25,6 +25,8 @@ below, which keep their own terms.
   Technology.
 - **Patents of the United States:** sentences of patents that are out of force and out of copyright.
 - **Encyclopaedia Britannica, 1911:** out of copyright.
+- **Wikidata:** years, countries, seats and founders in `makers-more.json`, under
+  [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 
 The app names the source beside what it gave.
 

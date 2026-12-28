@@ -38,12 +38,14 @@ func built() (all packed.All, every int) {
 	ofObject.From = patent
 	free := shot
 	free.Licence, free.LicenceAddress = "Public domain", ""
+	loud := []makers.Maker{{ID: "loud", Name: "Loud", Record: &cited.Source{Name: "Wikidata: Q1", Address: "https://www.wikidata.org/", Licence: "CC0 1.0"}, Words: some(), Disputed: some(), Portrait: &makers.Portrait{Picture: free}, Picture: &shot}, {ID: "nobody", Name: "Nobody"}}
 	return packed.All{
 		Collection: collection.New(nil, []collection.Kind{{ID: "quill", Words: some()}}, []collection.Object{{ID: "pen", Name: "A pen", Words: ofObject, Picture: &shot}, {ID: "bare", Name: "A nib"}}),
 		Mechanisms: mechanisms.New([]mechanisms.Mechanism{{ID: "slit", Explains: some(), History: some(), Disputed: some(), Forms: some(),
 			Parts: []mechanisms.Named{{Words: next()}}, Steps: []mechanisms.Step{{Words: next()}}, Drawn: []cited.Source{patent}}}, nil),
 		Moments:  moments.New([]moments.Moment{{ID: "first", Label: "The first", Shows: "its drawing", Picture: &shot, Words: some(), Other: &moments.Dated{Words: next()}}}),
-		Makers:   makers.New([]makers.Maker{{ID: "loud", Name: "Loud", Words: some(), Disputed: some(), Portrait: &makers.Portrait{Picture: free}, Picture: &shot}, {ID: "nobody", Name: "Nobody"}}),
+		Makers:   makers.New(loud),
+		Lookup:   makers.NewLookup(loud),
 		Inks:     matter.NewInks([]matter.Ink{{ID: "gall", Title: "Gall", Words: some(), Light: some(), Water: some(), Time: some(), Photograph: matter.Photograph{Picture: &shot}}}),
 		Surfaces: matter.NewSurfaces([]matter.Surface{{ID: "clay", Title: "Clay", Words: some(), Wrote: []matter.Writer{{Words: one()}, {Kind: "quill"}}, Photograph: matter.Photograph{Picture: &shot}}}),
 		Science: science.New([]science.Principle{{ID: "rise", Words: some(), Formula: &science.Formula{From: cited.Source{Name: cited.FromWiki + "Jurin's law", Address: wikiAt}}}, {ID: "plain"}},
@@ -81,7 +83,7 @@ func TestTheCreditsNameEverySource(t *testing.T) {
 	text := Credits(all)
 	for _, want := range []string{
 		`| A pen | [A\|b.jpg](https://commons.wikimedia.org/wiki/File:A) | Somebody | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |`,
-		"| Loud |", "| Somebody | Public domain |", "| The first: its drawing |", "- [Pen](" + wikiAt + ")\n", "- [Jurin's law](", "| [IAPWS](https://iapws.org/) | Attribution to the IAPWS |",
+		"| Loud |", "| Somebody | Public domain |", "| The first: its drawing |", "- [Pen](" + wikiAt + ")\n", "- [Jurin's law](", "| [IAPWS](https://iapws.org/) | Attribution to the IAPWS |", "| [Wikidata: Q1](https://www.wikidata.org/) |",
 	} {
 		if !strings.Contains(text, want) {
 			t.Errorf("the credits lack %q", want)

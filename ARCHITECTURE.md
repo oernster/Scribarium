@@ -93,6 +93,10 @@ unless the reader keeps them.
 Where the objects were made (`collection_where.go` in each layer) is the shared page of that kind; the
 app gives it the objects, the part of the world its near map shows and the words.
 
+The makers are in two lists: `makers.json` has the 40 with a full page, in the order they lived;
+`makers-more.json` those who are only looked up. `makers.Lookup` holds both, filed by craft, country and
+name (`lookup.go` in each layer). A maker of the first list opens the same page from either.
+
 ### 3.3 A mechanism in stages
 
 `packed/data/geometry` holds each part of a mechanism as outlines, already moved to where it is at
@@ -152,6 +156,8 @@ entries that cannot be read are moved aside and kept.
 | A still drawing nobody has borne out | left out by one deleted line | shown with a warning | a wrong drawing teaches whatever is written under it |
 | The counts on the front page | counted from the data | written down | a mechanism left out would make them wrong |
 | A maker without a usable portrait | words that say so | a likeness of doubtful standing | a picture of somebody else is a wrong statement |
+| The makers to look up | a list of their own, beside the first | one long list by date | 427 in the order they lived is no way to find one |
+| What a firm sells today | sentences on it left out | the article's opening whole | it reads as an advertisement and goes out of date |
 | A patent's days | filed and granted apart | one date | neither is the day of the invention |
 | A deleted pen that sessions name | its name stays in them | the sessions go with it | what was written with it is the reader's own |
 | A session's sample | a page of the shared notebook with its tools above it | a small box | it is written with the pen, as notes are |

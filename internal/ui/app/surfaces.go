@@ -31,5 +31,7 @@ func (a *pages) surfacesTap(s atlas.Spot) {
 		a.desk.SeeWriter(s.At)
 	case paint.FollowSurface:
 		a.desk.FollowSurface(s.At)
+	case paint.LookUpPaper:
+		a.desk.LookUpPaper()
 	}
 }

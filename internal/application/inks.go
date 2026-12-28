@@ -5,6 +5,7 @@ import (
 	"remarkablepro-common/application/credits"
 	"remarkablepro-common/domain/cited"
 
+	"scribarium/internal/domain/makers"
 	"scribarium/internal/domain/matter"
 )
 
@@ -133,6 +134,7 @@ func (d *Desk) ink() *matter.Ink { return d.Inks.One(d.page.Inks.Ink) }
 
 // TheInks is the page of them all.
 func (d *Desk) TheInks() (l MatterList) {
+	l.Makers = MakersOf(makers.Ink)
 	for at, i := range d.Inks.All() {
 		l.add(int(i.Group), i.Group.String(), cardOf(at, i.ID, i.Title, i.Photograph), i.ID == d.page.Inks.Ink)
 	}

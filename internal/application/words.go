@@ -56,7 +56,7 @@ func (d *Desk) under() (out [subjects]string) {
 		Collection: fmt.Sprintf("%d objects, %d kinds", len(d.Collection.Objects.All()), len(d.Collection.Kinds.All())),
 		Mechanisms: fmt.Sprintf("%d drawn, %d by stages", len(d.Mechanisms.All()), len(staged)),
 		Timeline:   fmt.Sprintf("%d moments", len(d.Moments.All())),
-		Makers:     fmt.Sprintf("%d people and firms", len(d.Makers.All())),
+		Makers:     fmt.Sprintf("%d people and firms", len(d.Lookup.All())),
 		Inks:       fmt.Sprintf("%d, soot to gel", len(d.Inks.All())),
 		Surfaces:   fmt.Sprintf("%d, clay to e-paper", len(d.Surfaces.All())),
 		Science:    fmt.Sprintf("%d principles", len(d.Science.All())),

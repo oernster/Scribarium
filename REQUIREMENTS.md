@@ -17,7 +17,7 @@ Whoever reads it on the tablet and whoever builds and maintains it.
 
 ### 1.3 Scope
 
-Three phases. **All are in scope.** Each phase ends in a release; work on the next one starts
+Four phases. **All are in scope.** Each phase ends in a release; work on the next one starts
 after it.
 
 | Phase | Release | Subjects |
@@ -25,12 +25,15 @@ after it.
 | 1 | 1.0.0 | Collection, Mechanisms, Timeline, Makers, Inks, Surfaces, Science, Laboratory (capillary rise, flow, bending), handwritten notes, an object of the day |
 | 2 | 1.1.0 | My desk: the reader's own pens, inks, papers and writing sessions; Laboratory: ink soaking along paper, pressure and drag |
 | 3 | 1.2.0 | Laboratory: depth of colour, a trace of the reader's own pen on this tablet; a map of where the objects were made |
+| 4 | 1.3.0 | A lookup of 427 makers by craft, name and country |
 
 Won't this time:
 
 - Newer data by download: newer data comes with a new version of the app.
 - A list of what was read lately: Bookmarks serve that.
 - Links to InkMatter, Chronarium or InkEpoch: none of them has to be there.
+- Logos, pictures of products and whether a firm still trades; what it sells today.
+- Articles in other languages for makers that have no English one.
 
 Out of scope (decided, not deferred):
 
@@ -62,6 +65,8 @@ Out of scope (decided, not deferred):
 | Surface | What is written on, such as papyrus |
 | Capillary rise | How far a liquid climbs in a narrow tube by itself |
 | Contact angle | The angle at which a liquid meets a surface, measured through the liquid. Below 90 degrees it is drawn in; at 90 or more it is not |
+| Craft | What a maker made: paper, ink, pens (with nibs, brushes and markers), pencils, typewriters or other |
+| Country of a maker | The country of today in which a maker worked, whatever it was called then |
 | Kept | Stored on the tablet, readable with no network |
 
 ### 1.5 References
@@ -101,6 +106,7 @@ The sources, measured on a computer on 2026-12-26:
 | Open museum collections and Wikimedia Commons | Objects with their record and a photograph | 158 objects held by 23 museums, besides a find record and two pieces whose holder the label does not settle |
 | Wikipedia, patents | Kinds, moments, makers | 81 kinds, 119 moments and 40 makers. A third of the sentences have no footnote on Wikipedia; one its editors have marked as doubtful is left out |
 | Wikipedia, seven expired patents | How instruments work | 30 mechanisms in 236 sentences |
+| Wikipedia, Wikidata | Makers to look up | 387 besides the 40: 298 with sentences of their English article, 89 with facts alone |
 | Drawings set out for this app | Mechanisms stage by stage | 9 drawings, 47 stages, each checked for parts that lie over one another. Most sizes were chosen for the drawing and are not those of a real pen |
 | Wikipedia, the National Bureau of Standards | Inks | 24, with 19 photographs |
 | The same | Surfaces | 20, with 16 photographs |
@@ -591,7 +597,77 @@ shall say that the numbers count this collection.
 Acceptance: an object with no country in its record stands in a list beside the map; every number has
 its key on the page.
 
-### 3.11 Non-functional requirements
+### 3.11 Phase 4: Look up a maker
+
+**FR-103 The way in** (Must, phase 4)
+Scribarium shall show a button "Look up" on every page of the list of Makers, "Paper makers" on every
+page of the list of Surfaces and "Ink makers" on every page of the list of Inks. Each opens the
+lookup: the first at paper, the others at their own craft.
+Acceptance: each button opens the list of its craft.
+
+**FR-104 The list** (Must, phase 4)
+Scribarium shall list the makers of the chosen craft from A to Z by the name each is filed under, with
+the years and the country, in two columns read downwards.
+Acceptance: paper has 208 makers, ink 31, pens 93, pencils 45, typewriters 44, other 55; each is on
+one page of its list; James Whatman stands under W; "Järvenoja" is filed under J.
+
+**FR-105 In more than one craft** (Must, phase 4)
+Where a maker made things of several crafts, Scribarium shall list it in each of them.
+Acceptance: Pelikan is in ink and in pens.
+
+**FR-106 The letters** (Must, phase 4)
+Scribarium shall show the letters under which the list has a maker, with those on the page in white on
+black. When the reader taps one, Scribarium shall show the page on which it starts.
+Acceptance: every letter of paper leads to the page that has its first maker.
+
+**FR-107 One page needs no letters** (Must, phase 4; the failure path of FR-106)
+If the whole list fits on one page, then Scribarium shall leave out the letters, the count of pages and
+the buttons that turn them.
+Acceptance: paper in Germany, 18 makers, shows none of these.
+
+**FR-108 By country** (Must, phase 4)
+When the reader taps the button for the country, Scribarium shall show the countries that have a maker
+of the craft, each with its count, with "All countries" first. A tap on one shows its makers. The chosen
+country stays while the reader changes craft.
+Acceptance: paper offers 39 countries; a maker of two countries stands under both.
+
+**FR-109 Never an empty list** (Must, phase 4; the failure path of FR-108)
+While a country is chosen, Scribarium shall leave out the crafts with no maker in it. If a bookmark
+names a craft, a country or a maker that is not held, then Scribarium shall show the whole list of the
+craft; for a craft that is not held, that of paper.
+Acceptance: every craft in every country it offers has at least one maker.
+
+**FR-110 The page of a maker** (Must, phase 4)
+Scribarium shall show the years, what was made, the quoted sentences, the country, the seat or place,
+the founder where held, up to six firms of the craft founded next before and after, a way to the makers
+of the craft and one to those of the country.
+Acceptance: every one of the 387 pages fits in both layouts with no word cut; every way opens a page.
+
+**FR-111 A person was not founded** (Must, phase 4; the failure path of FR-110)
+If the maker is a person or has no year, then Scribarium shall leave out the firms founded near then.
+A maker with no year shows "dates not known".
+Acceptance: a test finds no such list on the page of a person.
+
+**FR-112 Facts without words** (Must, phase 4; the failure path of FR-110)
+If no sentence about a maker is held, then Scribarium shall say so and show the facts with their
+source; it shall write no words of its own.
+Acceptance: 89 makers have that line; each has its source.
+
+**FR-113 The way through** (Should, phase 4)
+Scribarium shall let the arrows on a maker's page go through the list it was opened from; the way back
+shall lead to that list at that maker.
+Acceptance: from paper in China, the arrows go round its makers and back shows China's list.
+
+**FR-114 Find knows them** (Should, phase 4)
+Scribarium shall find each maker by name and by founder.
+Acceptance: "frenckell" and "haggman" each find the Frenckell paper mill.
+
+**FR-115 Ended, not closed** (Must, phase 4)
+Scribarium shall say "ended" of a firm's last year, since the record does not tell a closing from a
+sale or a merger.
+Acceptance: a test finds "closed" in no label of a maker.
+
+### 3.12 Non-functional requirements
 
 | ID | Requirement | Measured by |
 |---|---|---|
@@ -615,12 +691,12 @@ its key on the page.
 Not claimed: that it holds every important pen or that its objects stand for the whole world.
 Both are said in About these figures.
 
-### 3.12 External interfaces
+### 3.13 External interfaces
 
 - Wikipedia's MediaWiki API and page HTML; Wikimedia Commons by picture name.
 - AppLoad's qtfb protocol and the marker's device through the shared module.
 
-### 3.13 Data requirements
+### 3.14 Data requirements
 
 - **Objects:** the museum, its number, name, maker, date, place, materials and size as the record
   writes them; what it is (original, replica, reconstruction, model, drawing); family, kind,
@@ -628,6 +704,8 @@ Both are said in About these figures.
 - **Kinds, mechanisms, people, moments, inks, surfaces, principles:** a stable name, words with their
   source, what each leads to. A moment also has its date as printed, a year to sort by, how exact it
   is, its sort and its place.
+- **Makers to look up:** crafts, countries, the name each is filed under, seat, place and founder where the
+  source gives them; the revision of the article its sentences are from or of the record its facts are from.
 - **Measured values:** the figure as printed, its unit, the temperature and method where the source
   gives them. What is missing stays missing.
 - **Drawings in stages:** the outline of every part and its place at every stage.
@@ -650,6 +728,7 @@ The app's own code is GPL-3.0. Each source keeps its own terms, which NOTICE.md 
 | National Bureau of Standards | Free to reprint with the credit "Republished courtesy of the National Institute of Standards and Technology" | Sentences and the ageing of paper |
 | Expired patents of the United States | Out of force and out of copyright | Sentences on seven mechanisms |
 | Preprint 10.21203/rs.3.rs-10448967 | CC BY 4.0 | The hardness of pencil leads |
+| Wikidata | CC0 1.0 | Facts of the makers to look up, each from a recorded revision |
 | Natural Earth | Public domain | Phase 3's map |
 
 Left out: OpenStax, whose books are for non-commercial use only; pictures the Science Museum Group gives
@@ -770,6 +849,24 @@ Settled: Q-1, the counts above; Q-2, writing in another language may stay on an 
 | FR-095 | `application`: `TestInkSoaks`; `domain/laboratory`: `TestSoaking`, `TestTheFirstSettingsOfThePaper` |
 | FR-096 | `application`: `TestInkThatIsNotDrawnIn`; `domain/laboratory`: `TestNotDrawnIn` |
 | FR-097 | `application`: `TestAPointPresses`; `domain/laboratory`: `TestPressing`, `TestTheFirstSettingsOfThePaper` |
+| FR-098 | `application`: `TestTheDepthOfColour`, `TestTheEndsOfTheColour`; `domain/laboratory`: `TestADye` |
+| FR-099 | `application`: `TestTheAgedPaper`; `domain/laboratory`: `TestThePapersThatAged`; `tests/fit`: `TestAgedPaperFits` |
+| FR-100 | `application`: `TestATrace`, `TestOnePointAlone`; `domain/trace`: `TestThePressure`, `TestWhatIsTold`, `TestWhereAndWhen`; `tests/fit`: `TestTheTraceFits`; `ui/app`: `TestATraceIsMeasured` |
+| FR-101 | `application`: `TestKeepingATrace`, `TestLeavingTheTrace`; `domain/trace`: `TestWhereAndWhen`; `infrastructure/mydesk`: `TestATraceIsKept`; `tests/fit`: `TestTheTraceFits`; `ui/app`: `TestATraceIsGone`, `TestATraceIsMeasured` |
+| FR-102 | `application`: `TestTappingWhereTheyWereMade`, `TestTheWayBackToTheMaps`, `TestWhatIsNotOnTheMap`, `TestWhatStandsBehindTheMaps`, `TestWhereTheyWereMade`; `domain/collection`: `TestWhereItWasMade`; `tests/fit`: `TestWhereTheyWereMadeFits`; `ui/app`: `TestAnObjectLeadsBackToTheMaps`, `TestWhereOpens` |
+| FR-103 | `application`: `TestTheLookupOpens`; `ui/app`: `TestTheLookupIsUsed`, `TestTheWaysIntoTheLookup` |
+| FR-104 | `application`: `TestTheLookupOpens`, `TestWhatACardSays`; `infrastructure/packed`: `TestTheMakersToLookUp`, `TestAMakerThatCannotBeFoundIsRefused`; `tests/fit`: `TestLookupFits` |
+| FR-105 | `infrastructure/packed`: `TestTheMakersToLookUp` |
+| FR-106 | `ui/app`: `TestTheLookupIsUsed`; `tests/fit`: `TestTheLettersOfTheLookup` |
+| FR-107 | `tests/fit`: `TestTheLettersOfTheLookup` |
+| FR-108 | `application`: `TestACountryNarrowsTheLookup`, `TestWhatACardSays`; `infrastructure/packed`: `TestTheMakersToLookUp`; `ui/app`: `TestTheLookupIsUsed` |
+| FR-109 | `application`: `TestACountryNarrowsTheLookup`, `TestAKeptLookup`; `tests/fit`: `TestLookupFits` |
+| FR-110 | `application`: `TestTheLookedUp`, `TestEveryLookedUp`; `ui/app`: `TestTheWaysIntoTheLookup`; `tests/fit`: `TestLookedFits` |
+| FR-111 | `application`: `TestTheLookedUp`, `TestTheNearest`; `tests/fit`: `TestLookedFits` |
+| FR-112 | `application`: `TestTheLookedUp`, `TestEveryLookedUp`; `infrastructure/packed`: `TestTheMakersToLookUp` |
+| FR-113 | `application`: `TestTheWayBackToTheLookup`; `ui/app`: `TestTheLookupIsUsed` |
+| FR-114 | `application`: `TestEveryMakerIsFound` |
+| FR-115 | `infrastructure/packed`: `TestTheMakersToLookUp` |
 | NFR-SPEED-001 | `tests/speed`, run on the tablet |
 | NFR-START-001 | by hand on the tablet |
 | NFR-ACCURATE-001 | `infrastructure/packed`: `TestAFigureIsNeverAlone`; `cmd/packscribarium` against the sources themselves |

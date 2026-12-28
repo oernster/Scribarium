@@ -28,7 +28,7 @@ func (d *Desk) SeeMoment(id string) {
 
 // SeeMaker shows the page of a person or a firm.
 func (d *Desk) SeeMaker(id string) {
-	d.page.Subject, d.page.Makers = Makers, MakersAt{View: OneMaker, Maker: id}
+	d.page.Subject, d.page.Makers = Makers, MakersAt{View: OneMaker, Maker: id, Craft: d.page.Makers.Craft}
 }
 
 // SeeInk shows an ink's page; SeeSurface that of a surface.

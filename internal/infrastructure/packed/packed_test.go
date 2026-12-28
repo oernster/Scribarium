@@ -107,7 +107,7 @@ func TestAStillThatIsNotListedIsLeftOut(t *testing.T) {
 	in := folder(MechanismsFile, `[{"ID": "quill"}, {"ID": "reed"}]`)
 	for name, body := range map[string]string{
 		StillsFile: `[{"ID": "reed"}]`, FamiliesFile: `[{"ID": "f"}]`, KindsFile: `[{"ID": "k", "Family": "f", "Mechanisms": ["quill", "reed"]}]`,
-		MakersFile: `[{"ID": "m", "Is": "firm", "Mechanisms": ["quill"]}]`, PrinciplesFile: `[{"ID": "p", "Mechanisms": ["reed", "quill"]}]`,
+		MakersFile: `[{"ID": "m", "Is": "firm", "Filed": "M", "Crafts": ["pens"], "Countries": ["France"], "Mechanisms": ["quill"]}]`, PrinciplesFile: `[{"ID": "p", "Mechanisms": ["reed", "quill"]}]`,
 	} {
 		in[name] = &fstest.MapFile{Data: []byte(body)}
 	}

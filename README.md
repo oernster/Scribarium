@@ -40,6 +40,8 @@ wonders how a pen fills, why ink climbs a slit or who first put a ball in a poin
 - **Timeline:** 118 moments, each with what sort of event it was. A patent filed is told apart
   from one granted.
 - **Makers:** 29 people, ten firms and one legend, called one.
+- **Look up a maker:** 427 makers of paper, ink, pens, pencils, typewriters and more, from A to Z or by
+  country, with the firms founded near then.
 - **Inks:** 24, from soot to gel, with what sources measured of them.
 - **Surfaces:** 20, from clay to electronic paper.
 - **Science:** 35 principles, with a chart of how hard pencil leads are.
@@ -66,7 +68,8 @@ gives is written "not known". The objects are what open collections hold, so the
 the whole world. The laboratory is of ideal tubes and strips: it does not tell how a real pen
 writes. The ink on the screen is not the colour of the ink it tells of. A sample on My desk is drawn
 on the tablet: it does not show what your ink looks like on paper. A trace gives pressure as the
-marker's own count, never as a force. The map counts this collection, not all that a country made.
+marker's own count, never as a force. The map counts this collection, not all that a country made. The makers to
+look up are those Wikipedia or Wikidata tells of, not all there were; no page says what a firm sells now.
 
 It asks for no account and uses no AI. Nothing leaves the tablet but the
 requests for an article you ask to read. Each names the app, its version and
@@ -80,6 +83,7 @@ this page, as Wikipedia asks.
 | Screen | AppLoad's qtfb, through [reMarkablePro-common](https://github.com/oernster/reMarkablePro-common) |
 | Objects and their photographs | the open collections of [The Metropolitan Museum of Art](https://www.metmuseum.org/art/collection), the [Cleveland Museum of Art](https://www.clevelandart.org/open-access), the [Rijksmuseum](https://www.rijksmuseum.nl/en), the [Smithsonian](https://www.si.edu/openaccess), the [Walters Art Museum](https://art.thewalters.org) and others; [Wikimedia Commons](https://commons.wikimedia.org). [SOURCES.md](SOURCES.md) names each maker |
 | Kinds, mechanisms, moments, makers, inks, surfaces and principles | sentences of [Wikipedia](https://en.wikipedia.org), each at a recorded revision; sentences and figures of the National Bureau of Standards; expired patents |
+| Facts of the makers to look up | [Wikidata](https://www.wikidata.org), each at a recorded revision |
 | Outlines of countries | [Natural Earth](https://www.naturalearthdata.com), through reMarkablePro-common |
 | Hardness of pencil leads | [a preprint](https://doi.org/10.21203/rs.3.rs-10448967) that others have not reviewed |
 | Articles | Wikipedia's MediaWiki API and Wikimedia Commons |

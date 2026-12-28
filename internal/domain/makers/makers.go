@@ -47,6 +47,16 @@ type Maker struct {
 	Patents            []Patent
 	Shows              string // the words under Picture
 	Picture            *cited.Picture
+
+	// What the lookup goes by: what they made, the countries of today they worked in and the name
+	// they are filed under, a person's last name first.
+	Crafts    []Craft
+	Countries []string
+	Filed     string
+	// What the page of one held by its facts alone tells; each is empty for not known. A firm's
+	// Seat is not said to be where it worked; Place is where a mill stands.
+	Seat, Place, Founder string
+	Record               *cited.Source // of those facts, with the dates where no article gives them
 }
 
 // List is the people in the order they lived, then the firms in the order they were founded.

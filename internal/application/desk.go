@@ -22,6 +22,7 @@ type Sources struct {
 	Mechanisms *mechanisms.List
 	Moments    *moments.Line
 	Makers     *makers.List
+	Lookup     *makers.Lookup
 	Inks       *matter.Inks
 	Surfaces   *matter.Surfaces
 	Science    *science.List

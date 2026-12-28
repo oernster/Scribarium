@@ -24,7 +24,7 @@ import (
 // over is a desk with these objects and nothing else that the front page shows.
 func over(own *testkit.Own, all ...collection.Object) *Desk {
 	return Open(Sources{
-		Collection: collection.New(nil, nil, all), Mechanisms: mechanisms.New(nil, nil), Moments: moments.New(nil), Makers: makers.New(nil),
+		Collection: collection.New(nil, nil, all), Mechanisms: mechanisms.New(nil, nil), Moments: moments.New(nil), Makers: makers.New(nil), Lookup: makers.NewLookup(nil),
 		Inks: matter.NewInks(nil), Surfaces: matter.NewSurfaces(nil), Science: science.New(nil, nil),
 	}, own.Kept(), &commonkit.Kept[atlas.State[Page]]{}, &commonkit.Notebooks[string]{}, &commonkit.Log{})
 }
