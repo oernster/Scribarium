@@ -1,7 +1,7 @@
 # Architecture
 
 The requirements live in [REQUIREMENTS.md](REQUIREMENTS.md). The approved screens
-are the `LAYOUT` and `PORTRAIT` mock-ups at the root, one for each layout.
+are the golden images in `cmd/screenshot/testdata`, one for each layout.
 
 ## 1. Invariants
 
