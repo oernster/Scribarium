@@ -70,7 +70,7 @@ func (s *sheet) stripTold(of application.BendingPage, r image.Rectangle) {
 	drop, says := bendDrawn(of.Shape.Moves, long)
 	end := s.strip([2]float64{x, y}, long, thick, drop)
 	if of.Shape.Moves > 0 {
-		pointed(s.Canvas, [2]float64{end[0] - pressIn, y - press}, [2]float64{end[0] - pressIn, end[1] - thick/2 - thin}, width, head, theme.Press)
+		atlas.Pointed(s.Canvas, [2]float64{end[0] - pressIn, y - press}, [2]float64{end[0] - pressIn, end[1] - thick/2 - thin}, width, head, theme.Press)
 	}
 	s.Say(of.Force, image.Pt(int(end[0])+forceX, int(y)-forceUp), px, canvas.SansBold, theme.Black, canvas.Start)
 	a := end[0] + out
@@ -80,7 +80,7 @@ func (s *sheet) stripTold(of application.BendingPage, r image.Rectangle) {
 		if level.from < 0 {
 			side = -clear
 		}
-		pointed(s.Canvas, [2]float64{a, level.y + level.from}, [2]float64{a, level.y + side}, blue, blueHead, theme.Strokes)
+		atlas.Pointed(s.Canvas, [2]float64{a, level.y + level.from}, [2]float64{a, level.y + side}, blue, blueHead, theme.Strokes)
 	}
 	s.Shrunk(of.Moves, image.Pt(int(a)+besideX, int((y+end[1])/2)+besideDown), r.Max.X-int(a)-free, canvas.SansBold, canvas.Start, movePx, atlas.LeastPx)
 	foot := y + lengthDown

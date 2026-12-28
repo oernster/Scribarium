@@ -5,6 +5,7 @@ import (
 
 	"remarkablepro-common/application/atlas"
 	"remarkablepro-common/domain/ink"
+	"remarkablepro-common/domain/text"
 
 	"scribarium/internal/domain/desk"
 )
@@ -104,7 +105,7 @@ func (d *Desk) sessionLine(s desk.Session) SessionLine {
 // usedIn is what a session was written with.
 func (d *Desk) usedIn(s desk.Session) (out [desk.Sorts]UsedThing) {
 	for of, n := range s.Used {
-		out[of] = UsedThing{Label: capitalised(owned[of].one), Name: Named{Else: notUsed}}
+		out[of] = UsedThing{Label: text.Capital(owned[of].one), Name: Named{Else: notUsed}}
 		if t, has := d.kept(n); has {
 			out[of].Name = nameOf(t)
 		}

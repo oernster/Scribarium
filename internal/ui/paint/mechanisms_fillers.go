@@ -1,6 +1,8 @@
 package paint
 
 import (
+	"remarkablepro-common/ui/atlas"
+
 	"scribarium/internal/domain/mechanisms"
 	"scribarium/internal/ui/theme"
 )
@@ -56,7 +58,7 @@ func buttonFiller(d *still) []mark {
 	d.body(theme.Black, 9, bar)
 	d.body(theme.Orange, 5, bar)
 	d.part(square(button, -11, wide, 22), theme.Red, 3)
-	pointed(d.Canvas, [2]float64{102, 0}, [2]float64{button + wide, 0}, 6*d.line, 10, theme.Green)
+	atlas.Pointed(d.Canvas, [2]float64{102, 0}, [2]float64{button + wide, 0}, 6*d.line, 10, theme.Green)
 	return []mark{nib, {"pressure bar", 10, -10, false}, {"button", button + 7, -5, false}, {"ink sac", 0, 5, true}, {"barrel", 68, half, true}}
 }
 

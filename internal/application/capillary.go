@@ -97,7 +97,7 @@ func riseChart(set laboratory.RiseSet) Chart {
 		across, most = scaled(0, wide, wideSteps), wide
 	}
 	first := math.Abs(high(float64(laboratory.TubeMicrometres.First)))
-	top := reaching(max(times*first, math.Abs(high(radius))), steps)
+	top := atlas.Reaching(max(times*first, math.Abs(high(radius))), steps)
 	up := scaled(0, top, steps)
 	if high(radius) < 0 {
 		up = scaled(-top, 0, steps)

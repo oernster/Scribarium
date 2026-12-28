@@ -6,6 +6,7 @@ import (
 
 	"remarkablepro-common/application/atlas"
 	"remarkablepro-common/domain/ink"
+	"remarkablepro-common/domain/text"
 
 	"scribarium/internal/domain/desk"
 )
@@ -88,7 +89,7 @@ func calledThing(t desk.Thing) string {
 	case t.Kind.Own.Typed != "":
 		return t.Kind.Own.Typed + " of yours"
 	}
-	return capitalised(owned[t.Sort].a) + " of yours"
+	return text.Capital(owned[t.Sort].a) + " of yours"
 }
 
 // said is what was chosen of how a session wrote, in words.
@@ -102,7 +103,7 @@ func said(s desk.Session) string {
 	add(desk.Flow, "flow ")
 	add(desk.Feel, "")
 	add(desk.Feather, "feathered ")
-	return capitalised(strings.Join(out, ", "))
+	return text.Capital(strings.Join(out, ", "))
 }
 
 // sessionsCounted is how many there are, in words.

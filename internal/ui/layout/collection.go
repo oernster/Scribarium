@@ -14,16 +14,7 @@ type Collection struct {
 	Marks    atlas.Column // the line over a family's kinds
 	Kind     OneKind
 	Choose   Choose
-	None     atlas.Column // where it is said that no object fits
 	Where    atlas.MadePlaces
-}
-
-const cardGap = 16
-
-// page is what a page has over its buttons, from top.
-func (g Geometry) page(top int) image.Rectangle {
-	x, w := g.Across()
-	return image.Rect(x, top, x+w, g.End())
 }
 
 func (g *Geometry) collection() {
@@ -32,13 +23,12 @@ func (g *Geometry) collection() {
 		noneDown, marksY = 300, 194
 	)
 	c := &g.Collection
-	c.Families = atlas.Grid(g.page(atlas.PageTop), across, down, cardGap)
+	c.Families = atlas.Grid(g.Page(atlas.PageTop), across, down, atlas.CardGap)
 	if !g.Wide() {
-		c.Families = atlas.Grid(g.page(atlas.PageTop), down, across, cardGap)
+		c.Families = atlas.Grid(g.Page(atlas.PageTop), down, across, atlas.CardGap)
 	}
 	x, w := g.Across()
 	c.Marks = atlas.Column{X: x, Room: w, TitleY: marksY}
-	c.None = atlas.Column{X: atlas.Side, Room: g.Width - atlas.Side - atlas.Side, TitleY: noneDown}
 	c.Kind.place(g)
 	c.Choose.place(g)
 	c.Where = g.Made()
@@ -55,20 +45,9 @@ func (g Geometry) KindCards(n int) (of []image.Rectangle, beside image.Rectangle
 	for n/across+1 > most {
 		across++
 	}
-	r := g.page(top)
-	all := atlas.Grid(r, across, n/across+1, cardGap)
+	r := g.Page(top)
+	all := atlas.Grid(r, across, n/across+1, atlas.CardGap)
 	return all[:n], image.Rect(all[n].Min.X, all[n].Min.Y, r.Max.X, r.Max.Y)
-}
-
-// ObjectCards are the places of the objects on a page of them, over foot more pixels for words.
-func (g Geometry) ObjectCards(foot int) []image.Rectangle {
-	across, down := 4, 3
-	if !g.Wide() {
-		across, down = down, across
-	}
-	r := g.page(atlas.PageTop)
-	r.Max.Y -= foot
-	return atlas.Grid(r, across, down, cardGap)
 }
 
 // OneKind is where the parts of a kind's page sit: its photograph, what is told of it and a row of
@@ -112,14 +91,6 @@ type Choose struct {
 	Every atlas.Options
 }
 
-// optionsIn are the places of choices so tall and so far apart under their heading.
-func optionsIn(x, y, w, across, rows, tall, apart int) atlas.Options {
-	return atlas.Options{
-		Bar: rect(x, y, w, atlas.HeadBar),
-		Of:  atlas.Grid(rect(x, y+atlas.HeadBar+apart, w, rows*(tall+apart)-apart), across, rows, apart),
-	}
-}
-
 // under is where a heading stands under the choices over it.
 func under(o atlas.Options, apart int) int { return o.Of[len(o.Of)-1].Max.Y + apart }
 
@@ -134,17 +105,17 @@ func (c *Choose) place(g *Geometry) {
 			ages, museums, near = 80, 108, 9
 			next, wordsDown     = 17, 37
 		)
-		families := optionsIn(x, top, left, 3, 5, tall, apart)
-		world := optionsIn(x, under(families, next), left, 3, 3, tall, apart)
-		centuries := optionsIn(rightX, top, right, 5, 4, ages, near)
-		c.Of = []atlas.Options{families, world, centuries, optionsIn(rightX, under(centuries, next-near/2), right, 2, 5, museums, near)}
+		families := atlas.OptionsOf(x, top, left, 3, 5, tall, apart)
+		world := atlas.OptionsOf(x, under(families, next), left, 3, 3, tall, apart)
+		centuries := atlas.OptionsOf(rightX, top, right, 5, 4, ages, near)
+		c.Of = []atlas.Options{families, world, centuries, atlas.OptionsOf(rightX, under(centuries, next-near/2), right, 2, 5, museums, near)}
 		c.Words = atlas.Column{X: x, Room: left, TitleY: under(world, wordsDown+next)}
 		every++
 	} else {
 		const tall, apart, next, wordsDown = 78, 12, 18, 42
 		y := top
 		for _, h := range []struct{ across, rows int }{{3, 5}, {3, 3}, {6, 3}, {2, 4}} {
-			at := optionsIn(x, y, w, h.across, h.rows, tall, apart)
+			at := atlas.OptionsOf(x, y, w, h.across, h.rows, tall, apart)
 			c.Of, y = append(c.Of, at), under(at, next)
 		}
 		c.Words = atlas.Column{X: x, Room: w, TitleY: y - next + wordsDown}

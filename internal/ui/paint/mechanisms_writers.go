@@ -1,6 +1,8 @@
 package paint
 
 import (
+	"remarkablepro-common/ui/atlas"
+
 	"scribarium/internal/domain/mechanisms"
 	"scribarium/internal/ui/theme"
 )
@@ -63,7 +65,7 @@ func pressurisedBallpoint(d *still) []mark {
 	d.held(square(socketEnd+2, -half, float-socketEnd-2, half+half), mechanisms.Ink, 0)
 	d.part(square(float, -half, thick, half+half), theme.Orange, 3)
 	d.held(square(float+thick+1, -half, 61, half+half), mechanisms.Air, 0)
-	pointed(d.Canvas, [2]float64{84, 0}, [2]float64{46, 0}, 7*d.line, 16, theme.Green)
+	atlas.Pointed(d.Canvas, [2]float64{84, 0}, [2]float64{46, 0}, 7*d.line, 16, theme.Green)
 	d.part(square(98, -tubeHalf, 5, tubeHalf+tubeHalf), theme.Black, 0)
 	return []mark{ball, {"sliding float", float + 6, -6, false}, {"ink", -20, 4, true}, {"compressed nitrogen", 60, 8, true}}
 }

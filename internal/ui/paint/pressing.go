@@ -63,12 +63,12 @@ func (s *sheet) pressedPoint(of application.PressingPage, r image.Rectangle) {
 	s.paper(rectAt(r, in, footDown, sheetWide, thick))
 	s.penPoint(x, foot, half, y+top, body)
 	if of.Presses {
-		pointed(s.Canvas, [2]float64{x, y + pushFrom}, [2]float64{x, y + pushTo}, pushWidth, pushHead, theme.Press)
+		atlas.Pointed(s.Canvas, [2]float64{x, y + pushFrom}, [2]float64{x, y + pushTo}, pushWidth, pushHead, theme.Press)
 	}
 	s.Say(of.Force, image.Pt(int(x)+forceX, r.Min.Y+forceDown), forcePx, canvas.SansBold, theme.Black, canvas.Start)
 	s.Panel(canvas.Bounds(points{{x - half, foot}, {x + half, foot + contact}}), 0, contactEdge, theme.Press, theme.Black)
 	if of.Drags {
-		pointed(s.Canvas, [2]float64{x - body/2 - gap, y + dragDown}, [2]float64{float64(left), y + dragDown}, dragWidth, dragHead, theme.Strokes)
+		atlas.Pointed(s.Canvas, [2]float64{x - body/2 - gap, y + dragDown}, [2]float64{float64(left), y + dragDown}, dragWidth, dragHead, theme.Strokes)
 	}
 	s.Shrunk(of.Drag, image.Pt(left+told, r.Min.Y+dragDown-toldUp), int(x-body/2)-left-told, canvas.SansBold, canvas.Start, px, atlas.LeastPx)
 	s.Say("drag", image.Pt(left+told, r.Min.Y+dragDown+toldDown), atlas.AxisPx, canvas.Sans, theme.Black, canvas.Start)
@@ -121,7 +121,7 @@ func (s *sheet) pressed(r image.Rectangle) {
 	for _, p := range []struct{ at, half float64 }{{.27, min(w, h) * narrow}, {.73, min(w, h) * wide}} {
 		mid := x + w*p.at
 		s.penPoint(mid, foot, p.half, y+h*topAt/hundred, min(w*bodyWide, h*bodyHigh))
-		pointed(s.Canvas, [2]float64{mid, y}, [2]float64{mid, y + h*pushAt/hundred}, pushWidth, pushEnd, theme.Press)
+		atlas.Pointed(s.Canvas, [2]float64{mid, y}, [2]float64{mid, y + h*pushAt/hundred}, pushWidth, pushEnd, theme.Press)
 		s.Panel(canvas.Bounds(points{{mid - p.half, foot}, {mid + p.half, foot + contact}}), 0, edge, theme.Press, theme.Black)
 	}
 }

@@ -30,13 +30,22 @@ const (
 // that has the moment last looked at (FR-040, FR-041).
 func (p *Painter) Timeline(h worded.Head, of application.TimelinePage, page int) atlas.Drawn {
 	s := p.head(h)
-	at := s.g.Timeline.ByPlace
-	if of.ByEvent {
-		at = s.g.Timeline.ByEvent
-	}
-	place := s.Times(at, of.Times, page, ChooseLine, OpenMoment)
+	place := s.Times(p.times(of), of.Times, page, ChooseLine, OpenMoment)
 	s.Turning(place, atlas.Button{Label: "By place", Act: LayOut, At: ByPlace}, atlas.Button{Label: "By event", Act: LayOut, At: ByEvent})
 	return s.Finish(h)
+}
+
+// times is where the lines of time and the list of a page sit.
+func (p *Painter) times(of application.TimelinePage) atlas.Times {
+	if of.ByEvent {
+		return p.g.Timeline.ByEvent
+	}
+	return p.g.Timeline.ByPlace
+}
+
+// FirstListed is the place among all the moments of the first on a page of the list.
+func (p *Painter) FirstListed(of application.TimelinePage, page int) int {
+	return p.times(of).FirstOn(of.Times, page)
 }
 
 // Moment draws one moment: its photograph or what was near to it in time, its words beside that

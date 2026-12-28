@@ -1,6 +1,8 @@
 package application
 
 import (
+	"remarkablepro-common/application/atlas"
+
 	"scribarium/internal/domain/laboratory"
 )
 
@@ -59,7 +61,7 @@ func soakingChart(pore laboratory.Pore) Chart {
 	const most, across, up, one, four = 10, 5, 4, 1, 4 // seconds, the steps of the scales and the times of the points
 	gone := func(t float64) float64 { return float64(pore.Gone(laboratory.Seconds(t))) * perKilo }
 	chart := Chart{
-		Title: "Distance in mm, against time in s", Across: scaled(0, most, across), Up: scaled(0, reaching(gone(most), up), up).bare(),
+		Title: "Distance in mm, against time in s", Across: scaled(0, most, across), Up: scaled(0, atlas.Reaching(gone(most), up), up).bare(),
 		Curve: curved(0, most, Doubt{}, gone),
 	}
 	for _, t := range []float64{one, four} {

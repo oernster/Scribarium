@@ -3,6 +3,7 @@ package application
 import (
 	"remarkablepro-common/application/atlas"
 	"remarkablepro-common/application/credits"
+	"remarkablepro-common/domain/text"
 
 	"scribarium/internal/domain/collection"
 	"scribarium/internal/domain/matter"
@@ -60,7 +61,7 @@ func captionOf(p matter.Photograph) (caption, under string) {
 	if p.Picture == nil {
 		return "", ""
 	}
-	return or(p.Caption, capitalised(p.Shows)), p.Under
+	return or(p.Caption, text.Capital(p.Shows)), p.Under
 }
 
 func (d *Desk) wayToKind(k *collection.Kind) atlas.Way {

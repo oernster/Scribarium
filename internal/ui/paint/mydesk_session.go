@@ -35,41 +35,13 @@ func Saying(q desk.Quality, n int) int { return int(q)*sayEach + n }
 
 func Said(at int) (desk.Quality, int) { return desk.Quality(at / sayEach), at % sayEach }
 
-// sessionPad draws the shared pad with a strip of the session's own over its paper.
-type sessionPad struct {
-	*writing.Painter
-	p  *Painter
-	of func() application.SessionPage
-	// strip is what of the strip answers a tap, as it was last drawn.
-	strip []writing.Spot
-	cut   []string
-}
-
 // Session draws the pad of the session that of answers, asked each time its strip is drawn.
 func (p *Painter) Session(of func() application.SessionPage) writing.Drawer {
-	return &sessionPad{Painter: writing.New(p.g.MyDesk.Pad, p.fonts), p: p, of: of}
-}
-
-// Page and Part draw what the shared pad does, with the strip where that is on it.
-func (t *sessionPad) Page(n *notebook.Notebook, l writing.Look) writing.Drawn {
-	return t.stripped(t.Painter.Page(n, l), image.Rect(0, 0, t.p.g.Width, t.p.g.Height))
-}
-
-func (t *sessionPad) Part(frame *image.RGBA, n *notebook.Notebook, l writing.Look, part image.Rectangle) writing.Drawn {
-	return t.stripped(t.Painter.Part(frame, n, l, part), part)
-}
-
-func (t *sessionPad) stripped(d writing.Drawn, part image.Rectangle) writing.Drawn {
-	if part = part.Intersect(t.Geometry().Strip); !part.Empty() {
-		s := t.p.over(t.p.Over(d.Frame.SubImage(part).(*image.RGBA)))
-		s.session(t.of())
-		t.strip, t.cut = nil, s.Cut
-		for _, at := range s.Spots {
-			t.strip = append(t.strip, writing.Spot{Box: at.Box, Act: writing.Act(at.Act), At: at.At})
-		}
-	}
-	d.Spots, d.Cut = append(d.Spots, t.strip...), append(d.Cut, t.cut...)
-	return d
+	return atlas.Stripped(writing.New(p.g.MyDesk.Pad, p.fonts), func(part *image.RGBA) *atlas.Sheet {
+		s := p.over(p.Over(part))
+		s.session(of())
+		return s.Sheet
+	})
 }
 
 // session draws what a session was written with, how it wrote and its day, else the question

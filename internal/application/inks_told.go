@@ -4,6 +4,7 @@ import (
 	"strings"
 
 	"remarkablepro-common/domain/cited"
+	"remarkablepro-common/domain/text"
 
 	"scribarium/internal/domain/science"
 )
@@ -110,7 +111,7 @@ func measuredRow(v *science.Value, with []string) MeasuredRow {
 	thing, how := parted(v.Of)
 	row := MeasuredRow{Name: asDrawn[v.ID], Value: withUnit(v)}
 	if row.Name == "" {
-		row.Name, row.Of = strings.TrimSpace(capitalised(v.Quantity)+" "+how), thing
+		row.Name, row.Of = strings.TrimSpace(text.Capital(v.Quantity)+" "+how), thing
 	}
 	if _, method, ok := strings.Cut(v.Method, open); ok {
 		with = append(with, strings.TrimSuffix(method, shut))

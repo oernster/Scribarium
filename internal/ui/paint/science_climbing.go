@@ -86,8 +86,8 @@ func (s *sheet) threeTubes(at layout.Climb) {
 		s.Line(mid, top-across, edge, top-across, line+1, theme.Black)
 		s.Say(names[0], image.Pt(int(mid+radius/2), int(top-nameUp)), namesPx, canvas.SerifBold, theme.Black, canvas.Middle)
 		half := sketchAt{edge + away, foot - high/2}
-		pointed(s.Canvas, half, sketchAt{half[0], foot - 3}, arrow, head, theme.Pull)
-		pointed(s.Canvas, half, sketchAt{half[0], foot - high}, arrow, head, theme.Pull)
+		atlas.Pointed(s.Canvas, half, sketchAt{half[0], foot - 3}, arrow, head, theme.Pull)
+		atlas.Pointed(s.Canvas, half, sketchAt{half[0], foot - high}, arrow, head, theme.Pull)
 		s.Say(names[1], image.Pt(int(half[0]+beside), int(half[1]+drop)), atlas.LabelPx, canvas.SerifBold, theme.Black, canvas.Start)
 		radius *= twice
 	}
@@ -121,7 +121,7 @@ func (s *sheet) atTheGlass(r image.Rectangle, angle float64) {
 	s.Fill(image.Rect(int(x), b.Min.Y, b.Max.X, b.Max.Y), theme.Pale)
 	s.Line(x, float64(b.Min.Y), x, float64(b.Max.Y), width, theme.Black)
 	s.Line(x, y, x-long*sin, y+long*cos, width, theme.Pull)
-	screens.Strokes(s.Canvas, theme.Pull, width, round(x, y, turn, right, right+angle))
+	screens.Strokes(s.Canvas, theme.Pull, width, atlas.Arc(x, y, turn, right, right+angle))
 	s.Haloed("θ", image.Pt(int(x)-40, int(y)+146), 50, canvas.SerifBold, canvas.Middle)
 	s.Say("air", image.Pt(b.Min.X+aside, b.Min.Y+50), px, canvas.Sans, theme.Black, canvas.Start)
 	s.Haloed("liquid", image.Pt(b.Min.X+16, b.Max.Y-20), px, canvas.Sans, canvas.Start)

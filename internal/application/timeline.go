@@ -1,11 +1,10 @@
 package application
 
 import (
-	"slices"
-
 	"remarkablepro-common/application/atlas"
 	"remarkablepro-common/application/credits"
 	"remarkablepro-common/domain/cited"
+	"remarkablepro-common/domain/text"
 
 	"scribarium/internal/domain/moments"
 )
@@ -20,14 +19,10 @@ const (
 	timelineViews
 )
 
-// TimelineAt is where the reader is in the past. Region and Sort are the part of the world and
-// the sort of event chosen, empty for all; Moment is the ID of the one last looked at. ByEvent
-// says that a line of time stands for a sort of event, not for a part of the world: what is
-// chosen is one of those lines.
+// TimelineAt is where the reader is in the past: Moment is the ID of a moment.
 type TimelineAt struct {
-	View                 TimelineView
-	Region, Sort, Moment string
-	ByEvent              bool
+	View TimelineView
+	atlas.TimesAt
 }
 
 // timelineTopic is the desk as this subject uses it.
@@ -69,12 +64,7 @@ func (t timelineTopic) Mend(p *Page) {
 	if at.View < 0 || at.View >= timelineViews || at.View == OneMoment && t.Desk.Moments.One(at.Moment) == nil {
 		at.View = AllMoments
 	}
-	if at.ByEvent || !slices.Contains(moments.Regions, at.Region) {
-		at.Region = ""
-	}
-	if !at.ByEvent || !slices.Contains(moments.Sorts, at.Sort) {
-		at.Sort = ""
-	}
+	t.past().Mend(&at.TimesAt)
 }
 
 func (t timelineTopic) Enter() { t.page.Timeline.View = AllMoments }
@@ -82,21 +72,14 @@ func (t timelineTopic) Lead()  { t.page.Timeline.View = AllMoments }
 
 // Step goes round the moments chosen; round all of them from one that is not among those.
 func (t timelineTopic) Step(n int) {
-	m := t.one()
-	if m == nil {
-		return
+	if t.one() != nil {
+		t.past().Step(&t.page.Timeline.TimesAt, n)
 	}
-	at, all := &t.page.Timeline, t.momentsChosen()
-	if i := slices.Index(all, m); i >= 0 {
-		at.Moment = all[(i+n+len(all))%len(all)].ID
-		return
-	}
-	at.Moment = t.Moments.Beside(m.ID, n)
 }
 
 func (t timelineTopic) Called() string {
-	if chosen := t.page.Timeline.chosen(); t.one() == nil && chosen != "" {
-		return Timeline.String() + ": " + capitalised(chosen)
+	if chosen := t.page.Timeline.Chosen(); t.one() == nil && chosen != "" {
+		return Timeline.String() + ": " + text.Capital(chosen)
 	}
 	return t.Heading()
 }
@@ -113,7 +96,7 @@ func (t timelineTopic) Entries() (all []atlas.Findable[Page]) {
 	for _, m := range t.Moments.All() {
 		all = append(all, atlas.Findable[Page]{
 			Name: m.Label, Under: Timeline.String() + ": " + or(m.Date, NotKnown) + ", " + m.Sort,
-			Page: Page{Subject: Timeline, Timeline: TimelineAt{View: OneMoment, Moment: m.ID}},
+			Page: Page{Subject: Timeline, Timeline: TimelineAt{View: OneMoment, TimesAt: atlas.TimesAt{Moment: m.ID}}},
 		})
 	}
 	return all
@@ -129,6 +112,7 @@ func (t timelineTopic) Behind() (heading string, words []string) {
 	}
 	return Timeline.String(), append([]string{
 		"Each date stands as its source writes it. On the line a moment stands at one year: that of its date or one about the middle of an age. The line changes its pace where a year is written on it; the pace is written over each part.",
+		atlas.AboutTheDots,
 		"Each moment has the word for what its source says happened: used, made, invented, patented, sold and so on. None is written for another. The first use told here need not be the first there was.",
 		"A patent has the day it was filed and the day it was granted, from the patent itself where that is held. Neither is the day of the invention.",
 		"Where two sources give a moment two dates its page shows both. Which is right is not said here.",
@@ -139,52 +123,24 @@ func (t timelineTopic) Behind() (heading string, words []string) {
 // moment is the one last looked at.
 func (d *Desk) moment() *moments.Moment { return d.Moments.One(d.page.Timeline.Moment) }
 
-// chosen is the line of time chosen; empty for none.
-func (at TimelineAt) chosen() string { return or(at.Region, at.Sort) }
-
-// lines are the names that the lines of time have in the data.
-func (at TimelineAt) lines() []string {
-	if at.ByEvent {
-		return moments.Sorts
+// past is every moment with the lines of time it may stand on.
+func (d *Desk) past() atlas.Past[moments.Moment] {
+	return atlas.Past[moments.Moment]{
+		Of: d.Moments.List, Regions: moments.Regions, Sorts: moments.Sorts,
+		On: func(m *moments.Moment) ([]string, string) { return []string{m.Region}, m.Sort },
 	}
-	return moments.Regions
-}
-
-// lineOf is the name of the one a moment stands on.
-func (at TimelineAt) lineOf(m *moments.Moment) string {
-	if at.ByEvent {
-		return m.Sort
-	}
-	return m.Region
-}
-
-// momentsChosen are the moments on the line chosen, in their order; all of them for none.
-func (d *Desk) momentsChosen() []*moments.Moment {
-	at := d.page.Timeline
-	return d.Moments.Where(func(m *moments.Moment) bool { return at.chosen() == "" || at.lineOf(m) == at.chosen() })
 }
 
 // SeeMomentAt shows the moment in place i of them all.
 func (d *Desk) SeeMomentAt(i int) { d.SeeMoment(d.Moments.All()[i].ID) }
 
+// StayAt keeps the list at the moment in place i of them all when its lines change.
+func (d *Desk) StayAt(i int) { d.past().StayAt(&d.page.Timeline.TimesAt, i) }
+
 // LayOut lists every moment, with a line of time for each sort of event or for each part of the
 // world (FR-040).
-func (d *Desk) LayOut(byEvent bool) {
-	at := &d.page.Timeline
-	at.ByEvent, at.Region, at.Sort = byEvent, "", ""
-}
+func (d *Desk) LayOut(byEvent bool) { d.page.Timeline.LayOut(byEvent) }
 
 // ChooseLine lists the moments of the line of time in place i; all of them again where it was the
 // one chosen (FR-041).
-func (d *Desk) ChooseLine(i int) {
-	at := &d.page.Timeline
-	name := at.lines()[i]
-	if name == at.chosen() {
-		name = ""
-	}
-	if at.ByEvent {
-		at.Sort = name
-	} else {
-		at.Region = name
-	}
-}
+func (d *Desk) ChooseLine(i int) { d.past().Choose(&d.page.Timeline.TimesAt, i) }

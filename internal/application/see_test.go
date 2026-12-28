@@ -3,6 +3,8 @@ package application_test
 import (
 	"testing"
 
+	"remarkablepro-common/application/atlas"
+
 	. "scribarium/internal/application"
 )
 
@@ -15,11 +17,13 @@ func TestTheWaysFromOneToAnother(t *testing.T) {
 		see  func()
 		want func(p *Page)
 	}{
-		"an object":     {func() { d.SeeObject("a") }, func(p *Page) { p.Subject, p.Collection = Collection, CollectionAt{View: OneObject, Object: "a"} }},
-		"a kind":        {func() { d.SeeKind("a") }, func(p *Page) { p.Subject, p.Collection = Collection, CollectionAt{View: OneKind, Kind: "a"} }},
-		"a family":      {func() { d.SeeFamily("a") }, func(p *Page) { p.Subject, p.Collection = Collection, CollectionAt{View: OneFamily, Family: "a"} }},
-		"a mechanism":   {func() { d.SeeMechanism("a") }, func(p *Page) { p.Subject, p.Mechanisms = Mechanisms, MechanismsAt{View: OneMechanism, Mechanism: "a"} }},
-		"a moment":      {func() { d.SeeMoment("a") }, func(p *Page) { p.Subject, p.Timeline = Timeline, TimelineAt{View: OneMoment, Moment: "a"} }},
+		"an object":   {func() { d.SeeObject("a") }, func(p *Page) { p.Subject, p.Collection = Collection, CollectionAt{View: OneObject, Object: "a"} }},
+		"a kind":      {func() { d.SeeKind("a") }, func(p *Page) { p.Subject, p.Collection = Collection, CollectionAt{View: OneKind, Kind: "a"} }},
+		"a family":    {func() { d.SeeFamily("a") }, func(p *Page) { p.Subject, p.Collection = Collection, CollectionAt{View: OneFamily, Family: "a"} }},
+		"a mechanism": {func() { d.SeeMechanism("a") }, func(p *Page) { p.Subject, p.Mechanisms = Mechanisms, MechanismsAt{View: OneMechanism, Mechanism: "a"} }},
+		"a moment": {func() { d.SeeMoment("a") }, func(p *Page) {
+			p.Subject, p.Timeline = Timeline, TimelineAt{View: OneMoment, TimesAt: atlas.TimesAt{Moment: "a"}}
+		}},
 		"a maker":       {func() { d.SeeMaker("a") }, func(p *Page) { p.Subject, p.Makers = Makers, MakersAt{View: OneMaker, Maker: "a"} }},
 		"an ink":        {func() { d.SeeInk("a") }, func(p *Page) { p.Subject, p.Inks = Inks, InksAt{View: OneInk, Ink: "a"} }},
 		"a surface":     {func() { d.SeeSurface("a") }, func(p *Page) { p.Subject, p.Surfaces = Surfaces, SurfacesAt{View: OneSurface, Surface: "a"} }},
@@ -50,7 +54,7 @@ func TestWhatStaysWithAnotherPage(t *testing.T) {
 	mine := Page{Collection: CollectionAt{Family: "f", Kind: "k", Object: "o", Beside: [MostBeside]string{"b"}}}
 	other := Page{
 		Collection: CollectionAt{Family: "F", Kind: "K", Object: "O", Beside: [MostBeside]string{"B"}, Place: 1},
-		Mechanisms: MechanismsAt{Mechanism: "M"}, Timeline: TimelineAt{Moment: "M"}, Makers: MakersAt{Maker: "M"}, Inks: InksAt{Ink: "I"}, Surfaces: SurfacesAt{Surface: "S"}, Science: ScienceAt{Principle: "P"},
+		Mechanisms: MechanismsAt{Mechanism: "M"}, Timeline: TimelineAt{TimesAt: atlas.TimesAt{Moment: "M"}}, Makers: MakersAt{Maker: "M"}, Inks: InksAt{Ink: "I"}, Surfaces: SurfacesAt{Surface: "S"}, Science: ScienceAt{Principle: "P"},
 	}
 	other.Laboratory.Rise.Radius, other.Laboratory.Flow.Radius, other.Laboratory.Bending.Length = 1, 2, 3
 	for v, change := range map[CollectionView]func(*CollectionAt){

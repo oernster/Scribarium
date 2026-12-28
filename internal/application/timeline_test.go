@@ -5,6 +5,8 @@ import (
 	"strings"
 	"testing"
 
+	"remarkablepro-common/application/atlas"
+
 	. "scribarium/internal/application"
 	"scribarium/internal/domain/moments"
 )
@@ -108,8 +110,8 @@ func TestTheArrowsOfAMoment(t *testing.T) {
 	d.First()
 	same(t, "the row last looked at", d.TheTimeline().Rows[d.TheTimeline().Chosen].At, d.Moments.Place(loud))
 	for what, at := range map[string]TimelineAt{
-		"a view": {View: -1}, "a view past the last": {View: 9}, "a moment": {View: OneMoment, Moment: "none"},
-		"a part of the world": {Region: "none"}, "a sort": {Sort: "none", ByEvent: true}, "a part by event": {Region: moments.Regions[0], ByEvent: true},
+		"a view": {View: -1}, "a view past the last": {View: 9}, "a moment": {View: OneMoment, TimesAt: atlas.TimesAt{Moment: "none"}},
+		"a part of the world": {TimesAt: atlas.TimesAt{Region: "none"}}, "a sort": {TimesAt: atlas.TimesAt{Sort: "none", ByEvent: true}}, "a part by event": {TimesAt: atlas.TimesAt{Region: moments.Regions[0], ByEvent: true}},
 	} {
 		d := opened(Page{Subject: Timeline, Timeline: at})
 		d.Return(0)

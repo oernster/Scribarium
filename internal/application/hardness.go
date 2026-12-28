@@ -64,7 +64,7 @@ func (d *Desk) TheLeads() LeadsPage {
 	if n := len(page.Bars); n > 1 {
 		page.Bars[0].Says, page.Bars[n-1].Says = "softest grade", "hardest grade"
 	}
-	page.Scale = scaled(0, reaching(most, steps), steps)
+	page.Scale = scaled(0, atlas.Reaching(most, steps), steps)
 	if p := d.Science.One(ofPencils); p != nil {
 		for _, w := range p.Words {
 			page.Told = strings.TrimSpace(page.Told + " " + strings.Join(w.Sentences, " "))

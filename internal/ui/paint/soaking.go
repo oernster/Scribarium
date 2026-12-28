@@ -99,12 +99,12 @@ func (s *sheet) standingDrop(of application.SoakingPage, r image.Rectangle) {
 	s.paper(image.Rect(r.Min.X+in, int(foot), r.Max.X-in, int(foot)+thick))
 	sin, cos := math.Sincos(of.Angle * math.Pi / half)
 	radius := halfWide / sin
-	drop := round(x, foot+radius*cos, radius, half+quarter-of.Angle, half+quarter+of.Angle)
+	drop := atlas.Arc(x, foot+radius*cos, radius, half+quarter-of.Angle, half+quarter+of.Angle)
 	liquid(s.Canvas, drop)
 	screens.Strokes(s.Canvas, theme.Black, edge, drop)
 	end := [2]float64{x + halfWide - long*cos, foot - long*sin}
 	s.Line(x+halfWide, foot, end[0], end[1], width, theme.Pull)
-	screens.Strokes(s.Canvas, theme.Pull, width, round(x+halfWide, foot, arc, half, half+of.Angle))
+	screens.Strokes(s.Canvas, theme.Pull, width, atlas.Arc(x+halfWide, foot, arc, half, half+of.Angle))
 	told := image.Pt(int(end[0])+aside, int(end[1])+down)
 	s.Say(of.Told, told, anglePx, canvas.SansBold, theme.Black, canvas.Start)
 	s.Say("contact angle", told.Add(image.Pt(0, under)), atlas.AxisPx, canvas.Sans, theme.Black, canvas.Start)

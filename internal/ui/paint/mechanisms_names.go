@@ -128,7 +128,7 @@ func (s *sheet) clearOfItsWords(k *named, parts []mechanisms.Part, at atlas.Plac
 
 // holds is whether a place lies in a ring.
 func holds(ring [][2]float64, at [2]float64) bool {
-	n, _ := slices.BinarySearch(crossings([][][2]float64{ring}, at[1]), at[0])
+	n, _ := slices.BinarySearch(atlas.Crossings([][][2]float64{ring}, at[1]), at[0])
 	return n%2 == 1
 }
 

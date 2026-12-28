@@ -84,7 +84,7 @@ func (s *sheet) grained(rings [][][2]float64, what mechanisms.Matter, tile, pixe
 	row, edges := math.Inf(-1), []float64(nil)
 	s.Paint(canvas.Bounds(slices.Concat(rings...)), func(x, y float64) (color.RGBA, bool) {
 		if y != row {
-			row, edges = y, crossings(rings, y)
+			row, edges = y, atlas.Crossings(rings, y)
 		}
 		n, _ := slices.BinarySearch(edges, x)
 		if n%2 == 0 {
@@ -96,20 +96,6 @@ func (s *sheet) grained(rings [][][2]float64, what mechanisms.Matter, tile, pixe
 
 // along is how far into its tile a place is, on either side of the middle of a drawing.
 func along(x, tile float64) float64 { return x - math.Floor(x/tile)*tile }
-
-// crossings are where a height crosses the edges of some rings, from the left.
-func crossings(rings [][][2]float64, y float64) (out []float64) {
-	for _, ring := range rings {
-		for i, a := range ring {
-			b := ring[(i+1)%len(ring)]
-			if (a[1] > y) != (b[1] > y) {
-				out = append(out, a[0]+(y-a[1])/(b[1]-a[1])*(b[0]-a[0]))
-			}
-		}
-	}
-	slices.Sort(out)
-	return out
-}
 
 // mixed is a colour with a share of another over it, as at the edge of a line.
 func mixed(under, over color.RGBA, share float64) color.RGBA {

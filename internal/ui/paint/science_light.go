@@ -25,14 +25,14 @@ var sketchesOfLight = map[string]func(*sheet){
 			s.sketchLine(9, theme.Black, sketchAt{60, y}, sketchAt{110, y})
 		}
 		s.sketchDashes(4, sketchAt{52, -54}, sketchAt{52, 58})
-		pointed(s.Canvas, sketchAt{-58, 20}, sketchAt{-32, 38}, 6, 18, theme.Black)
+		atlas.Pointed(s.Canvas, sketchAt{-58, 20}, sketchAt{-32, 38}, 6, 18, theme.Black)
 	},
 	// Less light leaves a coloured liquid than comes into it.
 	"absorbance": func(s *sheet) {
 		s.sketchLiquid(0, sketchBox(-40, -36, 80, 92)...)
 		s.sketchLine(6, theme.Black, sketchAt{-40, -58}, sketchAt{-40, 56}, sketchAt{40, 56}, sketchAt{40, -58})
-		pointed(s.Canvas, sketchAt{-126, 8}, sketchAt{-46, 8}, 22, 44, theme.Block)
-		pointed(s.Canvas, sketchAt{48, 8}, sketchAt{122, 8}, 6, 20, theme.Block)
+		atlas.Pointed(s.Canvas, sketchAt{-126, 8}, sketchAt{-46, 8}, 22, 44, theme.Block)
+		atlas.Pointed(s.Canvas, sketchAt{48, 8}, sketchAt{122, 8}, 6, 20, theme.Block)
 	},
 	// Loops under the screen find the pen by the coil in it.
 	"emr": func(s *sheet) {
@@ -46,8 +46,8 @@ var sketchesOfLight = map[string]func(*sheet){
 			s.sketchLine(6, theme.Pull, sketchAt{-18, y + 4}, sketchAt{18, y - 4})
 		}
 		for _, r := range []float64{34, 54} {
-			s.sketchLine(4, theme.Strokes, round(0, 20, r, 200, 240)...)
-			s.sketchLine(4, theme.Strokes, round(0, 20, r, 300, 340)...)
+			s.sketchLine(4, theme.Strokes, atlas.Arc(0, 20, r, 200, 240)...)
+			s.sketchLine(4, theme.Strokes, atlas.Arc(0, 20, r, 300, 340)...)
 		}
 	},
 	// A line that is written with the places where it was read, one time after another.
@@ -66,8 +66,8 @@ var sketchesOfLight = map[string]func(*sheet){
 		s.sketchShape(theme.Brass, 4, sketchAt{64, 34}, sketchAt{70, 6}, sketchAt{104, -56}, sketchAt{126, -42}, sketchAt{88, 18})
 		s.sketchLine(4, theme.Black, sketchAt{-14, -10}, sketchAt{-14, 28})
 		s.sketchLine(4, theme.Black, sketchAt{60, -10}, sketchAt{60, 28})
-		pointed(s.Canvas, sketchAt{23, 0}, sketchAt{-12, 0}, 5, 16, theme.Pull)
-		pointed(s.Canvas, sketchAt{23, 0}, sketchAt{58, 0}, 5, 16, theme.Pull)
+		atlas.Pointed(s.Canvas, sketchAt{23, 0}, sketchAt{-12, 0}, 5, 16, theme.Pull)
+		atlas.Pointed(s.Canvas, sketchAt{23, 0}, sketchAt{58, 0}, 5, 16, theme.Pull)
 	},
 	// Grains of two colours in a capsule: those that the plate over them draws up are seen.
 	"electrophoretic-display": func(s *sheet) {

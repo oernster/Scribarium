@@ -5,6 +5,7 @@ import (
 	"image/color"
 	"math"
 
+	"remarkablepro-common/ui/atlas"
 	"remarkablepro-common/ui/canvas"
 	"remarkablepro-common/ui/screens"
 
@@ -28,29 +29,10 @@ func curved(a, by, b [2]float64) (out points) {
 	return out
 }
 
-// round is a part of a circle from one angle to another, in degrees with the page's down.
-func round(x, y, r, from, to float64) (out points) {
-	const steps = 24
-	for i := range steps + 1 {
-		sin, cos := math.Sincos((from + (to-from)*float64(i)/steps) * math.Pi / 180)
-		out = append(out, [2]float64{x + r*cos, y + r*sin})
-	}
-	return out
-}
-
 // edged is a shape with a line round it.
 func edged(c canvas.Canvas, of points, fill color.Color, width float64) {
 	c.Polygon(of, fill)
 	screens.Strokes(c, theme.Black, width, append(of[:len(of):len(of)], of[0]))
-}
-
-// pointed is a line with a head at its end.
-func pointed(c canvas.Canvas, a, b [2]float64, width, head float64, col color.Color) {
-	long := math.Hypot(b[0]-a[0], b[1]-a[1])
-	cos, sin := (b[0]-a[0])/long, (b[1]-a[1])/long
-	x, y := b[0]-head*cos, b[1]-head*sin
-	c.Line(a[0], a[1], x, y, width, col)
-	c.Polygon(points{b, {x - head/2*sin, y + head/2*cos}, {x + head/2*sin, y - head/2*cos}}, col)
 }
 
 // liquid fills a shape with it: short strokes tell it from the air.
@@ -123,9 +105,9 @@ func ball(c canvas.Canvas) {
 	c.Disc(0, down, radius+edge/2, theme.Black)
 	c.Disc(0, down, radius-edge/2, theme.Grey)
 	c.Line(-long, paper, long, paper, edge, theme.Black)
-	arc := round(0, down, turn, 150, 390)
+	arc := atlas.Arc(0, down, turn, 150, 390)
 	screens.Strokes(c, theme.Black, thin, arc)
-	pointed(c, arc[len(arc)-3], arc[len(arc)-1], thin, head, theme.Black)
+	atlas.Pointed(c, arc[len(arc)-3], arc[len(arc)-1], thin, head, theme.Black)
 }
 
 // laboratoryTile shows a liquid that flows through a channel over two points that are pressed.
@@ -169,7 +151,7 @@ func (s *sheet) channel(r image.Rectangle, lines, way int) {
 	screens.Strokes(s.Canvas, theme.Strokes, width, front, points{{x, mid - half}, {x, mid + half}})
 	for i := range lines {
 		k := -1 + 2*float64(i+1)/float64(lines+1)
-		pointed(s.Canvas, [2]float64{x, mid + k*half}, to(k), width, head, theme.Strokes)
+		atlas.Pointed(s.Canvas, [2]float64{x, mid + k*half}, to(k), width, head, theme.Strokes)
 	}
 }
 

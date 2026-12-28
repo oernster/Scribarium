@@ -92,7 +92,7 @@ func flowChart(set laboratory.FlowSet, in unit) Chart {
 		return float64(of.Flow()) * in.per
 	}
 	most := twice * radius
-	top := reaching(math.Abs(through(most)), steps)
+	top := atlas.Reaching(math.Abs(through(most)), steps)
 	up := scaled(0, top, steps)
 	if set.Pressure < 0 {
 		up = scaled(-top, 0, steps)

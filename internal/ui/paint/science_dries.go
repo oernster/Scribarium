@@ -15,7 +15,7 @@ var sketchesOfDries = map[string]func(*sheet){
 	// The same drop on bare paper, which takes it in, then on sized paper, which does not.
 	"absorption": func(s *sheet) {
 		s.sketchShape(theme.White, 4, sketchBox(-124, 6, 112, 52)...)
-		s.sketchLiquid(4, round(-68, 6, 42, 180, 0)...)
+		s.sketchLiquid(4, atlas.Arc(-68, 6, 42, 180, 0)...)
 		s.sketchLiquid(4, sketchDrop(-68, 6, 30, 20)...)
 		s.sketchShape(theme.White, 4, sketchBox(12, 6, 112, 52)...)
 		s.sketchLine(10, theme.Pale, sketchAt{16, 11}, sketchAt{120, 11})
@@ -27,7 +27,7 @@ var sketchesOfDries = map[string]func(*sheet){
 		s.sketchLine(5, theme.Black, sketchAt{-100, 20}, sketchAt{-100, 65}, sketchAt{100, 65}, sketchAt{100, 20})
 		s.sketchShape(theme.White, 4, sketchBox(-34, -64, 68, 118)...)
 		s.sketchLiquid(4, sketchAt{-34, 54}, sketchAt{-34, -14}, sketchAt{-20, -20}, sketchAt{-6, -12}, sketchAt{8, -21}, sketchAt{22, -13}, sketchAt{34, -18}, sketchAt{34, 54})
-		pointed(s.Canvas, sketchAt{66, 14}, sketchAt{66, -50}, 6, 20, theme.Black)
+		atlas.Pointed(s.Canvas, sketchAt{66, 14}, sketchAt{66, -50}, 6, 20, theme.Black)
 	},
 	// A line with clean edges over one that runs out along the fibres.
 	"feathering": func(s *sheet) {
@@ -48,7 +48,7 @@ var sketchesOfDries = map[string]func(*sheet){
 		for _, x := range []float64{-54, 0, 54} {
 			wave := sketchCurve(func(k float64) sketchAt { return sketchAt{x + 9*math.Sin(2*math.Pi*k), 6 - 50*k} })
 			s.sketchLine(5, theme.Strokes, wave...)
-			pointed(s.Canvas, sketchAt{x, -42}, sketchAt{x, -64}, 5, 20, theme.Strokes)
+			atlas.Pointed(s.Canvas, sketchAt{x, -42}, sketchAt{x, -64}, 5, 20, theme.Strokes)
 		}
 	},
 	// A stain from above: what coloured the drop was carried to its edge.
@@ -56,7 +56,7 @@ var sketchesOfDries = map[string]func(*sheet){
 		s.sketchDisc(sketchAt{0, 0}, 60, theme.Pale, 0)
 		s.Ring(0, 0, 62, 13, theme.Black)
 		for _, side := range []sketchAt{{1, 0}, {-1, 0}, {0, 1}, {0, -1}} {
-			pointed(s.Canvas, sketchAt{8 * side[0], 8 * side[1]}, sketchAt{44 * side[0], 44 * side[1]}, 6, 18, theme.Pull)
+			atlas.Pointed(s.Canvas, sketchAt{8 * side[0], 8 * side[1]}, sketchAt{44 * side[0], 44 * side[1]}, 6, 18, theme.Pull)
 		}
 	},
 	// The colours of one spot go different ways along a strip that a liquid soaks through.
@@ -70,7 +70,7 @@ var sketchesOfDries = map[string]func(*sheet){
 		}{{-34, 14, theme.Brass}, {24, 14, theme.Pull}, {88, 14, theme.Strokes}} {
 			s.sketchDisc(sketchAt{spot.x, 14}, spot.r, spot.col, 4)
 		}
-		pointed(s.Canvas, sketchAt{-78, -40}, sketchAt{100, -40}, 6, 20, theme.Black)
+		atlas.Pointed(s.Canvas, sketchAt{-78, -40}, sketchAt{100, -40}, 6, 20, theme.Black)
 	},
 	// A dye goes into the fibre; the grains of a pigment stay on it.
 	"dye-pigment": func(s *sheet) {
@@ -88,7 +88,7 @@ var sketchesOfDries = map[string]func(*sheet){
 			x := -92 + 92*float64(i)
 			s.sketchLine(15, col, sketchAt{x - 26, 34}, sketchAt{x - 12, -34}, sketchAt{x + 6, 26}, sketchAt{x + 24, -34})
 			if i > 0 {
-				pointed(s.Canvas, sketchAt{x - 66, 56}, sketchAt{x - 26, 56}, 5, 18, theme.Black)
+				atlas.Pointed(s.Canvas, sketchAt{x - 66, 56}, sketchAt{x - 26, 56}, 5, 18, theme.Black)
 			}
 		}
 	},

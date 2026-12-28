@@ -3,6 +3,8 @@ package application
 import (
 	"math"
 
+	"remarkablepro-common/application/atlas"
+
 	"scribarium/internal/domain/laboratory"
 )
 
@@ -57,7 +59,7 @@ func pressingChart(set laboratory.PressingSet) Chart {
 	most, wide := PointKnob.in(dial.Most), PointKnob.in(set.Wide)
 	top := float64(up) // one for each step where nothing presses
 	if point.Force > 0 {
-		top = reaching(times*press(wide), up)
+		top = atlas.Reaching(times*press(wide), up)
 	}
 	chart := Chart{
 		Title: "Pressure in MPa, against width in mm", Across: scaled(0, most, across), Up: scaled(0, top, up).bare(),

@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"regexp"
 	"slices"
-	"strings"
 
 	"remarkablepro-common/application/atlas"
 	"remarkablepro-common/application/credits"
@@ -187,7 +186,7 @@ func creditOfMechanism(m *mechanisms.Mechanism) string {
 	case 1:
 		line = "Drawing: after " + shortPatent + after[0] + ". "
 	default:
-		line = "Drawing: after US patents " + strings.Join(after[:n-1], ", ") + " and " + after[n-1] + ". "
+		line = "Drawing: after US patents " + atlas.InARow(after) + ". "
 	}
 	words := wordsOfMechanism(m)
 	for i, w := range words {

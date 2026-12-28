@@ -1,6 +1,7 @@
 package paint
 
 import (
+	"remarkablepro-common/ui/atlas"
 	"remarkablepro-common/ui/canvas"
 
 	"scribarium/internal/ui/theme"
@@ -11,7 +12,7 @@ var sketchesOfBends = map[string]func(*sheet){
 	"nib-flex": func(s *sheet) {
 		s.sketchNib(-2, 1.02, 15)
 		for _, side := range []float64{-1, 1} {
-			pointed(s.Canvas, sketchAt{30 * side, 42}, sketchAt{78 * side, 42}, 6, 18, theme.Pull)
+			atlas.Pointed(s.Canvas, sketchAt{30 * side, 42}, sketchAt{78 * side, 42}, 6, 18, theme.Pull)
 		}
 	},
 	"tipping": func(s *sheet) {
@@ -23,7 +24,7 @@ var sketchesOfBends = map[string]func(*sheet){
 		s.sketchShape(theme.Pale, 4, sketchBox(-124, -58, 34, 100)...)
 		s.sketchDashes(3, sketchAt{-90, -20}, sketchAt{106, -20})
 		s.sketchLine(14, theme.Block, sketchCurve(func(k float64) sketchAt { return sketchAt{-90 + 186*k, -20 + 26*k*k*(3-k)} })...)
-		pointed(s.Canvas, sketchAt{96, -50}, sketchAt{96, 8}, 6, 20, theme.Pull)
+		atlas.Pointed(s.Canvas, sketchAt{96, -50}, sketchAt{96, 8}, 6, 20, theme.Pull)
 	},
 	"yield": func(s *sheet) {
 		s.sketchScales()
@@ -33,8 +34,8 @@ var sketchesOfBends = map[string]func(*sheet){
 	"friction": func(s *sheet) {
 		s.sketchLine(6, theme.Black, sketchAt{-124, 44}, sketchAt{124, 44})
 		s.sketchShape(theme.Block, 4, sketchBox(-42, -24, 84, 65)...)
-		pointed(s.Canvas, sketchAt{50, 4}, sketchAt{118, 4}, 7, 20, theme.Black)
-		pointed(s.Canvas, sketchAt{-50, 26}, sketchAt{-104, 26}, 7, 20, theme.Pull)
+		atlas.Pointed(s.Canvas, sketchAt{50, 4}, sketchAt{118, 4}, 7, 20, theme.Black)
+		atlas.Pointed(s.Canvas, sketchAt{-50, 26}, sketchAt{-104, 26}, 7, 20, theme.Pull)
 	},
 	"roughness": func(s *sheet) {
 		s.sketchDisc(sketchAt{18, -38}, 26, theme.Block, 4)

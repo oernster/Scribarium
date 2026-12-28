@@ -1,30 +1,18 @@
 package sources
 
 import (
-	"cmp"
-	"fmt"
-	"slices"
-	"strings"
-
 	"remarkablepro-common/domain/cited"
-	"remarkablepro-common/infrastructure/freepicture"
 	"remarkablepro-common/infrastructure/sources"
 
 	"scribarium/internal/infrastructure/packed"
 )
 
-// Shot is a photograph to be made with the name of what is on it.
-type Shot struct {
-	sources.Shot
-	Name string
-}
-
 // Shots are the photographs: the objects', the kinds', the inks', the surfaces', then those of the
 // makers and of the moments.
-func Shots(all packed.All) (out []Shot) {
+func Shots(all packed.All) (out []sources.Named) {
 	add := func(key, name string, p *cited.Picture) {
 		if p != nil {
-			out = append(out, Shot{sources.Shot{Key: key, Picture: *p}, name})
+			out = append(out, sources.Named{Shot: sources.Shot{Key: key, Picture: *p}, Name: name})
 		}
 	}
 	for _, o := range all.Collection.Objects.All() {
@@ -95,15 +83,7 @@ The page of each photograph above leads to that record or tells of it.
 `
 )
 
-// link is a name in a table with the address it leads to; the name alone without one.
-func link(name, address string) string {
-	if name = freepicture.Cell(name); address != "" {
-		name = "[" + name + "](" + address + ")"
-	}
-	return name
-}
-
-// named are the sources of everything built in but the photographs, each once and by name.
+// named are the sources of everything built in but the photographs.
 func named(all packed.All) (out []cited.Source) {
 	for _, w := range Words(all) {
 		out = append(out, w.From)
@@ -119,26 +99,11 @@ func named(all packed.All) (out []cited.Source) {
 	for _, v := range all.Science.Values.All() {
 		out = append(out, v.From)
 	}
-	slices.SortFunc(out, func(a, b cited.Source) int {
-		return cmp.Or(cmp.Compare(a.Name, b.Name), cmp.Compare(a.Address, b.Address))
-	})
-	return slices.CompactFunc(out, func(a, b cited.Source) bool { return a.Name == b.Name && a.Address == b.Address })
+	return out
 }
 
 // Credits are the sources of everything built in with whoever made the photographs, as
 // SOURCES.md says it (FR-004).
 func Credits(all packed.All) string {
-	var shots, articles, pages strings.Builder
-	for _, s := range Shots(all) {
-		fmt.Fprintf(&shots, "| %s | %s | %s | %s |\n", freepicture.Cell(s.Name), link(s.File, s.Address), freepicture.Cell(s.Maker), link(s.Licence, s.LicenceAddress))
-	}
-	for _, s := range named(all) {
-		if title, ok := strings.CutPrefix(s.Name, cited.FromWiki); ok {
-			fmt.Fprintf(&articles, "- %s\n", link(title, s.Address))
-			continue
-		}
-		at, _ := freepicture.Licence(s.Licence)
-		fmt.Fprintf(&pages, "| %s | %s |\n", link(s.Name, s.Address), link(s.Licence, at))
-	}
-	return photographsHead + shots.String() + articlesHead + articles.String() + pagesHead + pages.String() + recordsHead
+	return sources.Credited(sources.Heads{Photographs: photographsHead, Articles: articlesHead, Pages: pagesHead, Foot: recordsHead}, Shots(all), named(all))
 }

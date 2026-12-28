@@ -5,15 +5,14 @@ package packed
 
 import (
 	"embed"
-	"encoding/json"
 	"errors"
-	"fmt"
 	"image"
 	"io/fs"
 	"path"
 
 	"remarkablepro-common/domain/countries"
 	outlines "remarkablepro-common/infrastructure/countries"
+	"remarkablepro-common/infrastructure/packing"
 	"remarkablepro-common/infrastructure/photographs"
 
 	"scribarium/internal/domain/collection"
@@ -102,12 +101,12 @@ func Read(in fs.FS) (All, error) {
 	l := lists{drawings: map[string]*mechanisms.Drawing{}}
 	var wrong error
 	for i, into := range []any{&l.families, &l.kinds, &l.objects, &l.mechanisms, &l.stills, &l.moments, &l.makers, &l.inks, &l.surfaces, &l.principles, &l.values} {
-		wrong = errors.Join(wrong, read(in, Lists[i], into))
+		wrong = errors.Join(wrong, packing.List(in, Lists[i], into, ErrData))
 	}
 	for _, m := range l.mechanisms {
 		if len(m.Drawn) > 0 {
 			l.drawings[m.ID] = &mechanisms.Drawing{}
-			wrong = errors.Join(wrong, read(in, path.Join(Geometry, m.ID+ending), l.drawings[m.ID]))
+			wrong = errors.Join(wrong, packing.List(in, path.Join(Geometry, m.ID+ending), l.drawings[m.ID], ErrData))
 		}
 	}
 	if wrong != nil {
@@ -125,17 +124,6 @@ func Read(in fs.FS) (All, error) {
 		Collection: collection.New(l.families, l.kinds, l.objects), Mechanisms: mechanisms.New(l.mechanisms, l.drawings), Moments: moments.New(l.moments),
 		Makers: makers.New(l.makers), Inks: matter.NewInks(l.inks), Surfaces: matter.NewSurfaces(l.surfaces), Science: science.New(l.principles, l.values), Outlines: lands,
 	}, nil
-}
-
-func read(in fs.FS, name string, into any) error {
-	raw, err := fs.ReadFile(in, name)
-	if err != nil {
-		return fmt.Errorf("%w: %v", ErrData, err)
-	}
-	if err := json.Unmarshal(raw, into); err != nil {
-		return fmt.Errorf("%w: %s: %v", ErrData, name, err)
-	}
-	return nil
 }
 
 // Before a photograph's key comes what it is of; an object's is its ID alone.

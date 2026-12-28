@@ -3,7 +3,6 @@
 package testkit
 
 import (
-	"image"
 	"sync"
 	"time"
 
@@ -72,15 +71,4 @@ func NewOwn() *Own { return &Own{Day: Today} }
 // Kept is it as the desk is given it.
 func (o *Own) Kept() application.Own {
 	return application.Own{Things: &o.Things, Sessions: &o.Sessions, Samples: &o.Samples, Today: func() dates.Date { return o.Day }, Trace: &o.Trace, Marker: &o.Marker}
-}
-
-// Picture stands for a photograph: a plain grey one, so that a photograph changed or added
-// changes no golden image.
-func Picture(string, bool) (image.Image, error) {
-	const wide, tall, grey = 400, 300, 0xc0
-	img := image.NewGray(image.Rect(0, 0, wide, tall))
-	for i := range img.Pix {
-		img.Pix[i] = grey
-	}
-	return img, nil
 }

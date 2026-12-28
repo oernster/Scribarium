@@ -7,6 +7,7 @@ import (
 
 	worded "remarkablepro-common/application/atlas"
 	"remarkablepro-common/domain/surface"
+	"remarkablepro-common/testkit/atlaskit"
 	"remarkablepro-common/ui/atlas"
 
 	"scribarium/internal/application"
@@ -76,4 +77,15 @@ func TestAMomentLeadsOn(t *testing.T) {
 	r.Sees("moment: " + last.Label)
 	r.Does(paint.FollowMoment, stylus)
 	r.Sees("kind reed-stylus")
+}
+
+// FR-041: the list stays at the dates it was turned to when its lines change.
+func TestTheDatesStayWhenTheLinesChange(t *testing.T) {
+	t.Parallel()
+	const europe = 0
+	r := opened(t, application.Timeline)
+	r.DatesStay(paint.OpenMoment,
+		atlaskit.Retimed{Act: paint.LayOut, At: paint.ByEvent, All: true, Say: "by event true"}, atlaskit.Retimed{Act: paint.LayOut, At: paint.ByPlace, All: true, Say: "by event false"},
+		atlaskit.Retimed{Act: paint.ChooseLine, At: europe, Say: "timeline: "}, atlaskit.Retimed{Act: paint.ChooseLine, At: europe, All: true, Say: "timeline: "},
+	)
 }

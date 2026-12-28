@@ -43,7 +43,7 @@ func newRig(t *testing.T) *rig {
 // start runs the app until the test ends.
 func (r *rig) start() {
 	painter := func(g layout.Geometry) Painter {
-		p := paint.New(g, r.Fonts, screens.About{}).Showing(atlas.Pictures{Read: testkit.Picture, Log: r.Log})
+		p := paint.New(g, r.Fonts, screens.About{}).Showing(atlas.Pictures{Read: commonkit.Picture, Log: r.Log})
 		return drawn{p, atlaskit.Says(p.Painter, r.Places)}
 	}
 	r.Runs(New(Deps{

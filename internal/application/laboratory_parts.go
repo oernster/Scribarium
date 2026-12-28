@@ -105,23 +105,6 @@ func (s Scale) bare() Scale {
 	return s
 }
 
-// reaching is the end of a scale of so many round steps that a value stands on; 1 where there is
-// nothing to reach.
-func reaching(most float64, steps int) float64 {
-	const ten, slack = 10, 1e-9
-	n := float64(steps)
-	if most <= 0 {
-		return 1
-	}
-	power := math.Pow(ten, math.Floor(math.Log10(most/n)))
-	for _, by := range []float64{1, 2, 2.5, 5} {
-		if by*power*n >= most*(1-slack) {
-			return by * power * n
-		}
-	}
-	return ten * power * n
-}
-
 // curved are the stretches of a curve between two values across, with where it is in doubt apart
 // from the rest. The points lie nearer to each other at the low end, where the curves are steep.
 func curved(from, to float64, doubt Doubt, up func(float64) float64) (out []Stretch) {

@@ -111,7 +111,7 @@ func (a *pages) Tap(l surface.Layout, s atlas.Spot, at image.Point) {
 	case paint.MechanismsActs:
 		a.mechanismsTap(p, s, at)
 	case paint.TimelineActs:
-		a.timelineTap(s)
+		a.timelineTap(p, s)
 	case paint.MakersActs:
 		a.makersTap(p, s, at)
 	case paint.InksActs:

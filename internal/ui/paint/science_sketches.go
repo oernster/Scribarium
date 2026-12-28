@@ -5,6 +5,7 @@ import (
 	"image/color"
 	"math"
 
+	"remarkablepro-common/ui/atlas"
 	"remarkablepro-common/ui/canvas"
 	"remarkablepro-common/ui/screens"
 
@@ -85,7 +86,7 @@ func sketchBox(x, y, wide, tall float64) points {
 func sketchSkin(x, y, r, angle float64) points {
 	const right = 90
 	big := r / math.Cos(angle*math.Pi/180)
-	return round(x, y-big, big, right+(right-angle), angle)
+	return atlas.Arc(x, y-big, big, right+(right-angle), angle)
 }
 
 // sketchRim is how far the edge of that skin is over its middle.
@@ -112,7 +113,7 @@ func (t glassTube) draw(c canvas.Canvas) {
 func sketchDrop(x, y, half, angle float64) points {
 	const up = 270
 	big := half / math.Sin(angle*math.Pi/180)
-	return round(x, y+big*math.Cos(angle*math.Pi/180), big, up-angle, up+angle)
+	return atlas.Arc(x, y+big*math.Cos(angle*math.Pi/180), big, up-angle, up+angle)
 }
 
 // sketchNib draws one from above, its point down and its tines so far apart.

@@ -55,7 +55,7 @@ func (s *sheet) channelTold(of application.FlowPage, r image.Rectangle) {
 	}
 	mid, inner := float64(r.Min.Y+r.Max.Y)/2, float64(r.Dy())/2-channelWall(r)
 	if of.Way != 0 {
-		pointed(s.Canvas, [2]float64{across(from), mid}, [2]float64{across(to), mid}, width, head, theme.Press)
+		atlas.Pointed(s.Canvas, [2]float64{across(from), mid}, [2]float64{across(to), mid}, width, head, theme.Press)
 	}
 	if of.Way < 0 {
 		s.Haloed(of.Pressure, image.Pt(r.Max.X-aside, int(mid)-up), px, canvas.SansBold, canvas.End)

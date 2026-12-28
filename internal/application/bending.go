@@ -86,7 +86,7 @@ func bendingChart(set laboratory.BendingSet) Chart {
 		doubt.To = 0
 	}
 	chart := Chart{
-		Title: "Movement in " + in.name + ", by thickness in mm", Across: scaled(0, most, across), Up: scaled(0, reaching(up(ThickKnob.in(dial.Least)), steps), steps).bare(),
+		Title: "Movement in " + in.name + ", by thickness in mm", Across: scaled(0, most, across), Up: scaled(0, atlas.Reaching(up(ThickKnob.in(dial.Least)), steps), steps).bare(),
 		Doubt: doubt, Curve: curved(ThickKnob.in(dial.Least), most, doubt, up), Points: []ChartPoint{{At: [2]float64{thick, up(thick)}, Says: movement(far(thick))}},
 	}
 	if double := twice * thick; twice*set.Thick <= dial.Most {

@@ -352,7 +352,8 @@ Acceptance: "about 1500 BC" stays as it is.
 **FR-041 Parts of the world side by side** (Must)
 Scribarium shall draw above the list one line of time for each part of the world with a mark for
 each moment, so that what happened at once in two places stands one above the other. The scale of
-the line is written on it.
+the line is written on it. The dates showing stay when the
+lines change. Marks with no room beside one another shall be drawn as one with their number.
 Acceptance: a tap on a line chooses that part of the world.
 
 **FR-042 One moment** (Must)
@@ -730,7 +731,7 @@ Settled: Q-1, the counts above; Q-2, writing in another language may stay on an 
 | FR-034 | `application`: `TestWhatADrawingIs`; `tests/fit`: `TestEveryMechanismFits` |
 | FR-035 | `application`: `TestTheTabletsPens`; `ui/paint`: `TestNoNameSpeaksOfTheTablet`; `tests/fit`: `TestEveryMechanismFits` |
 | FR-040 | `application`: `TestTheArrowsOfAMoment`, `TestTheMomentsInTheirOrder`; `infrastructure/packed`: `TestTheMoments`, `TestWhatIsBuiltIn`; `ui/app`: `TestTheTimelineOpens`; `tests/fit`: `TestTheTimelineFits` |
-| FR-041 | `application`: `TestALineOfTimeChosen`; `ui/app`: `TestTheTimelineOpens`; `tests/fit`: `TestTheTimelineFits` |
+| FR-041 | `application`: `TestALineOfTimeChosen`; `ui/app`: `TestTheDatesStayWhenTheLinesChange`, `TestTheTimelineOpens`; `tests/fit`: `TestTheTimelineFits` |
 | FR-042 | `application`: `TestOneMoment`, `TestTheWaysFromOneToAnother`; `domain/moments`: `TestTheLine`; `infrastructure/packed`: `TestWhateverHasAPageIsToldOf`; `ui/app`: `TestAMomentLeadsOn`; `tests/fit`: `TestEveryMomentFits` |
 | FR-043 | `application`: `TestTwoSourcesGiveTwoDates`; `infrastructure/packed`: `TestTheMoments`; `ui/app`: `TestAMomentLeadsOn`; `tests/fit`: `TestEveryMomentFits` |
 | FR-044 | `application`: `TestAPatentHasTwoDays`; `infrastructure/packed`: `TestTheMakers`, `TestTheMoments`; `tests/fit`: `TestEveryMomentFits` |

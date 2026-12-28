@@ -3,6 +3,8 @@ package application
 import (
 	"slices"
 
+	"remarkablepro-common/application/atlas"
+
 	"scribarium/internal/domain/laboratory"
 )
 
@@ -91,7 +93,7 @@ func colourChart(dye laboratory.Dye, half float64) Chart {
 	}
 	share := func(cm float64) float64 { return at(cm).Through() * hundred }
 	depth := float64(dye.Depth)
-	most := reaching(times*depth, across)
+	most := atlas.Reaching(times*depth, across)
 	chart := Chart{
 		Title: "Light that gets through, against depth in cm", Short: "Light through, against depth in cm", Across: scaled(0, most, across), Up: scaled(0, hundred, up),
 		Curve:  curved(0, most, Doubt{}, share),

@@ -163,7 +163,7 @@ func TestABookmarkOfNothing(t *testing.T) {
 		{Subject: Collection, Collection: CollectionAt{View: far}}, {Subject: Collection, Collection: CollectionAt{View: OneFamily, Family: "none"}},
 		{Subject: Collection, Collection: CollectionAt{View: OneKind, Kind: "none"}}, {Subject: Collection, Collection: CollectionAt{View: OneObject, Object: "none"}},
 		{Subject: Mechanisms, Mechanisms: MechanismsAt{View: -1}}, {Subject: Mechanisms, Mechanisms: MechanismsAt{View: OneMechanism, Mechanism: "none"}},
-		{Subject: Timeline, Timeline: TimelineAt{View: far}}, {Subject: Timeline, Timeline: TimelineAt{View: OneMoment, Moment: "none"}},
+		{Subject: Timeline, Timeline: TimelineAt{View: far}}, {Subject: Timeline, Timeline: TimelineAt{View: OneMoment, TimesAt: atlas.TimesAt{Moment: "none"}}},
 		{Subject: Makers, Makers: MakersAt{View: far}}, {Subject: Makers, Makers: MakersAt{View: OneMaker, Maker: "none"}},
 		{Subject: Inks, Inks: InksAt{View: far}}, {Subject: Inks, Inks: InksAt{View: OneInk, Ink: "none"}},
 		{Subject: Surfaces, Surfaces: SurfacesAt{View: far}}, {Subject: Surfaces, Surfaces: SurfacesAt{View: OneSurface, Surface: "none"}},

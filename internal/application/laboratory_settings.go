@@ -48,68 +48,43 @@ const (
 	Knobs // how many there are
 )
 
-// rung is how far a tap goes until a setting is as large as To.
-type rung struct{ to, by int }
-
-// ladder is how far a tap goes, finer for the small, so that either limit is a few taps away.
-type ladder []rung
-
-// after is the setting one tap on from v, down where way is below 0: always a whole number of
-// steps from 0, whatever v was.
-func (l ladder) after(v, way int) int {
-	if v < 0 || v == 0 && way < 0 {
-		return -l.after(-v, -way)
-	}
-	by := l[len(l)-1].by
-	for _, r := range l {
-		if v < r.to || v == r.to && way < 0 {
-			by = r.by
-			break
-		}
-	}
-	if way < 0 {
-		return (v - 1) / by * by
-	}
-	return (v/by + 1) * by
-}
-
 // knobs are what each is called, the unit it shows, its dial, how many of the dial's steps make one
 // of that unit and how far a tap goes.
 var knobs = [Knobs]struct {
 	label, unit string
 	dial        laboratory.Dial
 	per         float64
-	ladder      ladder
+	ladder      atlas.Ladder
 }{
-	TubeKnob:    {"Tube radius", "µm", laboratory.TubeMicrometres, 1, ladder{{50, 5}, {200, 10}, {500, 50}, {1000, 100}}},
-	TensionKnob: {"Surface tension", "mN/m", laboratory.TensionHundreds, 100, ladder{{7600, 200}}},
-	AngleKnob:   {"Contact angle", "°", laboratory.AngleDegrees, 1, ladder{{180, 5}}},
-	DensityKnob: {"Density", "kg/m³", laboratory.HeavierTenths, 10, ladder{{13000, 500}}},
-	GravityKnob: {"Gravity", "m/s²", laboratory.GravityMillions, 1e5, ladder{{2479000, 100000}}},
+	TubeKnob:    {"Tube radius", "µm", laboratory.TubeMicrometres, 1, atlas.Ladder{{50, 5}, {200, 10}, {500, 50}, {1000, 100}}},
+	TensionKnob: {"Surface tension", "mN/m", laboratory.TensionHundreds, 100, atlas.Ladder{{7600, 200}}},
+	AngleKnob:   {"Contact angle", "°", laboratory.AngleDegrees, 1, atlas.Ladder{{180, 5}}},
+	DensityKnob: {"Density", "kg/m³", laboratory.HeavierTenths, 10, atlas.Ladder{{13000, 500}}},
+	GravityKnob: {"Gravity", "m/s²", laboratory.GravityMillions, 1e5, atlas.Ladder{{2479000, 100000}}},
 
-	ChannelKnob:   {"Channel radius", "µm", laboratory.ChannelMicrometres, 1, ladder{{50, 5}, {200, 10}}},
-	LengthKnob:    {"Length", "mm", laboratory.ChannelMillimetres, 1, ladder{{10, 1}, {50, 5}, {100, 10}}},
-	PressureKnob:  {"Pressure", "Pa", laboratory.PressurePascals, 1, ladder{{1000, 100}, {5000, 500}}},
-	ViscosityKnob: {"Viscosity", "mPa·s", laboratory.ViscosityTenths, 10, ladder{{20, 1}, {100, 10}, {1000, 100}, {10000, 1000}}},
+	ChannelKnob:   {"Channel radius", "µm", laboratory.ChannelMicrometres, 1, atlas.Ladder{{50, 5}, {200, 10}}},
+	LengthKnob:    {"Length", "mm", laboratory.ChannelMillimetres, 1, atlas.Ladder{{10, 1}, {50, 5}, {100, 10}}},
+	PressureKnob:  {"Pressure", "Pa", laboratory.PressurePascals, 1, atlas.Ladder{{1000, 100}, {5000, 500}}},
+	ViscosityKnob: {"Viscosity", "mPa·s", laboratory.ViscosityTenths, 10, atlas.Ladder{{20, 1}, {100, 10}, {1000, 100}, {10000, 1000}}},
 
-	StripKnob:     {"Free length", "mm", laboratory.StripMillimetres, 1, ladder{{15, 1}}},
-	WideKnob:      {"Width", "mm", laboratory.WideTenths, 10, ladder{{10, 1}, {40, 5}}},
-	ThickKnob:     {"Thickness", "mm", laboratory.ThickHundredths, 100, ladder{{30, 2}, {60, 5}}},
-	StiffnessKnob: {"Stiffness", "GPa", laboratory.StiffnessGigapascals, 1, ladder{{250, 10}}},
-	ForceKnob:     {"Force on the end", "N", laboratory.ForceHundredths, 100, ladder{{10, 1}, {100, 5}}},
+	StripKnob:     {"Free length", "mm", laboratory.StripMillimetres, 1, atlas.Ladder{{15, 1}}},
+	WideKnob:      {"Width", "mm", laboratory.WideTenths, 10, atlas.Ladder{{10, 1}, {40, 5}}},
+	ThickKnob:     {"Thickness", "mm", laboratory.ThickHundredths, 100, atlas.Ladder{{30, 2}, {60, 5}}},
+	StiffnessKnob: {"Stiffness", "GPa", laboratory.StiffnessGigapascals, 1, atlas.Ladder{{250, 10}}},
+	ForceKnob:     {"Force on the end", "N", laboratory.ForceHundredths, 100, atlas.Ladder{{10, 1}, {100, 5}}},
 
-	PoreKnob:        {"Pore radius", "µm", laboratory.PoreTenths, 10, ladder{{10, 1}, {50, 5}, {200, 10}}},
-	SoakTensionKnob: {"Surface tension", "mN/m", laboratory.TensionHundreds, 100, ladder{{7600, 200}}},
-	SoakAngleKnob:   {"Contact angle", "°", laboratory.SoakDegrees, 1, ladder{{120, 5}}},
-	SoakThickKnob:   {"Viscosity", "mPa·s", laboratory.SoakThickTenths, 10, ladder{{20, 1}, {100, 10}, {1000, 100}}},
+	PoreKnob:        {"Pore radius", "µm", laboratory.PoreTenths, 10, atlas.Ladder{{10, 1}, {50, 5}, {200, 10}}},
+	SoakTensionKnob: {"Surface tension", "mN/m", laboratory.TensionHundreds, 100, atlas.Ladder{{7600, 200}}},
+	SoakAngleKnob:   {"Contact angle", "°", laboratory.SoakDegrees, 1, atlas.Ladder{{120, 5}}},
+	SoakThickKnob:   {"Viscosity", "mPa·s", laboratory.SoakThickTenths, 10, atlas.Ladder{{20, 1}, {100, 10}, {1000, 100}}},
 
-	PushKnob:     {"Force", "N", laboratory.PushTenths, 10, ladder{{10, 1}, {50, 5}}},
-	PointKnob:    {"Width of the point", "mm", laboratory.PointHundredths, 100, ladder{{50, 5}, {200, 10}}},
-	FrictionKnob: {"Friction number", "", laboratory.FrictionHundreds, 100, ladder{{50, 5}, {150, 10}}},
+	PushKnob:     {"Force", "N", laboratory.PushTenths, 10, atlas.Ladder{{10, 1}, {50, 5}}},
+	PointKnob:    {"Width of the point", "mm", laboratory.PointHundredths, 100, atlas.Ladder{{50, 5}, {200, 10}}},
+	FrictionKnob: {"Friction number", "", laboratory.FrictionHundreds, 100, atlas.Ladder{{50, 5}, {150, 10}}},
 
-	StrengthKnob:   {"Strength of the dye", "L/(mol cm)", laboratory.StrengthLitres, 1, ladder{{10000, 1000}, {100000, 10000}}},
-	ThickOfDyeKnob: {"Concentration", "mol/L", laboratory.ThickMicromoles, 1e6, ladder{{10, 1}, {100, 10}, {1000, 100}, {10000, 1000}}},
-	DepthKnob:      {"Depth", "cm", laboratory.DepthTenThousandths, 1e4, ladder{{10, 1}, {100, 10}, {1000, 100}, {10000, 1000}, {100000, 10000}}},
+	StrengthKnob:   {"Strength of the dye", "L/(mol cm)", laboratory.StrengthLitres, 1, atlas.Ladder{{10000, 1000}, {100000, 10000}}},
+	ThickOfDyeKnob: {"Concentration", "mol/L", laboratory.ThickMicromoles, 1e6, atlas.Ladder{{10, 1}, {100, 10}, {1000, 100}, {10000, 1000}}},
+	DepthKnob:      {"Depth", "cm", laboratory.DepthTenThousandths, 1e4, atlas.Ladder{{10, 1}, {100, 10}, {1000, 100}, {10000, 1000}, {100000, 10000}}},
 }
 
 // knob is where a setting is kept.
@@ -128,7 +103,7 @@ func (at *LaboratoryAt) knob(k Knob) *int {
 // would go past the value of the first start stops on it, so that it can be reached again.
 func (d *Desk) Change(k Knob, way int) {
 	v, of := d.page.Laboratory.knob(k), knobs[k]
-	to := of.dial.To(of.ladder.after(*v, way))
+	to := of.dial.To(of.ladder.After(*v, way))
 	if first := of.dial.First; (first-*v)*way > 0 && (to-first)*way > 0 {
 		to = first
 	}

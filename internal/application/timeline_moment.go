@@ -1,7 +1,6 @@
 package application
 
 import (
-	"cmp"
 	"fmt"
 	"slices"
 	"strconv"
@@ -145,15 +144,11 @@ const (
 
 // momentsNear are the other moments, the nearest in the order first.
 func (d *Desk) momentsNear(m *moments.Moment) (rows []atlas.Happened) {
-	at, all := d.Moments.Place(m.ID), d.Moments.All()
+	all := d.Moments.All()
 	for i := range all {
-		if i != at {
-			rows = append(rows, d.happened(&all[i]))
-		}
+		rows = append(rows, d.momentRow(&all[i]))
 	}
-	far := func(r atlas.Happened) int { return max(r.At-at, at-r.At) }
-	slices.SortStableFunc(rows, func(a, b atlas.Happened) int { return cmp.Compare(far(a), far(b)) })
-	return rows
+	return atlas.Nearest(rows, d.Moments.Place(m.ID))
 }
 
 // momentCredit names whose the words, the days and the picture are.

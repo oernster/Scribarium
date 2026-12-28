@@ -64,7 +64,7 @@ func (s *sheet) cardDrawn(v application.LaboratoryView, r image.Rectangle) {
 		s.channel(share(r, 0, in, hundred, hundred-in), lines, 1)
 	case application.StripBending:
 		end := s.strip([2]float64{float64(r.Min.X + held), float64(r.Min.Y + r.Dy()*rest/hundred)}, float64(r.Dx()-room), thick, float64(r.Dy()*bent/hundred))
-		pointed(s.Canvas, [2]float64{end[0] - aside, float64(r.Min.Y - over)}, [2]float64{end[0] - aside, end[1] - under}, width, head, theme.Press)
+		atlas.Pointed(s.Canvas, [2]float64{end[0] - aside, float64(r.Min.Y - over)}, [2]float64{end[0] - aside, end[1] - under}, width, head, theme.Press)
 	case application.InkSoaking:
 		high := min(poreMost, r.Dy()*poreHigh/hundred)
 		y := (r.Min.Y + r.Max.Y - high) / 2
@@ -151,6 +151,6 @@ func (s *sheet) labTube(t labTube) {
 // lengthOf draws a line with a head at both ends.
 func (s *sheet) lengthOf(a, b [2]float64, width, head float64, col color.Color) {
 	mid := [2]float64{(a[0] + b[0]) / 2, (a[1] + b[1]) / 2}
-	pointed(s.Canvas, mid, a, width, head, col)
-	pointed(s.Canvas, mid, b, width, head, col)
+	atlas.Pointed(s.Canvas, mid, a, width, head, col)
+	atlas.Pointed(s.Canvas, mid, b, width, head, col)
 }

@@ -5,43 +5,20 @@ import (
 
 	worded "remarkablepro-common/application/atlas"
 	"remarkablepro-common/ui/atlas"
-	"remarkablepro-common/ui/canvas"
 
 	"scribarium/internal/application"
 )
 
-const clearAll = "Clear all"
-
 // Objects draws a page of the objects by date, the one with the object last looked at where page
 // is less than nought (FR-023, FR-025).
 func (p *Painter) Objects(h worded.Head, of application.ObjectsPage, page int) atlas.Drawn {
-	const (
-		noneLines       = 8
-		saidPx, step    = atlas.AxisPx, 42
-		saidLines, over = 3, 14
-	)
 	s := p.head(h)
-	if of.None != "" {
-		at := s.g.Collection.None
-		s.Para(of.None, image.Pt(at.X, at.TitleY), at.Room, noneLines, atlas.ReadPx, atlas.TitlePx)
-		s.Pressed(s.g.Along(2), atlas.Button{Label: "Change the choices", Act: ToChoose}, atlas.Button{Label: clearAll, Act: ClearChoices})
-		return s.Finish(h)
-	}
-	foot := 0
-	if of.Said != "" {
-		x, room := s.g.Across()
-		foot = over + step*len(s.Broken(of.Said, room, saidPx, canvas.Sans))
-		s.Para(of.Said, image.Pt(x, s.g.End()-foot+over+saidPx), room, saidLines, saidPx, step)
-	}
-	at := s.g.ObjectCards(foot)
-	turn := atlas.PlaceIn(len(of.Of), len(at), page, of.First)
-	var photos []atlas.Shown
-	for i, c := range of.Of[turn.From:turn.To] {
-		photos = append(photos, atlas.Shown{Key: c.ID, Held: true, Box: s.Exhibit(at[i], c.Exhibit)})
-		s.Spot(at[i], CollectionObject, c.At)
-	}
-	s.Photographs(p.photographs, true, false, photos...)
-	s.Turning(turn, atlas.Button{Label: chooseLabel, Act: ToChoose})
+	list := atlas.Collected{Many: len(of.Of), First: of.First, Said: of.Said, None: of.None}
+	p.Collected(s.Sheet, list, page, atlas.CollectedActs{Choose: ToChoose, Clear: ClearChoices}, p.photographs, func(r image.Rectangle, i int) atlas.Shown {
+		c := of.Of[i]
+		s.Spot(r, CollectionObject, c.At)
+		return atlas.Shown{Key: c.ID, Held: true, Box: s.Exhibit(r, c.Exhibit)}
+	})
 	return s.Finish(h)
 }
 
@@ -76,7 +53,7 @@ func (p *Painter) ChooseObjects(h worded.Head, of application.ChoosePage, page i
 	}
 	s.Para(words, image.Pt(at.Words.X, at.Words.TitleY), at.Words.Room, linesM, wordsPx, step)
 	strip := s.g.Along(2)
-	s.Pressed(strip, atlas.Button{Label: clearAll, Act: ClearChoices}, atlas.Button{Label: of.Show, Act: CollectionList, At: int(application.TheChosen), On: true})
+	s.Pressed(strip, atlas.Button{Label: atlas.ClearAll, Act: ClearChoices}, atlas.Button{Label: of.Show, Act: CollectionList, At: int(application.TheChosen), On: true})
 	return s.toList(h)
 }
 
