@@ -195,8 +195,8 @@ the Collection and the settings of each experiment stay as they were left.
 Acceptance: set the tube to 50 micrometres, go to the front page, open the tube: it is still 50.
 
 **FR-010 Corner menu** (Must, phase 1)
-Scribarium shall offer in the shared corner menu: About these figures, About, Licence, Close
-Scribarium and Back.
+Scribarium shall offer in the shared corner menu, which opens over the page showing: Back, About these figures, About,
+Licence and Close Scribarium.
 Acceptance: Close returns to the tablet's interface.
 
 **FR-011 Words shown** (Must, phase 1)
