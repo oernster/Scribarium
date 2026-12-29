@@ -62,9 +62,9 @@ wonders how a pen fills, why ink climbs a slit or who first put a ball in a poin
 - **Bookmarks** keep a page to come back to.
 - **Turns with the tablet** between a landscape and a portrait layout.
 
-Every page says what stands behind it: Sources, Measured, Worked out or Schematic. What no source
-gives is written "not known". The objects are what open collections hold, so they do not stand for
-the whole world. The laboratory is of ideal tubes and strips: it does not tell how a real pen
+Every page says what stands behind it: Sources, Measured, Worked out or Schematic; My desk says
+Yours. What no source gives is written "not known". The objects are what open collections hold, so
+they do not stand for the whole world. The laboratory is of ideal tubes and strips: it does not tell how a real pen
 writes. The ink on the screen is not the colour of the ink it tells of. A sample on My desk is drawn
 on the tablet: it does not show what your ink looks like on paper. A trace gives pressure as the
 marker's own count, never as a force. The map counts this collection, not all that a country made. The makers to
@@ -103,7 +103,7 @@ On Windows, [InkFoundry](https://ernster.dev/InkFoundry/) does it:
 
 Prepare the tablet once with the
 [setup guide](https://github.com/oernster/reMarkablePro-common/blob/main/SETUP.md).
-Then, with Go 1.26 installed:
+Then, with Go 1.26 installed and the computer online:
 
 ```powershell
 git clone https://github.com/oernster/Scribarium.git
@@ -136,6 +136,7 @@ After a reMarkable software update, AppLoad has to be
 
 - [REQUIREMENTS.md](REQUIREMENTS.md): what it does and the test behind each rule
 - [ARCHITECTURE.md](ARCHITECTURE.md): the layers and the decisions
+- [DECISIONS-TRADEOFFS.md](DECISIONS-TRADEOFFS.md): what was chosen, what it costs and why
 - [TESTING.md](TESTING.md): the gate and what each suite proves
 - [DEVELOPMENT.md](DEVELOPMENT.md): working on it from source
 

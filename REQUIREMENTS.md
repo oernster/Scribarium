@@ -155,7 +155,7 @@ Acceptance: 1.0.0 shows eight tiles; 1.1.0 shows nine, My desk among them.
 
 **FR-002 Label of a page** (Must, phase 1)
 Scribarium shall show on every subject's page the word Sources, Measured, Worked out or Schematic
-for what is showing.
+for what is showing; My desk says Yours and the trace of a pen Measured here.
 Acceptance: inspection of the golden images of every subject in both layouts.
 
 **FR-003 Credit** (Must, phase 1)
@@ -681,7 +681,7 @@ Acceptance: a test finds "closed" in no label of a maker.
 | NFR-COLOUR-002 | Text on a colour is black or white, whichever has the higher WCAG 2 contrast | A test over the theme |
 | NFR-COLOUR-003 | The screen is opened in AppLoad's content refresh mode, without which the panel shows green as grey | The shared `qtfb` test |
 | NFR-COLOUR-004 | Nothing is told by colour alone: parts carry numbers, lines differ in their dashes | Greyscale review of the golden images |
-| NFR-LEGIBLE-001 | Sentences, buttons and figures are at least 34 px, labels, notes and credits at least 30 px | A test over the size table |
+| NFR-LEGIBLE-001 | Sentences, buttons and figures are at least 34 px, labels, notes and credits at least 30 px | Inspection of the golden images |
 | NFR-NET-001 | Nothing is fetched except an article the reader asks for | A test counting requests |
 | NFR-AWAKE-001 | The tablet is kept awake only while an article is being fetched, for at most 30 seconds after it ends | The shared `awake` tests |
 | NFR-DATA-001 | Losing power during a save leaves the file as it was before or after it, never part of each | The shared atomic write's test |
@@ -726,7 +726,7 @@ The app's own code is GPL-3.0. Each source keeps its own terms, which NOTICE.md 
 | Wikimedia Commons | Public domain, CC0, CC BY or CC BY-SA, picture by picture | Photographs, each with its maker, its licence and links to both |
 | Wikipedia | CC BY-SA 4.0 | Sentences, formulas and articles, each from a recorded revision |
 | National Bureau of Standards | Free to reprint with the credit "Republished courtesy of the National Institute of Standards and Technology" | Sentences and the ageing of paper |
-| Expired patents of the United States | Out of force and out of copyright | Sentences on seven mechanisms |
+| Expired patents of the United States | Out of force and out of copyright | Sentences on five mechanisms; the drawings of nine follow them |
 | Preprint 10.21203/rs.3.rs-10448967 | CC BY 4.0 | The hardness of pencil leads |
 | Wikidata | CC0 1.0 | Facts of the makers to look up, each from a recorded revision |
 | Natural Earth | Public domain | Phase 3's map |

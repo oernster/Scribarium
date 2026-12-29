@@ -73,6 +73,9 @@ Close Scribarium first, from its own menu: a running binary cannot be replaced.
 .\deploy.ps1 -Tablet <tablet address>
 ```
 
+The computer must be online, even with the tablet on its cable: `deploy.ps1` reads the list of published
+versions first and refuses a build later than the published one.
+
 It copies the three files to `/home/root/xovi/exthome/appload/scribarium/` and
 never touches what the app keeps. To be sure the tablet runs what you built,
 compare the two hashes:
@@ -98,6 +101,7 @@ which hands it over through the `QTFB_KEY` variable. On the tablet it keeps:
 | The notes, one file for each thing written about | `/home/root/.config/scribarium/notes/` |
 | The reader's pens, inks and papers | `/home/root/.config/scribarium/desk.json` |
 | The writing sessions | `/home/root/.config/scribarium/sessions.json`; the samples in `sessions/` beside it |
+| The trace of a pen that was kept | `/home/root/.config/scribarium/trace.json` |
 
 ```powershell
 ssh root@<tablet address> "tail -n 40 /home/root/.cache/scribarium/scribarium.log"
@@ -172,13 +176,19 @@ the name the app gives when it fetches; the build writes it into the manifest.
 
 ## Cutting a release
 
-1. Bump `VERSION`.
-2. Write the release notes in `NOTES.md` (kept out of git).
-3. `.\build.ps1` and read the exit code.
-4. Deploy and check the change on the tablet.
+1. `.\build.ps1` while `VERSION` still holds the published version; read the exit code.
+2. Deploy and check the change on the tablet. `deploy.ps1` refuses a version later than the
+   published one, so a tablet is never ahead of what is released.
+3. Bump `VERSION`. Write the release notes in `NOTES.md` (kept out of git) and add the release
+   to the top of `docs/whats-new.html`, with no date.
+4. `.\build.ps1` again and read the exit code.
 5. Commit, tag and push.
+6. Release the tag on GitHub with the app's install package, which InkFoundry's `cmd/package`
+   makes from the build.
 
-There is no packaged download: a release is the tagged source, built as above.
+InkFoundry offers the version once it is on
+[the published list](https://paperdev.ink/inkfoundry/catalogue.json), which picks up a release by
+itself.
 
 ## Standing rules
 

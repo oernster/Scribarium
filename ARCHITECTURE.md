@@ -1,7 +1,8 @@
 # Architecture
 
 The requirements live in [REQUIREMENTS.md](REQUIREMENTS.md). The approved screens
-are the golden images in `cmd/screenshot/testdata`, one for each layout.
+are the golden images in `cmd/screenshot/testdata`, one for each layout. What was chosen and what it
+costs is told in plain words in [DECISIONS-TRADEOFFS.md](DECISIONS-TRADEOFFS.md).
 
 ## 1. Invariants
 
@@ -75,8 +76,9 @@ Scribarium does not hold.
 
 ### 3.2 A subject
 
-Each of the eight has files of its own name in every layer: `collection`, `mechanisms`,
-`timeline`, `makers`, `inks`, `surfaces`, `science` and `laboratory`. What joins them is
+Each of the eight has files of its own name in `application`, `ui/layout` and `ui/paint`: `collection`,
+`mechanisms`, `timeline`, `makers`, `inks`, `surfaces`, `science` and `laboratory`. In the domain the
+timeline is `moments`; the inks and the surfaces are both in `matter`. What joins them is
 `application/desk.go`, `application/page.go`, `application/see.go` (the ways from one subject into
 another), `layout/layout.go`, `paint/acts.go`, `paint/front.go` and `app/app.go`.
 
@@ -90,12 +92,13 @@ which the shared `infrastructure/marker` reads. The box it is written in is one 
 `ui/writing` that measures; it is read on that page alone. The strokes are dropped as the page is left
 unless the reader keeps them.
 
-Where the objects were made (`collection_where.go` in each layer) is the shared page of that kind; the
-app gives it the objects, the part of the world its near map shows and the words.
+Where the objects were made (`collection_where.go` in `application` and `paint`) is the shared page of
+that kind; the app gives it the objects, the part of the world its near map shows and the words.
 
 The makers are in two lists: `makers.json` has the 40 with a full page, in the order they lived;
 `makers-more.json` those who are only looked up. `makers.Lookup` holds both, filed by craft, country and
-name (`lookup.go` in each layer). A maker of the first list opens the same page from either.
+name (`lookup.go` in `domain/makers`, `application`, `layout` and `paint`). A maker of the first
+list opens the same page from either.
 
 ### 3.3 A mechanism in stages
 
