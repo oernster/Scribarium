@@ -110,7 +110,7 @@ func TestWhereAPrincipleLeads(t *testing.T) {
 	same(t, "no sentence to begin with", len(d.ThePrinciple().Told), 0)
 }
 
-// FR-012: the arrows go round the principles; from the leads they go to those beside the hardness
+// the arrows go round the principles; from the leads they go to those beside the hardness
 // of pencils.
 func TestBesideAPrinciple(t *testing.T) {
 	t.Parallel()
@@ -126,7 +126,7 @@ func TestBesideAPrinciple(t *testing.T) {
 	same(t, "before the leads", d.Page().Science.Principle, "pencil-mark")
 }
 
-// FR-013, FR-015: a principle is found by its name and by its article's, the leads by a grade, an
+// FR-014, FR-015: a principle is found by its name and by its article's, the leads by a grade, an
 // experiment by its names.
 func TestFindingTheScience(t *testing.T) {
 	t.Parallel()

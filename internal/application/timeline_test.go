@@ -196,7 +196,7 @@ func TestAPatentHasTwoDays(t *testing.T) {
 	}
 }
 
-// FR-004, FR-006, FR-013: a moment is a thing to write notes on under its ID; every one is found;
+// FR-004, FR-014, FR-016: a moment is a thing to write notes on under its ID; every one is found;
 // what stands behind the page is said.
 func TestWhatTheTimelineTells(t *testing.T) {
 	t.Parallel()

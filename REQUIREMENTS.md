@@ -775,21 +775,21 @@ Settled: Q-1, the counts above; Q-2, writing in another language may stay on an 
 | Requirement | The test that fails when it breaks |
 |---|---|
 | FR-001 | `cmd/screenshot`: `TestTheScreensMatchTheirGoldens`; `application`: `TestTheMechanismsTile`, `TestTheSubjects`, `TestWhatTheTilesShow`; `ui/app`: `TestCollectionOpens`, `TestLaboratoryOpens`, `TestMakersOpens`, `TestMechanismsOpens`, `TestScienceOpens`, `TestTheInksOpen`, `TestTheSurfacesOpen`, `TestTheTimelineOpens`; `ui/layout`: `TestTheFrontPageIsThatOfTheDrawing`; `tests/fit`: `TestTheFrontPageFits` |
-| FR-002 | `cmd/screenshot`: `TestTheScreensMatchTheirGoldens`; `application`: `TestACreditNamesThePatents`, `TestEachSubjectsPage` |
-| FR-003 | `cmd/screenshot`: `TestTheScreensMatchTheirGoldens`; `application`: `TestAMakersPage`, `TestAPrinciple`, `TestAnObjectsPage`, `TestBehindTheCollection`, `TestEachSubjectsPage`, `TestEveryObjectIsCredited`, `TestRecordsOfTwoLicences`, `TestTheExperiments`; `infrastructure/sources`: `TestTheWordsAreClean` |
-| FR-004 | `cmd/packscribarium`: `TestAGoodListPasses`, `TestTheFontsHaveEveryLetter`; `application`: `TestAboutTheseFigures`, `TestBehindTheCollection`, `TestBehindTheMakers`, `TestWhatTheInksTell`, `TestWhatTheSurfacesTell`, `TestWhatTheTimelineTells`; `infrastructure/sources`: `TestTheCreditsNameEverySource`, `TestTheWordsAreClean` |
+| FR-002 | `cmd/screenshot`: `TestTheScreensMatchTheirGoldens`; `application`: `TestEachSubjectsPage` |
+| FR-003 | `cmd/screenshot`: `TestTheScreensMatchTheirGoldens`; `application`: `TestACreditNamesThePatents`, `TestAMakersPage`, `TestAPrinciple`, `TestAnObjectsPage`, `TestBehindTheCollection`, `TestEachSubjectsPage`, `TestEveryObjectIsCredited`, `TestRecordsOfTwoLicences`, `TestTheExperiments`; `infrastructure/sources`: `TestTheWordsAreClean` |
+| FR-004 | `cmd/packscribarium`: `TestAGoodListPasses`, `TestTheFontsHaveEveryLetter`; `application`: `TestAboutTheseFigures`, `TestBehindTheCollection`, `TestBehindTheMakers`, `TestWhatTheTimelineTells`; `infrastructure/sources`: `TestTheCreditsNameEverySource`, `TestTheWordsAreClean` |
 | FR-005 | `application`: `TestWhatIsTold`, `TestWhatIsToldOfTheDay`; `infrastructure/packed`: `TestTheObjectsAreClean` |
-| FR-006 | `application`: `TestABookmarkOfNothing`, `TestAChoiceStays`, `TestAKeptComparison`, `TestAKeptExperiment`, `TestAKeptMaker`, `TestAMechanismsNotebookAndName`, `TestBookmarks`, `TestWhatAKeptExperimentIsCalled`, `TestWhatTheInksTell`, `TestWhatTheSurfacesTell`, `TestWhatTheTimelineTells`; `ui/app`: `TestBookmarks` |
+| FR-006 | `application`: `TestABookmarkOfNothing`, `TestAChoiceStays`, `TestAKeptComparison`, `TestAKeptExperiment`, `TestAKeptMaker`, `TestAMechanismsNotebookAndName`, `TestBookmarks`, `TestWhatAKeptExperimentIsCalled`, `TestWhatTheInksTell`, `TestWhatTheSurfacesTell`; `ui/app`: `TestBookmarks` |
 | FR-007 | `application`: `TestABookmarkThatCannotBeSaved`; `ui/app`: `TestBookmarks` |
-| FR-008 | `application`: `TestMovingInTheCollection`; `ui/app`: `TestASettingStays`, `TestCollectionOpens`, `TestLaboratoryOpens`, `TestMakersOpens`, `TestMechanismsOpens`, `TestScienceOpens`, `TestTheInksOpen`, `TestTheObjectOfTheDayOpens`, `TestTheSurfacesOpen`, `TestTheTimelineOpens` |
+| FR-008 | `ui/app`: `TestASettingStays`, `TestCollectionOpens`, `TestLaboratoryOpens`, `TestMakersOpens`, `TestMechanismsOpens`, `TestScienceOpens`, `TestTheInksOpen`, `TestTheObjectOfTheDayOpens`, `TestTheSurfacesOpen`, `TestTheTimelineOpens` |
 | FR-009 | `application`: `TestAChoiceStays`, `TestAMechanismLeadsOn`, `TestOpensOnTheFrontPage`, `TestResetIsOfOneExperiment`, `TestTheArrowsOfAMoment`, `TestWhatStaysWithAnotherPage`, `TestWhatTheInksTell`, `TestWhatTheSurfacesTell`; `ui/app`: `TestASettingStays`, `TestBookmarks` |
 | FR-010 | `ui/app`: `TestTheMenu`; `tests/fit`: `TestAboutEndsAboveBack` |
 | FR-011 | `cmd/packscribarium`: `TestAGoodListPasses`, `TestTheFontsHaveEveryLetter`; `infrastructure/packed`: `TestWhateverHasAPageIsToldOf`; `infrastructure/sources`: `TestEverythingBuiltInIsChecked`, `TestTheWordsAreClean` |
-| FR-012 | `application`: `TestAPrinciple`, `TestBesideAPrinciple`, `TestEachSubjectsPage`, `TestRoundTheMakers`, `TestTheWaysFromAKind`; `ui/app`: `TestAPrincipleOpens`, `TestFromAFamilyToAKind`; `tests/fit`: `TestEveryPrincipleFits` |
-| FR-013 | `application`: `TestAMechanismsNotebookAndName`, `TestFindingTheScience`, `TestWhatTheInksTell`, `TestWhatTheSurfacesTell`, `TestWhatTheTimelineTells` |
-| FR-014 | `application`: `TestAnObjectIsFound`, `TestFindingAFamilyAndAKind`, `TestRoundTheMakers`; `ui/app`: `TestAPrincipleOpens`, `TestFinding` |
+| FR-012 | `application`: `TestAPrinciple`, `TestEachSubjectsPage`, `TestTheWaysFromAKind`; `ui/app`: `TestFromAFamilyToAKind`; `tests/fit`: `TestEveryPrincipleFits` |
+| FR-013 | `application`: `TestAMechanismsNotebookAndName` |
+| FR-014 | `application`: `TestAnObjectIsFound`, `TestFindingAFamilyAndAKind`, `TestFindingTheScience`, `TestRoundTheMakers`, `TestWhatTheInksTell`, `TestWhatTheSurfacesTell`, `TestWhatTheTimelineTells`; `ui/app`: `TestFinding` |
 | FR-015 | `application`: `TestFindingTheScience`, `TestNothingFound`; `ui/app`: `TestFinding` |
-| FR-016 | `application`: `TestNotesOfAKind`, `TestNotesOfTheScience`, `TestRoundTheObjects` |
+| FR-016 | `application`: `TestNotesOfAKind`, `TestNotesOfTheScience`, `TestRoundTheObjects`, `TestWhatTheInksTell`, `TestWhatTheSurfacesTell`, `TestWhatTheTimelineTells` |
 | FR-017 | the `ui/writing` tests, in reMarkablePro-common (`TestInkThatCannotBeSaved`) |
 | FR-018 | the `wikipedia` tests, in reMarkablePro-common (`TestADrawingInAnotherLanguageIsLeftOut`) |
 | FR-019 | `application`: `TestTheObjectOfTheDay`, `TestWhatIsToldOfTheDay`; `ui/app`: `TestTheObjectOfTheDayOpens`; `ui/layout`: `TestTheFrontPageIsThatOfTheDrawing`; `tests/fit`: `TestTheFrontPageFits` |
@@ -821,7 +821,7 @@ Settled: Q-1, the counts above; Q-2, writing in another language may stay on an 
 | FR-054 | `application`: `TestAFirmIsToldOfByOthers`; `tests/fit`: `TestMakerFits` |
 | FR-055 | `application`: `TestTheInksListed`, `TestTheWaysFromOneToAnother`; `domain/matter`: `TestTheyAreFound`; `infrastructure/packed`: `TestWhatIsBuiltIn`, `TestWhateverHasAPageIsToldOf`; `ui/app`: `TestTheInksOpen`; `tests/fit`: `TestTheInksFit` |
 | FR-056 | `application`: `TestAnInkLeadsOn`, `TestOneInk`, `TestTheWordsOfAnInk`; `infrastructure/packed`: `TestAFigureIsNeverAlone`; `ui/app`: `TestTheInksOpen`; `tests/fit`: `TestTheInksFit` |
-| FR-057 | `infrastructure/packed`: `TestWhatIsNotHeldAndWhereSourcesDiffer`; `tests/fit`: `TestTheInksFit` |
+| FR-057 | `tests/fit`: `TestTheInksFit` |
 | FR-058 | `application`: `TestSourcesThatDifferAboutAnInk`; `infrastructure/packed`: `TestWhatIsNotHeldAndWhereSourcesDiffer`; `tests/fit`: `TestTheInksFit` |
 | FR-059 | `tests/fit`: `TestTheInksFit` |
 | FR-060 | `application`: `TestTheSurfacesListed`, `TestTheWaysFromOneToAnother`; `domain/matter`: `TestTheyAreFound`; `infrastructure/packed`: `TestWhatIsBuiltIn`, `TestWhateverHasAPageIsToldOf`; `ui/app`: `TestTheSurfacesOpen`; `tests/fit`: `TestTheSurfacesFit` |

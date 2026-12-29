@@ -302,7 +302,7 @@ func TestAMechanismsNotebookAndName(t *testing.T) {
 	same(t, "a page leads to the list", d.Inner(), false)
 }
 
-// FR-002: a page's credit names the patents its drawing is after and the sources of its words.
+// FR-003: a page's credit names the patents its drawing is after and the sources of its words.
 func TestACreditNamesThePatents(t *testing.T) {
 	t.Parallel()
 	d := opened()

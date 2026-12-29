@@ -90,7 +90,7 @@ func TestASurfaceLeadsOn(t *testing.T) {
 	}
 }
 
-// FR-004, FR-006, FR-009, FR-013: the arrows go round the surfaces; one is a thing to write notes
+// FR-006, FR-009, FR-014, FR-016: the arrows go round the surfaces; one is a thing to write notes
 // on; all are found; one that is no longer built in opens the list.
 func TestWhatTheSurfacesTell(t *testing.T) {
 	t.Parallel()

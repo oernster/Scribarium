@@ -169,7 +169,7 @@ func TestTheWaysFromAKind(t *testing.T) {
 	same(t, "the subjects led to", len(subjects), 4)
 }
 
-// FR-008, FR-020: the arrows go round the families and round every kind, family by family; the
+// FR-020: the arrows go round the families and round every kind, family by family; the
 // way back goes from a kind to its family, from an object to the list, then to the families.
 func TestMovingInTheCollection(t *testing.T) {
 	t.Parallel()

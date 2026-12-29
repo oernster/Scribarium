@@ -37,7 +37,7 @@ func TestScienceOpens(t *testing.T) {
 	r.Sees("front")
 }
 
-// FR-064, FR-012, FR-014: a cell opens its principle, the arrows lead to those beside it and the
+// FR-064: a cell opens its principle, the arrows lead to those beside it and the
 // inner button to the page of the list it is on.
 func TestAPrincipleOpens(t *testing.T) {
 	t.Parallel()

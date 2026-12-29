@@ -191,7 +191,7 @@ func TestTheWayBackToTheLookup(t *testing.T) {
 	same(t, "one of another country leaves it", d.Page().Makers.Country, "")
 }
 
-// FR-107, FR-114: every maker is found by name; those of one founder by that.
+// FR-114: every maker is found by name; those of one founder by that.
 func TestEveryMakerIsFound(t *testing.T) {
 	t.Parallel()
 	d := opened()

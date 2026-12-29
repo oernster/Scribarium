@@ -305,7 +305,7 @@ func TestANumberIsNotGivenAgain(t *testing.T) {
 	same(t, "the next session", d.Page().MyDesk.Session, 5)
 }
 
-// FR-018: a bookmark leads to a page and never to a question or an entry half made; what a later
+// FR-006: a bookmark leads to a page and never to a question or an entry half made; what a later
 // version kept or what is gone opens on the list.
 func TestABookmarkOfTheDesk(t *testing.T) {
 	t.Parallel()

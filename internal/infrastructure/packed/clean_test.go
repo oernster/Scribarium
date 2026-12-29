@@ -152,7 +152,7 @@ func TestWhateverHasAPageIsToldOf(t *testing.T) {
 	}
 }
 
-// FR-022, FR-057, FR-058: a kind and a family without an object are there to be told of; two
+// FR-022, FR-058: a kind and a family without an object are there to be told of; two
 // sources differ about Prussian blue and both are shown.
 func TestWhatIsNotHeldAndWhereSourcesDiffer(t *testing.T) {
 	t.Parallel()

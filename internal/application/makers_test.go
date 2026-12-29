@@ -139,7 +139,7 @@ func TestAFirmIsToldOfByOthers(t *testing.T) {
 	}
 }
 
-// FR-012, FR-014: a firm is found by whoever founded it; the arrows go round all of them.
+// FR-014: a firm is found by whoever founded it; the arrows go round all of them.
 func TestRoundTheMakers(t *testing.T) {
 	t.Parallel()
 	d := opened()

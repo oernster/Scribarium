@@ -81,7 +81,7 @@ func TestThePartsOfTheDeskStayApart(t *testing.T) {
 	}
 }
 
-// FR-092: what fits a box written in one way up is whole in the same box the other way up.
+// FR-090: what fits a box written in one way up is whole in the same box the other way up.
 func TestABoxHasOneShape(t *testing.T) {
 	t.Parallel()
 	const boxes = 3

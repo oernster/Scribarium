@@ -168,7 +168,7 @@ func TestMyDeskOpens(t *testing.T) {
 	r.Sees("front")
 }
 
-// FR-090, FR-092: a pen is named with the pen or the keys, given a kind and a day and saved; only
+// FR-090: a pen is named with the pen or the keys, given a kind and a day and saved; only
 // then is it on the desk.
 func TestAPenIsAdded(t *testing.T) {
 	t.Parallel()
