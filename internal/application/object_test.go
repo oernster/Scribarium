@@ -189,7 +189,7 @@ func TestAnObjectIsFound(t *testing.T) {
 	}
 }
 
-// FR-003, NFR-CLEAN-003: each object's credit names its museum or where its photograph is shared,
+// FR-003: each object's credit names its museum or where its photograph is shared,
 // with the licence of the words, the record and the photograph.
 func TestEveryObjectIsCredited(t *testing.T) {
 	t.Parallel()
