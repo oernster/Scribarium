@@ -71,7 +71,7 @@ on the tablet: it does not show what your ink looks like on paper. A trace gives
 marker's own count, never as a force. The map counts this collection, not all that a country made. The makers to
 look up are those Wikipedia or Wikidata tells of, not all there were; no page says what a firm sells now.
 
-It asks for no account and uses no AI. Nothing leaves the tablet but the
+It asks for no account and has no active AI in the software. Nothing leaves the tablet but the
 requests for an article you ask to read. Each names the app, its version and
 this page, as Wikipedia asks.
 
